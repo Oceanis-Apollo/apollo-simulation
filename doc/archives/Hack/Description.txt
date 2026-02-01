@@ -1,3 +1,0 @@
-BEGIN_DESC
-Hacking scenarios.
-END_DESC
