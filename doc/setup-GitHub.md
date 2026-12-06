@@ -1,3 +1,7 @@
+# Setup Github
+
+Pré-requis: [Setup Environement](./setup-env.md)  
+
 ```bash
 ssh-keygen -t ed25519 -C "oceanis.apollo@pm.me"
 # Sauvegarde dans /P/dev/git/apollo-simulation/.ssh/id_ed25519 (crée 2 fichiers)
