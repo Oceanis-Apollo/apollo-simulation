@@ -7,7 +7,7 @@
 	"settings": {
 		"terminal.integrated.defaultProfile.windows": "Git Bash",
 		"terminal.integrated.env.windows": {
-			"_PRJ": "${workspaceFolder}"
+			"__AS_PRJ": "${workspaceFolder}"
 		}
 	}
 }
