@@ -5,6 +5,8 @@ AMSO (Apollo Mission Simulator for Orbiter) est une extension (add-on) gratuite 
 
 NASSP (NASA Apollo Space Simulation Project) est l'autre grande extension de référence pour Orbiter, mais avec une philosophie radicalement opposée à celle d'AMSO : c'est un simulateur d'étude ultra-réaliste (study sim) qui reproduit les systèmes internes des vaisseaux Apollo dans leurs moindres détails.
 
+La documentation se trouve dans [documentation/](doc/README.md).  
+
 ## Bibliographie  
 - [Orbiter (simulateur) - Wikipedia](https://fr.wikipedia.org/wiki/Orbiter_(simulateur))  
 - [OpenOrbiter](https://openorbiter.space/#page-top)  
