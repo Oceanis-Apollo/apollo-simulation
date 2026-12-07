@@ -5,6 +5,6 @@
 		}
 	],
 	"settings": {
-		"terminal.integrated.agentHostProfile.windows": ""
+		"terminal.integrated.defaultProfile.windows": "Git Bash"
 	}
 }
