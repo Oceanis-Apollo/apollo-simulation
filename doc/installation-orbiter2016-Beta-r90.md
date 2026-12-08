@@ -58,3 +58,12 @@ curl https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Moon/Surf.tree
 curl https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Moon/Elev.tree -o ${__AS_PRJ}/orbiter-2016/Textures/Moon/Archive/Elev.tree
 curl https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Moon/Label.tree -o ${__AS_PRJ}/orbiter-2016/Textures/Moon/Archive/Label.tree
 ```
+
+## Installation des micro textures
+Pour considérablement améliorer la texture du sol lunaire, et la rendre réaliste lorsqu’on est proche du sol, on utilise un add-on qui va produire des textures procédurales. Il s’agit du MicroTexture pack. 
+Téléchargement [D3D9 MicroTexture Pack 1.0 - Orbiter Forum](https://www.orbiter-forum.com/resources/d3d9-microtexture-pack.5496/) — *[archive]()*.
+Disponible sur Orbiter Forum - D3D9 MicroTexture Pack. qu'on dézippe en racine de *&lt;orbiterBetaDir&gt;*.
+
+ownload the surface micro textures here: https://www.orbiter-
+forum.com/resources/d3d9-microtexture-pack.5496/ Scroll down to "MicroTexture Pack
+for D3D9Client" and unzip to your Orbiter director
