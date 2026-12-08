@@ -13,3 +13,4 @@ La documentation se trouve dans [documentation/](doc/README.md).
 - [AMSO for Orbiter 2016](https://www.acsoft.ch/AMSO/2016/2016.html)  
 - [NASSP 8](https://github.com/orbiternassp/NASSP)  
 - [NASSP 9](https://github.com/rcflyinghokie/NASSP)  
+- [SpaceFlightServer - Discord](https://discord.com/channels/735588859366342678/)  
