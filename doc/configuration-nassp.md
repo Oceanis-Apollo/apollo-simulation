@@ -1,0 +1,26 @@
+# Configuration NASSP  
+On décrit ici la configuration pour *NASSP 8.0/Orbiter 2016 Beta r90* décrite dans [Installation NASSP ](./installation-nassp.md).  
+
+- Lancer Orbiter_ng.exe  
+- Parameters / Complex flight model: checked  
+- Parameters / Limited fuel: checked  
+- Parameters / Nonspherical gravity sources: checked  
+- Parameters / Gravity-gradient torque: unchecked  
+- Parameters / Atmospheric wind effects: unchecked  
+- Visual effects: libre 
+- Visual effects / surface elevation, using: linear interpolation  
+- Visual effects / Particle streams: checked  
+- Visual effects / Local light sources: checked  
+- Modules / XRSound: checked  
+- Modules / ProjectApolloMFD: checked  
+- Modules / ApolloRTCCMFD: checked
+- Video: libre  
+- Video / Multiple displays: si nécessaire  
+- Video / Disable vertical sync. checked
+- Extra / Vessel configuration / Project Apollo configuration / Controls: Joystick  
+- Joystick: disabled  
+- Extra / Vessel configuration / Project Apollo configuration / Miscellaneous / Multi-Threading in time acceleration: checked
+- Extra / Vessel configuration / Project Apollo configuration / Max time acceleration: 50-
+- Extra / Vessel configuration / Project Apollo configuration / Visuals / Mesh resolution: High Resolution  
+- Extra / Vessel configuration / Project Apollo configuration / Visuals / FDAI: Smooth scrolling  
+- Extra / Vessel configuration / Project Apollo configuration / Autosave / Enable autosave: checked

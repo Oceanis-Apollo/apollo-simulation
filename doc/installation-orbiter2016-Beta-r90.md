@@ -22,14 +22,14 @@ rm ~/Downloads/Orbiter_beta_r90.zip
 ## Installation des textures
 Il semble (mais c'est à confirmer) que les textures low res apportées par Orbiter 2016 Beta r90 sont minimale, et qu'il faille récupérer celles de la dernière version officielle Beta (pas la r90).  
 - On télécharge [Low Res Textures.rar - Orbiter File](https://drive.google.com/file/d/1EQU9hUbt-XXvEvixUAMbo6oGgzsTQJc1/view?usp=drive_link) — *[archive](https://drive.google.com/file/d/1HkzFQ_K92vK0f7h3hRjjboqGYBLpUuYs/view?usp=drive_link)*  
-Idéalement on télécharge dans `~/Downloads/`. Avec 7Zip on fait *Extract to "Low Res Textures/"*.
+Idéalement on télécharge dans `~/Downloads/`. Avec 7Zip on fait *Extract to "Low Res Textures/"*.  
   ```bash
   cp -r ~/Downloads/Low\ Res\ Textures/Textures/ ${__AS_PRJ}/orbiter-2016/
   rm -rf ~/Downloads/Low\ Res\ Textures/
   rm ~/Downloads/Low\ Res\ Textures.rar
   ```
 - On télécharge [Landing Site Textures - Orbiter File](https://drive.google.com/file/d/1kqeuoH37LLqe3CqiGqPTdHx2ETzU28bn/view?usp=drive_link) — *[archive](https://drive.google.com/file/d/1v5fHo8wVdvjkYs0MoV6M7tneQKaTS1XQ/view?usp=drive_link)*  
-Idéalement on télécharge dans `~/Downloads/`. Avec 7Zip on fait *Extract to "LS Textures/"*.
+Idéalement on télécharge dans `~/Downloads/`. Avec 7Zip on fait *Extract to "LS Textures/"*.  
   ```bash
   cp -r ~/Downloads/LS\ Textures/Textures/ ${__AS_PRJ}/orbiter-2016/
   cp -r ~/Downloads/LS\ Textures/Doc/ ${__AS_PRJ}/orbiter-2016/
@@ -94,3 +94,7 @@ Idéalement on télécharge dans `~/Downloads/`.
 unzip ~/Downloads/XRSound-2.0.zip -d ${__AS_PRJ}/orbiter-2016 # On accepte toutes les surcharges
 rm ~/Downloads/XRSound-2.0.zip
 ```
+Penser à activer le module XRSound dans la configiration Orbiter.  
+
+## Bibliographie
+- [NASSP Quick Start Guide - Révision 1.6.3 - 2026-11-23](https://drive.proton.me/urls/W0X3CKA2X4#Wep0CpB2QQDy)  

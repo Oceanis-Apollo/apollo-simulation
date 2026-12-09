@@ -1,8 +1,25 @@
 # Installation NASSP  
-La documentation de référence *NASSP Quick Start Guide - Révision 1.6.3 - 2026-11-23* se trouve dans [NASSP Installation Information - Orbiter Forum](https://www.orbiter-forum.com/threads/nassp-installation-information.43603/) *[archive:](https://drive.proton.me/urls/W0X3CKA2X4#Wep0CpB2QQDy)* détaille deux types d'installation: NASSP 8.0/Orbiter 2016 Beta r90, et NASSP 9.0/Orbiter 2024+ (OpenOrbiter). Nous n'avons pas besoin de deux versions mais d'une qui soit fonctionnelle. **Il semble à ce jour que la version 8.0 soit version de référence**.  
+La documentation de référence *NASSP Quick Start Guide - Révision 1.6.3 - 2026-11-23* se trouve dans [NASSP Installation Information - Orbiter Forum](https://www.orbiter-forum.com/threads/nassp-installation-information.43603/) *[archive:](https://drive.proton.me/urls/W0X3CKA2X4#Wep0CpB2QQDy)* détaille deux types d'installation: NASSP 8.0/Orbiter 2016 Beta r90, et NASSP 9.0/Orbiter 2024+ (OpenOrbiter). Nous n'avons pas besoin de deux versions mais d'une qui soit fonctionnelle. **Il semble à ce jour que la version NASSP 8.0/Orbiter 2016 Beta r90 soit version de référence**.  
 
-Donc on installe *NASSP 8.0/Orbiter 2016 Beta r90* dans `${__AS_PRJ}/orbiter-2016`.  
-- [Installation Orbiter 2016 Beta r90](./installation-orbiter2016-Beta-r90.md)  
+## Installation Orbiter
+L'installation d'*Orbiter 2016 Beta r90* dans `${__AS_PRJ}/orbiter-2016` est un prérequis. Elle doit être conduite si ca n'a pas été préalablement fait. Cette installation est décrite dans [Installation Orbiter 2016 Beta r90](./installation-orbiter2016-Beta-r90.md)  
+
+## Installation NASSP
+On télécharge la [dernière release de NASSP 8.0](https://github.com/orbiternassp/NASSP/releases) — *[archive (NASSP-V8.0-Beta-Orbiter2016-2670)](https://drive.google.com/file/d/1gvbdLuH5kad1QnEU_Z8xVXbCz3fhbuRL/view?usp=sharing).  
+Idéalement on télécharge dans `~/Downloads/`.  
+```bash
+unzip ~/Downloads/NASSP-V8.0-Beta-Orbiter2016-2670.zip -d ${__AS_PRJ}/orbiter-2016 # On accepte toutes les surcharges
+rm ~/Downloads/NASSP-V8.0-Beta-Orbiter2016-2670.zip
+```
+
+On télécharge aussi la [dernière release du NASSP XRSound-Config](https://github.com/orbiternassp/NASSP/releases) — *[archive (NASSP-XRSound-Config-V8.0-Beta-Orbiter2016-2670)](https://drive.google.com/file/d/1hoSQipra_WgNHdRSj6Wtk6gQJIsJeiTI/view?usp=sharing).  
+```bash
+unzip ~/Downloads/NASSP-XRSound-Config-V8.0-Beta-Orbiter2016-2670.zip -d ${__AS_PRJ}/orbiter-2016
+rm ~/Downloads/NASSP-XRSound-Config-V8.0-Beta-Orbiter2016-2670.zip
+```
+
+## Configuration NASSP
+La configuration pour NASSP est décrite dans [Configuration NASSP](./configuration-nassp.md).  
 
 ## Bibliographie
 - [NASSP Quick Start Guide - Révision 1.6.3 - 2026-11-23](https://drive.proton.me/urls/W0X3CKA2X4#Wep0CpB2QQDy)
