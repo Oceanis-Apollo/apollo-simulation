@@ -12,6 +12,7 @@ On lance le setup .exe et on suit les instructions.
 **NOTA**: Si l'installeur détecte une version de Direct X plus/aussi performante il s'interrompt. Il n'y a donc aucun danger à lancer cet installeur.  
 
 ## Orbiter
+On a vu que la version d'Orbiter à utiliser avec NASSP 8.0 était la version Beta r90.  
 On télécharge [Orbiter 2016 Beta r90 - Orbiter Forum](https://www.orbiter-forum.com/resources/orbiter-beta-r90.954/) — *[archive](https://drive.google.com/file/d/1jPltDpbUneQ_Y5bQB6LJUrmq_uQOBGQF/view?usp=drive_link)*.  
 Idéalement on télécharge dans `~/Downloads/`.  
 ```bash
@@ -19,6 +20,7 @@ unzip ~/Downloads/Orbiter_beta_r90.zip -d ${__AS_PRJ}/orbiter-2016
 rm ~/Downloads/Orbiter_beta_r90.zip
 ```
 ## Installation des textures
+Il semble (mais c'est à confirmer) que les textures low res apportées par Orbiter 2016 Beta r90 sont minimale, et qu'il faille récupérer celles de la dernière version officielle Beta (pas la r90).  
 - On télécharge [Low Res Textures.rar - Orbiter File](https://drive.google.com/file/d/1EQU9hUbt-XXvEvixUAMbo6oGgzsTQJc1/view?usp=drive_link) — *[archive](https://drive.google.com/file/d/1HkzFQ_K92vK0f7h3hRjjboqGYBLpUuYs/view?usp=drive_link)*  
 Idéalement on télécharge dans `~/Downloads/`. Avec 7Zip on fait *Extract to "Low Res Textures/"*.
   ```bash
@@ -36,6 +38,7 @@ Idéalement on télécharge dans `~/Downloads/`. Avec 7Zip on fait *Extract to "
   ```
 
 ## Installation des textures haute résolution
+Mais on ne se contente pas des textures low res pour la Terre et la Lune. On télécharge donc les textures haute résolution.  
 On télécharge (cf. batch plus bas):
   - [Earth Surf.tree - Orbiter Forum](https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Earth/Surf.tree)  
   - [Earth Mask.tree - Orbiter Forum](https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Earth/Mask.tree)  
@@ -61,9 +64,33 @@ curl https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Moon/Label.tre
 
 ## Installation des micro textures
 Pour considérablement améliorer la texture du sol lunaire, et la rendre réaliste lorsqu’on est proche du sol, on utilise un add-on qui va produire des textures procédurales. Il s’agit du MicroTexture pack. 
-Téléchargement [D3D9 MicroTexture Pack 1.0 - Orbiter Forum](https://www.orbiter-forum.com/resources/d3d9-microtexture-pack.5496/) — *[archive]()*.
-Disponible sur Orbiter Forum - D3D9 MicroTexture Pack. qu'on dézippe en racine de *&lt;orbiterBetaDir&gt;*.
+Téléchargement [D3D9 MicroTexture Pack 1.0 - Orbiter Forum](https://www.orbiter-forum.com/resources/d3d9-microtexture-pack.5496/) — *[archive](https://drive.google.com/file/d/1g5bSexWCFi0I45VFrObc4ygP-yzyyAhl/view?usp=sharing)*.
+Idéalement on télécharge dans `~/Downloads/`.  
+```bash
+unzip ~/Downloads/MicroTextures.zip -d ${__AS_PRJ}/orbiter-2016 # On accepte toutes les surcharges
+rm ~/Downloads/MicroTextures.zip
+```
 
-ownload the surface micro textures here: https://www.orbiter-
-forum.com/resources/d3d9-microtexture-pack.5496/ Scroll down to "MicroTexture Pack
-for D3D9Client" and unzip to your Orbiter director
+## Installation D3D9Client
+Le logiciel Orbiter qu’on vient d’installer dispose d’un moteur de rendu graphique embarqué. Cependant, il existe un moteur graphique de bien meilleure qualité appelé *D3D9*. Il est indispensable de l’installer.  
+Téléchargement [D3D9 for Orbiter Beta 30.7 - Orbiter Forum](https://www.orbiter-forum.com/resources/d3d9-for-orbiter-beta.5495/) — *[archive](https://drive.google.com/file/d/11fAgheXnXIVAtXk5TR2Ftk6VWwALJV1C/view?usp=sharing)*.  
+Idéalement on télécharge dans `~/Downloads/`.  
+```bash
+unzip ~/Downloads/D3D9ClientBeta30.7-forBETA\ r90\(r1436\).zip -d ${__AS_PRJ}/orbiter-2016 # On accepte toutes les surcharges
+rm ~/Downloads/D3D9ClientBeta30.7-forBETA\ r90\(r1436\).zip
+```
+- Lancer Orbiter_ng.exe  
+- Modules / Graphic engines / D3D9Client: checked  
+- Video: Choisir la configuration graphique  
+- Video / Advanced / Enable absolute animation handling: checked  
+- Video / Advanced / Reflections and Custom camera settings / Reflection Mode: Full Scene  
+- On vérifie la présence des micro textures en observant que le sol lunaire est bien granuleux sur le scénario *Delta Glider/Brighton Beach*.  
+
+## Installation XRSound  
+NOTE: Orbiter Sound a été porté pour Orbiter 2016 beta. Donc on peut l'installer aussi... Mais NASSP dispose d'une configuration spéciale pour XRSound.  
+Téléchargement [XRSound Official 2.0 - Orbiter Forum](https://www.orbiter-forum.com/resources/xrsound-official.5455/) — *[archive](https://drive.google.com/file/d/1PJs5xh0R5OjjRoJSbsj-GMJ-PaUO1BRr/view?usp=sharing)*.  
+Idéalement on télécharge dans `~/Downloads/`.  
+```bash
+unzip ~/Downloads/XRSound-2.0.zip -d ${__AS_PRJ}/orbiter-2016 # On accepte toutes les surcharges
+rm ~/Downloads/XRSound-2.0.zip
+```
