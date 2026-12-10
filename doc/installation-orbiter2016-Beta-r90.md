@@ -81,10 +81,12 @@ rm ~/Downloads/D3D9ClientBeta30.7-forBETA\ r90\(r1436\).zip
 ```
 - Lancer Orbiter_ng.exe  
 - Modules / Graphic engines / D3D9Client: checked  
-- Video: Choisir la configuration graphique  
+- Video: Choisir la configuration graphique (nota le mode plein écran buggue avec les bureaux virtuels).  
 - Video / Advanced / Enable absolute animation handling: checked  
 - Video / Advanced / Reflections and Custom camera settings / Reflection Mode: Full Scene  
+- Video / Advanced: cliquer sur le bouton 'Create symbolic links'    
 - On vérifie la présence des micro textures en observant que le sol lunaire est bien granuleux sur le scénario *Delta Glider/Brighton Beach*.  
+- Start Paused: checked
 
 ## Installation XRSound  
 NOTE: Orbiter Sound a été porté pour Orbiter 2016 beta. Donc on peut l'installer aussi... Mais NASSP dispose d'une configuration spéciale pour XRSound.  
