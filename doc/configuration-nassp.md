@@ -12,15 +12,16 @@ On décrit ici la configuration pour *NASSP 8.0/Orbiter 2016 Beta r90* décrite 
 - Visual effects / Particle streams: checked  
 - Visual effects / Local light sources: checked  
 - Modules / XRSound: checked  
-- Modules / ProjectApolloMFD: checked  
-- Modules / ApolloRTCCMFD: checked
+- Modules / ProjectApolloMFD: checked    
+- Modules / ApolloRTCCMFD: checked  
+- Modules / ExtMFD: checked (optionnel)  
 - Video: libre  
 - Video / Multiple displays: si nécessaire  
-- Video / Disable vertical sync. checked
+- Video / Disable vertical sync. checked  
 - Extra / Vessel configuration / Project Apollo configuration / Controls: Joystick  
 - Joystick: disabled  
-- Extra / Vessel configuration / Project Apollo configuration / Miscellaneous / Multi-Threading in time acceleration: checked
-- Extra / Vessel configuration / Project Apollo configuration / Max time acceleration: 50-
+- Extra / Vessel configuration / Project Apollo configuration / Miscellaneous / Multi-Threading in time acceleration: checked  
+- Extra / Vessel configuration / Project Apollo configuration / Max time acceleration: 50-  
 - Extra / Vessel configuration / Project Apollo configuration / Visuals / Mesh resolution: High Resolution  
 - Extra / Vessel configuration / Project Apollo configuration / Visuals / FDAI: Smooth scrolling  
-- Extra / Vessel configuration / Project Apollo configuration / Autosave / Enable autosave: checked
+- Extra / Vessel configuration / Project Apollo configuration / Autosave / Enable autosave: checked  
