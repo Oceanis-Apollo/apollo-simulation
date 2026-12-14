@@ -3,14 +3,14 @@
 
 ## 1. Lancement (Launch Checklists)
 
-- **[Startup Checklist](./checklist-A08-001-startup.md)** : mise sous tension des systèmes du vaisseau au début de la séquence de lancement.
-- **[Backup Crew Prelaunch Checklist](./checklist-A08-002-backup-crew-prelaunch.md)** : préparation du véhicule par l'équipage de secours, quelques heures avant le lancement.
-- **[Prime Crew Prelaunch Checklist](./checklist-A08-003-prime-crew-prelaunch.md)** : préparation du vaisseau par l'équipage principal avant le décollage.
-- **[Launch Checklist](./checklist-A08-004-launch.md)** : procédures de décollage, à partir d'environ 20 minutes avant le lancement.
+- **[Startup Checklist](./checklist-A08_001_startup.md)** : mise sous tension des systèmes du vaisseau au début de la séquence de lancement.
+- **[Backup Crew Prelaunch Checklist](./checklist-A08_002_backup-crew-prelaunch.md)** : préparation du véhicule par l'équipage de secours, quelques heures avant le lancement.
+- **[Prime Crew Prelaunch Checklist](./checklist-A08_003_prime-crew-prelaunch.md)** : préparation du vaisseau par l'équipage principal avant le décollage.
+- **[Launch Checklist](./checklist-A08_004_launch.md)** : procédures de décollage, à partir d'environ 20 minutes avant le lancement.
 
 ## 2. Insertion en orbite (Insertion Checklist)
 
-- **Insertion Checklist** : vérifications de trajectoire et de systèmes juste après la mise en orbite terrestre.
+- **[Insertion Checklist](./checklist-A08_005_insertion.md)** : vérifications de trajectoire et de systèmes juste après la mise en orbite terrestre.
 
 ## 3. Injection translunaire (TLI Checklist)
 
@@ -34,10 +34,10 @@
 
 ## 7. Procédures générales G&C (G&C General Procedures)
 
-- **P27 Update** : mise à jour des données de l'ordinateur de bord depuis le sol.
-- **GDC Alignment to IMU** : alignement de l'instrument de référence de pilotage sur la centrale inertielle.
-- **SCS Attitude Ref Comp Check** : vérification de la référence d'attitude du système de contrôle.
-- **ORDEAL Initialization** : initialisation de l'ORDEAL, le système de référence d'attitude de secours.
+- **[P27 Update](./checklist-A08_GC_P27-update.md)** : mise à jour des données de l'ordinateur de bord depuis le sol.
+- **[GDC Alignment to IMU](./checklist-A08_GC_GDC-alignment-to-imu.md)** : alignement de l'instrument de référence de pilotage sur la centrale inertielle.
+- **[SCS Attitude Ref Comp Check](./checklist-A08_GC_SCS-attitude-ref-comp-check.md)** : vérification de la référence d'attitude du système de contrôle.
+- **[ORDEAL Initialization](./checklist-A08_GC_ORDEAL-initialization.md)** : initialisation de l'ORDEAL, le système de référence d'attitude de secours.
 - **EMS DV Test** : test du système de mesure des variations de vitesse utilisé pour la rentrée.
 - **Start PTC** : démarrage de la rotation lente du vaisseau qui répartit la chaleur solaire.
 - **Terminate PTC** : arrêt de cette rotation lente.
@@ -45,13 +45,13 @@
 
 ## 8. Gestion des systèmes (Systems Management)
 
-- **C&WS Operational Check** : test du système d'alarmes et d'avertissements.
-- **SM RCS Monitoring Check** : surveillance des petits propulseurs du module de service.
-- **CM RCS Monitoring Check** : surveillance des petits propulseurs du module de commande.
-- **EPS Monitoring Check** : surveillance du système électrique.
-- **ECS Monitoring Check** : surveillance du système de contrôle de l'environnement.
-- **SPS Monitoring Check** : surveillance du moteur principal du module de service.
-- **ECS TLI LOI Redundant Comp Ck** : vérification des composants redondants de l'environnement pour les manœuvres TLI et LOI.
+- **[C&WS Operational Check](./checklist-A08_SM_CWS-operational-check.md)** : test du système d'alarmes et d'avertissements.
+- **[SM RCS Monitoring Check](./checklist-A08_SM_SM-RCS-monitoring-check.md)** : surveillance des petits propulseurs du module de service.
+- **[CM RCS Monitoring Check](./checklist-A08_SM_CM-RCS-monitoring-check.md)** : surveillance des petits propulseurs du module de commande.
+- **[EPS Monitoring Check](./checklist-A08_SM_EPS-monitoring-check.md)** : surveillance du système électrique.
+- **[ECS Monitoring Check](./checklist-A08_SM_ECS-monitoring-check.md)** : surveillance du système de contrôle de l'environnement.
+- **[SPS Monitoring Check](./checklist-A08_SM_SPS-monitoring-check.md)** : surveillance du moteur principal du module de service.
+- **[ECS TLI LOI Redundant Comp Ck](./checklist-A08_SM_ECS-TLI-LOI-redundant-comp-ck.md)** : vérification des composants redondants de l'environnement pour les manœuvres TLI et LOI.
 - **ECS Redundant Component Check** : vérification des composants redondants de l'environnement.
 - **Cycle Cryo Fans** : mise en marche cyclique des ventilateurs des réservoirs cryogéniques.
 - **Fuel Cell O2 Purging** : purge de l'oxygène des piles à combustible.
@@ -105,7 +105,7 @@
 - **P51 IMU Orientation (Bad Angle)** : même opération lorsque l'angle de vue est défavorable.
 - **P52 IMU Realign (Preferred)** : réalignement de la centrale inertielle avec la méthode privilégiée.
 - **P52 IMU Realign (Nominal)** : réalignement de la centrale inertielle avec la méthode nominale.
-- **P52 IMU Realign (REFSMMAT)** : réalignement de la centrale inertielle par rapport à la matrice de référence.
+- **[P52 IMU Realign (REFSMMAT)](./checklist-A08_AL_P52-IMU-realign-REFSMMAT.md)** : réalignement de la centrale inertielle par rapport à la matrice de référence.
 - **P52 IMU Alignment Check** : vérification de l'alignement de la centrale inertielle.
 - **P52 IMU Realign (Bad Angle)** : réalignement lorsque l'angle de vue est défavorable.
 

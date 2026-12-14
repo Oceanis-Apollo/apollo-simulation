@@ -26,5 +26,21 @@
 | **`DN`** | *Line Down* | Déplace le curseur d'une ligne vers le bas (saute l'étape sans la valider). |
 | **`PgDN`** | *Page Down* | Fait défiler l'affichage d'une page vers le bas (lecture seule). |
 
+Les lignes blanches sont les titres de section.  
+Les lignes vertes sont les lignes de checklist.  
+Les lignes jaunes sont les lignes de checklist dont les actions doivent être accomplies manuellement.  
+Les lignes bleues font référence à une autre checklist qui est incluse dans la checklist principale.  
+
 ## Sigles et annotations
-cb=control breaker (disjoncteur)  
+| Sigle | Signification | Remarque |
+| :--- | :--- | :--- |
+| **cb** | *circuit breaker* | Disjoncteur. |
+| **tb** | *talkback* | Petit affichage carré, situé près des commandes concernées. Tout gris : l'état est en général normal. Hachuré de lignes blanches à 45° (« bp ») : l'autre état. |
+| **bp** | *barber pole* | Aspect hachuré (lignes blanches à 45°) d'un témoin tb. |
+| **lt** | *light* | Voyant lumineux (affichage lumineux). |
+| **pb** | *pushbutton* | Bouton-poussoir (interprétation). « pb/lt » : bouton-poussoir lumineux. |
+| **sw** | *switch* | Inverseur ou commutateur. |
+| **vlv** | *valve* | Vanne. |
+| **ind** | *indicator* | Indicateur (jauge, compteur). |
+| **sel** | *selector* | Sélecteur. |
+| **tw** | *thumbwheel* | Molette (interprétation). |
