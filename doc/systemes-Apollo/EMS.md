@@ -1,130 +1,164 @@
-# EMS, Entry Monitoring System
+# EMS, Entry Monitor System
 
-Notes sur le boîtier EMS du tableau 1 du CSM. Sources : tutoriel CSM 2 (chapitre technologie, pages 52–53 et 72–76), checklists SERVITUDES, RETOUR DE MISSION, URGENCES et SYSTÈMES APOLLO. Le manuel AC Electronics et le guide E-2448 ne décrivent que les affichages du CMC liés à l'EMS (N63, N64, R30), pas le boîtier lui-même.
+L'EMS est le boîtier du panneau 1 qui sert à surveiller les poussées du SPS et à piloter la rentrée. Il a son propre accéléromètre et fonctionne sans le CMC : on peut s'en servir pour piloter la rentrée à la main si l'automatisme n'est pas fiable. Il a trois emplois :
 
-## À quoi sert l'EMS
-
-L'EMS est autant un système de visualisation qu'un enregistreur graphique. Il regroupe les instruments fondamentaux du pilotage manuel de la rentrée, et sert aussi à gérer la poussée du SPS et à afficher les variations de vitesse sur l'axe longitudinal X'X du vaisseau. Il possède son propre accéléromètre très sensible, indépendant de celui de l'indicateur d'accélération situé en haut à gauche du tableau 1. Il fonctionne donc sans le CMC : le tutoriel pilote la rentrée avec l'EMS et l'altimètre, CMC hors service, et les astronautes peuvent passer en pilotage manuel avec l'EMS si l'automatisme n'est pas fiable.
-
-Le boîtier a deux fonctions, choisies avec le sélecteur rotatif EMS TEST :
-
-| Fonction | Position du sélecteur | Rôle |
-|---|---|---|
-| ∆V | ∆V | Gestion des poussées calibrées du SPS : le compteur ∆V/RANGE donne la variation de vitesse restant à fournir |
-| Rentrée | ENTRY | Enregistreur graphique et surveillance de l'accélération pendant la rentrée |
-
-Le sélecteur sert aussi aux vérifications (positions numérotées de 1 à 5, RNG SET, ENTRY) et aux tests ∆V SET/VHF RNG et ∆V TEST.
-
-## Les organes du boîtier
-
-| Organe | Rôle |
+| Emploi | À quoi il sert |
 |---|---|
-| Accéléromètre | Cœur du système, mesure le freinage |
-| Intégrateur et compteur | Intègrent l'accélération pour obtenir la vitesse, codée dans un compteur qui pilote l'affichage |
-| Compteur ∆V/RANGE | Voir plus bas |
-| Voyant 0,05 G | S'allume quand le freinage atteint 0,05 g. Cet événement est considéré par convention comme l'arrivée dans le couloir de rentrée, donc la pénétration dans les hautes couches de l'atmosphère |
-| Stylet et bande de mylar | Dès le 0,05 g, l'asservissement du stylet et les moteurs de défilement de la bande se mettent en route. Leurs deux mouvements combinés construisent la trace sur l'enregistreur |
-| Comparateur de seuils | Surveille trois seuils aux faibles accélérations. Le premier est le 0,05 g. Dix secondes après, il compare l'accélération à deux seuils critiques |
-| Indicateur de roulis (RSI) | Montre la direction de la portance par rapport au sol, si le boîtier a été orienté au départ avec le bouton GDC ALIGN. Son voyant du haut s'allume si le freinage est trop fort. Un témoin LIFT DOWN existe aussi (il est allumé pendant les vérifications) |
-| Poussoir bipolaire ∆V / EMS SET | Fait défiler la bande, force le compteur ∆V/RANGE, précharge la distance |
-| Interrupteur MODE | STBY, NORMAL ou BACKUP. En NORMAL, le compteur ∆V/RANGE n'est affiché que si le sélecteur est sur ∆V (aussi en BACKUP) |
-| Interrupteurs ENTRY | « EMS » sur ROLL ou ENTRY, et un second sur 0,05 G (voir la rentrée) |
+| Poussée (ΔV) | Le compteur ΔV/RANGE donne la variation de vitesse restant à fournir. En commande par la SCS, l'EMS coupe le SPS quand le compteur arrive à zéro. |
+| Rentrée | Un enregistreur graphique (le « scroll ») trace l'accélération en fonction de la vitesse, un voyant 0,05 G signale l'entrée dans l'atmosphère, et un indicateur de roulis (RSI) montre où est la portance. |
+| Rendez-vous | Le compteur affiche la distance au LM, mesurée par liaison VHF. |
 
-## L'enregistreur graphique
+## Où commande-t-on
 
-- Le stylet descend quand l'accélération augmente (échelle de 0 en haut à −10 g en bas) et se déplace horizontalement quand la vitesse diminue.
-- La base de la bande porte une graduation de vitesse en ft/s × 1000. Le déplacement horizontal est proportionnel à la variation de la vitesse inertielle, pas à la vitesse instantanée : la vitesse finale n'est donc pas nulle, c'est normal.
-- La trace n'est pas la forme de la trajectoire. Elle renseigne sur l'évolution globale de l'accélération et de la vitesse.
-- La forme de la trace est la même quelle que soit la position initiale de la bande. Seule change la correspondance avec les courbes imprimées.
-- La bande porte des courbes prévisionnelles imprimées. Le tutoriel les décrit ainsi : ligne de guidage correspondant à l'initialisation, ligne de risque de satellisation, ligne de guidage de portée potentielle, indicateur de vitesse de satellisation, profil complet de portance. Le tutoriel précise lui-même que ces traductions sont suspectes (documentation confuse).
-- Pilotage : on compare la courbe tracée à la courbe de l'initialisation la plus proche, à la courbe rouge de la marge à ne pas dépasser (risque de rester en orbite) et aux lignes d'évolution possibles.
-- La rentrée type : le freinage augmente, la portance remonte la capsule, le stylet remonte quand le vaisseau ressort de l'atmosphère, il stagne pendant le vol balistique hors atmosphère, puis une seconde courbe apparaît à la rentrée finale. Chaque ouverture de parachute provoque un pic de freinage, puis l'impact dépasse 10 g.
-- Dans NASSP (Project Apollo), la trace de l'EMS peut être enregistrée dans un fichier image (bitmap) qui contient l'équivalent du film de mylar avec les tracés en rouge. Le checklist de retour mentionne le fichier ProjectApollo EMSScroll.bmp, à demander avec l'interrupteur de la figure 4 mis vers le haut sur GTA. La procédure détaillée est dans le document PRÉAMBULE du tutoriel, page 16.
+![L'EMS sur le panneau 1 : sélecteur FUNCTION, interrupteur MODE, enregistreur, voyants .05 G et SPS THRUST, indicateur de roulis, compteur ΔV/RANGE, poussoir ΔV/EMS SET, avec l'altimètre et le MASTER ALARM du panneau 1 (dessin du guide d'entraînement G&C, vaisseau 103)](img/ems-panneau1.png)
 
-## Les seuils de rentrée
+### Les commandes
 
-| Seuil | Signification |
+| Commande | Rôle |
 |---|---|
-| 0,05 g | Détection de l'interface d'entrée : voyant 0,05 G allumé, début de la trace. Le checklist donne EI à 400 000 ft |
-| 10 s après le 0,05 g | Le comparateur compare l'accélération à deux seuils critiques |
-| Freinage trop fort | Le voyant du haut de l'indicateur de roulis s'allume : il faut diriger la portance plus vers le haut (tête du CM vers la Terre) pour pénétrer moins vite dans l'air dense |
-| Freinage inférieur à 0,2 g | L'angle de pénétration est trop faible : il faut diriger la portance vers le bas pour augmenter la plongée |
+| Sélecteur FUNCTION (les checklists l'appellent EMS TEST ou EMS FUNC) | 12 positions, voir le tableau suivant. |
+| Interrupteur MODE | STBY alimente l'EMS et l'empêche de fonctionner, mais les réglages restent possibles. NORMAL est la position de travail et de test. BACKUP/VHF RNG est le secours, et la position pour la distance VHF (voir plus bas). Sur le dessin du guide de 1967, les positions s'appellent AUTO, STBY et MAN ; les manuels Block II et les checklists écrivent NORMAL, STBY et BACKUP. |
+| Poussoir bipolaire ΔV/EMS SET | Fait varier le compteur ou fait défiler la bande, selon la position du sélecteur. Cran léger : le compteur varie de 0,25 par seconde, la bande défile à 30 ft/s par seconde. Cran à fond : 127,5 par seconde pour le compteur, 480 ft/s par seconde pour la bande. Dans NASSP, le clic gauche (BGS) donne le cran à fond et le clic droit (BDS) le cran léger. |
+| GTA (capot du dessus) | Test au sol seulement : il simule une accélération nulle. Il reste coupé en vol. |
+| ENTRY EMS ROLL et ENTRY .05 G | Deux interrupteurs de la zone ENTRY du panneau 1D. EMS ROLL envoie le roulis du GDC à l'indicateur de roulis. .05 G couple les vitesses de roulis et de lacet pour l'affichage du roulis par rapport à l'axe de stabilité. |
+| Disjoncteurs EMS MNA et MNB | Panneau 8. L'EMS est alimenté par les deux bus. |
+| GDC ALIGN et molette de lacet de l'ATTITUDE SET | Servent à caler l'indicateur de roulis avant la rentrée. |
 
-Angles de pénétration cités par le tutoriel (figure 83) : standard 6,5°, trop fort 7,3° (avec dépassement de 12 g), trop faible 5,7°. Retour lunaire : environ 36 500 ft/s (soit 11 100 m/s environ). Le corridor de rentrée est la zone entre les deux trajectoires limites : en dessous de l'angle minimal le vaisseau rebondit et repart en orbite elliptique, au-dessus la décélération est excessive.
+### Les positions du sélecteur FUNCTION
 
-Le tutoriel donne des exemples de g maximaux subis aux missions historiques, de 3,33 g (Apollo 7) à 7,19 g (Apollo 16) : les retours lunaires sont plus sévères que les retours d'orbite basse. Les vitesses d'initialisation de la bande dépendent du type de retour (voir plus bas).
+| Position | Usage |
+|---|---|
+| OFF | Coupe l'EMS, sauf le voyant SPS THRUST et l'indicateur de roulis. |
+| EMS TEST 1 | Teste le seuil bas du .05 G. Le poussoir fait défiler la bande. |
+| EMS TEST 2 | Teste le seuil haut du .05 G. |
+| EMS TEST 3 | Teste le seuil bas des voyants de corridor. Le poussoir règle le compteur (pour l'essai 4). |
+| EMS TEST 4 | Teste les circuits de distance, le servo de l'accélération et le traceur. |
+| EMS TEST 5 | Teste le seuil haut des voyants de corridor. Le poussoir fait défiler la bande. |
+| RNG SET | Règle le compteur sur la distance à parcourir jusqu'à l'amerrissage. |
+| Vo SET | Règle la bande sur la vitesse inertielle prévue à 0,05 G. |
+| ENTRY | Position de rentrée. |
+| ΔV TEST | Autotest des circuits ΔV. |
+| ΔV SET / VHF RNG | Règle le compteur sur le ΔV de la manœuvre. Sert aussi à afficher la distance VHF. |
+| ΔV | Position de poussée : l'accéléromètre fait décompter le compteur. |
 
-Côté CMC : P63 détecte le 0,05 g et sélectionne P64 (fiche P61-P67). P64 sélectionne P67 à 0,2 g si la vitesse est inférieure à 27 000 ft/s à 0,05 g (guide E-2448).
+### Ce qu'on lit
 
-## Le compteur ∆V/RANGE
+| Indicateur | Ce qu'il dit |
+|---|---|
+| Voyant .05 G | La décélération a atteint 0,05 g : c'est l'entrée dans l'atmosphère. Il lance le tracé, le défilement de la bande et le compte à rebours de distance. Il s'éteint si la décélération retombe à 0,02 g. |
+| Voyant SPS THRUST | Le SPS est allumé. Aucun interrupteur de l'EMS ne l'inhibe, il suffit que les disjoncteurs EMS soient armés. |
+| Indicateur de roulis (RSI) | Montre la direction de la portance. Le zéro est l'aiguille vers le haut. Pendant la rentrée, il tourne dans le sens opposé au roulis du vaisseau. Un voyant en haut et un en bas apparaissent environ 10 s après le .05 G (voir « Pendant la rentrée »). |
+| Compteur ΔV/RANGE | De −1000,0 à 14 000,0, au dixième. En poussée : ΔV restant en ft/s. En rentrée : distance en n. mi. jusqu'à l'amerrissage. En rendez-vous : distance au LM. |
+| Enregistreur (scroll) | Le stylet descend avec l'accélération (échelle de 0 en haut à 10 g en bas), et la bande défile de droite à gauche avec la variation de vitesse (échelle en ft/s × 1000). |
 
-Bien que placé sur le boîtier EMS, il a trois emplois selon la phase de la mission et le programme du CMC. Il demande toujours un calibrage à une valeur initiale.
+L'altimètre, en haut du dessin, est un instrument à part. L'indicateur d'accélération, en haut à gauche du panneau 1, a lui aussi son propre accéléromètre, indépendant de celui de l'EMS.
 
-| Phase | Ce qu'il indique | Calibrage |
-|---|---|---|
-| Manœuvre ∆V (SPS) | Variation de vitesse restant à fournir, en ft/s | Sélecteur sur ∆V SET/VHF RNG, valeur forcée avec le poussoir ∆V / EMS SET. Le tutoriel donne par exemple −5,4 dans un de ses exercices |
-| Rendez-vous | Distance entre le CM et le LM (utilisé avec le radar VHF, position ∆V SET/VHF RNG) | — |
-| Rentrée | Distance à parcourir jusqu'à l'amerrissage, en milles marins | Position RNG SET du sélecteur et poussoir ∆V / EMS SET, avec la distance estimée entre le point d'interface et l'amerrissage |
+## Utilisation pendant la mission
 
-En rentrée, une fois la distance préchargée, le compteur décompte à partir des accélérations intégrées, et affiche le chemin restant jusqu'à l'impact.
+### Poussée du SPS (ΔV)
 
-Pour afficher le ∆V/RANGE en poussée : sélecteur sur ∆V et interrupteur MODE sur NORMAL (ou BACKUP).
+1. Sélecteur sur ΔV SET, puis régler le compteur sur le ΔV de la manœuvre avec le poussoir.
+2. Sélecteur sur ΔV, interrupteur MODE sur NORMAL.
+3. Pendant la poussée sur +X, le compteur décompte. Il remonte si on pousse sur −X aux RCS. En BACKUP il ne fait que décroître.
+4. Avec la commande par la SCS (SC CONT sur SCS, ou levier de translation vers CW), l'EMS autorise l'allumage et coupe le SPS quand le compteur arrive à zéro. Le poussoir THRUST ON n'allume pas le SPS tant que le compteur est négatif. Si la poussée est guidée par le CMC, le compteur sert de repère pour couper à la main si la coupure automatique échoue.
+5. Coupure de secours, dans toute configuration : placer les deux interrupteurs AV THRUST (A et B) sur OFF.
 
-## Procédure de test (pré-lancement et avant une poussée SPS)
+### Test avant lancement et avant une poussée
 
-Les checklists SERVITUDES, PRÉ-LANCEMENT et URGENCES la désignent comme « Procédure de test du système EMS (Retour et ∆V) », page 3 des SERVITUDES. Un autotest des fonctions ∆V est demandé avant le lancement et avant toute manœuvre au SPS :
+La checklist de test de l'EMS (« EMS Prelaunch Test » dans la checklist de l'équipage de secours) le fait avant le lancement. Les checklists de poussée demandent d'en refaire la partie ΔV avant un allumage du SPS.
 
-1. Si pré-lancement : couvercle de sécurité GTA ouvert, position haute.
-2. MODE sur STBY.
-3. Sélecteur EMS TEST sur ∆V SET/VHF RNG (mode vérification).
-4. Forcer la valeur 1586,8 avec le poussoir ∆V / EMS TEST. Le checklist précise la variation du compteur : BGS 127,5 toutes les secondes, BDS 0,25 ft/s toutes les secondes.
-5. Sélecteur sur ∆V TEST.
-6. MODE de STBY sur NORMAL.
-7. Attendre l'allumage d'un témoin (son symbole n'est pas dans le texte extrait, à confirmer sur le PDF), puis vérifier que la valeur résiduelle reste dans les limites −0,1 et −41,5 m/s.
-8. MODE de NORMAL sur STBY et sélecteur sur OFF.
-9. Si pré-lancement : GTA en position basse et sécuriser.
+**Préparation.** Sélecteur sur OFF, disjoncteurs EMS MNA et MNB armés (panneau 8), MODE sur STBY.
 
-## Initialisation pour la rentrée
+**Test ΔV :**
+1. Sélecteur sur ΔV, MODE sur NORMAL. Le compteur ne doit pas dériver de plus de 0,1 en 10 s.
+2. Sélecteur sur ΔV SET, régler le compteur sur +1586,8.
+3. Sélecteur sur ΔV TEST. Une accélération simulée fait décroître le compteur pendant 10 s, le voyant SPS THRUST s'allume.
+4. Le compteur doit s'arrêter entre −0,1 et −41,5 ft/s, et le voyant s'éteint.
+5. MODE sur STBY (puis sélecteur sur OFF si l'EMS n'est plus utilisé).
 
-Checklist de retour (page 7, « Initialiser l'enregistreur EMS »), à faire avant d'entrer dans l'atmosphère. Le sélecteur EMS TEST passe dans l'ordre sur les positions suivantes (numérotées 1 à 5 dans le checklist, noms réels non donnés) :
+**Test de rentrée :** cinq essais, un par position EMS TEST de 1 à 5.
+- Essai 1 : état de repos, les quatre voyants éteints, compteur à 0,0. Caler la bande sur le début d'un motif d'autotest.
+- Essai 2 : le voyant .05 G s'allume seul.
+- Essai 3 : .05 G puis, 10 s plus tard, le voyant du bas du RSI (portance vers le bas). Régler ensuite le compteur sur 58,0 n. mi.
+- Essai 4 : .05 G ; pendant 10 s la trace reste dans le motif et finit dans son coin inférieur droit ; le compteur décroît jusqu'à 0,0 à 0,2 n. mi. près.
+- Essai 5 : .05 G puis le voyant du haut du RSI (portance vers le haut) ; le stylet trace une ligne de 9 g à 0,28 g, puis de 0,28 g à 0,0 à 0,1 g près (après STBY).
+
+Ces valeurs sont celles de la checklist de l'équipage de secours.
+
+### Préparer la rentrée
+
+À faire avant d'atteindre l'atmosphère. Le CMC donne les valeurs d'initialisation (voir « Liens avec le CMC »).
+
+1. Caler le RSI : ATT SET sur GDC, EMS ROLL en position haute, puis appuyer sur GDC ALIGN en agissant sur la molette de lacet de l'ATTITUDE SET (le RSI tourne alors avec la molette). Le zéro est l'aiguille vers le haut.
+2. Autotest en vol : sélecteur sur les positions 1 à 5, comme dans la checklist de retour (« Initialiser l'enregistreur EMS ») :
 
 | Position | Action et vérification |
 |---|---|
-| Départ | Vérifier MODE sur STBY |
-| 1 | Replace le stylet en haut, force ∆V/RANGE à zéro, éteint le voyant 0,05 G. Le poussoir ∆V / EMS SET fait défiler la bande : caler sur un début de secteur de vérification du moteur |
-| 2 | Le voyant 0,05 G s'allume sur le RSI au bout de 9 secondes (test du délai) |
-| 3 | Le témoin LIFT DOWN s'allume au bout de 9 secondes. Le poussoir ∆V / EMS SET permet de vérifier ∆V/RANGE (valeurs maximales entre −1000,0 et 14 000,0) |
-| 4 | Éteint LIFT DOWN et déclenche un tracé de test |
-| 5 | Replace le stylet en haut et force ∆V/RANGE à zéro. Avec ∆V / EMS SET, faire défiler la bande à la vitesse d'arrivée estimée à l'interface (échelle du bas, ft/s × 1000) |
-| RNG SET | Éteint le voyant 0,05 G. Précharger avec ∆V / EMS SET la distance estimée entre le point d'interface et le point d'amerrissage (en n. mi.) |
-| ENTRY | Boîtier armé pour se déclencher à la détection de l'interface d'entrée |
+| Départ | Vérifier MODE sur STBY. |
+| 1 | Remonte le stylet, force ΔV/RANGE à zéro, éteint le .05 G. Le poussoir fait défiler la bande : la caler sur un début de secteur de vérification. |
+| 2 | Le voyant .05 G s'allume au bout de 9 secondes. |
+| 3 | Le témoin LIFT DOWN s'allume au bout de 9 secondes. Le poussoir permet de vérifier ΔV/RANGE (valeurs maximales entre −1000,0 et 14 000,0). |
+| 4 | Éteint LIFT DOWN et déclenche un tracé de test. |
+| 5 | Remonte le stylet, force ΔV/RANGE à zéro. Avec le poussoir, faire défiler la bande à la vitesse d'arrivée prévue à l'interface (échelle du bas, ft/s × 1000). |
 
-Ensuite : MODE de STBY sur NORMAL, puis SC CONT sur CMC et CMC MODE sur AUTO (pour une rentrée automatique).
+3. Sélecteur sur RNG SET : éteindre le .05 G, puis précharger avec le poussoir la distance prévue entre l'interface et l'amerrissage, en n. mi.
+4. Sélecteur sur ENTRY : l'EMS est armé pour se déclencher à la détection de l'atmosphère. MODE sur NORMAL.
+5. Rentrée automatique : SC CONT sur CMC et CMC MODE sur AUTO. Pour piloter à la main avec l'EMS, le tutoriel garde SC CONT sur SCS et CMC MODE sur FREE.
+6. Armer EMS ROLL (ROLL) et ENTRY .05 G (sur .05 G) à l'approche de la rentrée.
 
-Pour la vitesse d'arrivée et la distance, le checklist renvoie aux valeurs de sa page 9 (vitesse en m/s, distance en n. mi.), obtenues avec l'affichage N63 du CMC (voir plus bas).
+### Pendant la rentrée
 
-À l'approche de la rentrée, le checklist demande d'autre part : EMS ENTRY sur ROLL et l'interrupteur ENTRY sur 0,05 G. Le sélecteur EMS TEST sur ENTRY et MODE sur NORMAL sont aussi demandés dans les procédures d'urgence : attendre l'illumination du voyant 0,05 G, puis ENTRY sur ROLL et sur 0,05 G.
+1. Le voyant .05 G s'allume : le stylet et la bande démarrent. Recaler au besoin le RSI avec GDC ALIGN (le tutoriel le fait à ce moment).
+2. Environ 10 s plus tard, un des deux voyants du RSI s'allume, selon que la décélération est supérieure ou inférieure à environ 0,262 g. L'aiguille doit être dirigée vers le voyant allumé :
+   - voyant du haut : décélération trop forte (l'angle d'entrée est trop raide), il faut tourner la portance vers le haut (tête du CM vers la Terre) pour entrer moins vite dans l'air dense ;
+   - voyant du bas : décélération trop faible, il faut tourner la portance vers le bas pour plonger davantage.
+   Ces voyants ne valent que pour une rentrée lunaire (environ 35 000 ft/s) et s'éteignent quand l'accélération dépasse 2 g.
+3. On pilote en roulis : tenir l'aiguille du RSI vers le haut pour une rentrée nominale, la capsule étant stable en incidence. Le tutoriel recommande de ne corriger que si l'écart dépasse environ 5°.
+4. On compare le tracé à la courbe imprimée la plus proche de l'initialisation, à la courbe rouge de la marge à ne pas dépasser (au-delà on reste en orbite) et aux lignes d'évolution possibles.
+5. Le compteur décompte la distance restante. Chaque ouverture de parachute fait un pic de freinage sur le tracé, puis l'impact dépasse 10 g.
 
-## Valeurs d'initialisation
+**Si le circuit .05 G est en panne :** placer MODE sur BACKUP/VHF RNG. Cela lance le défilement de la bande et le décompte de distance et allume le voyant .05 G, mais les voyants de corridor ne fonctionnent plus.
 
-| Cas | Valeur | Source |
-|---|---|---|
-| Vitesse d'arrivée, retour d'orbite basse | Le tutoriel place la bande à 23 100 ft/s (environ 7 040 m/s) | Tutoriel, exemple |
-| Retour lunaire | Environ 36 500 ft/s, soit 11 100 m/s | Tutoriel, figure 83 |
-| Exemple d'initialisation | Stylet au repère 35,6, avec la courbe la plus proche mise en évidence | Tutoriel, figure 117 |
-| Distance de plané | Le tutoriel propose 1 350 n. mi. comme valeur vraisemblable dans l'exercice d'initialisation à la main | Tutoriel |
+### Rendez-vous
+
+Sélecteur sur ΔV SET/VHF RNG et MODE sur BACKUP/VHF RNG : le compteur affiche la distance au LM.
+
+## Lire la bande graphique
+
+- Le stylet descend quand l'accélération augmente et la bande se déplace avec la perte de vitesse. La trace ne reproduit donc pas la forme de la trajectoire. Le déplacement est proportionnel à la variation de vitesse inertielle, pas à la vitesse instantanée : le tracé ne finit pas à vitesse nulle, c'est normal.
+- La forme du tracé ne dépend pas de la position initiale de la bande. Seule change la correspondance avec les courbes imprimées.
+- La bande porte quatre motifs de rentrée (deux motifs « 3 500 n. mi. » et deux motifs « sans sortie de l'atmosphère »), des motifs d'autotest en vol et au sol, et les instructions de rentrée, de ΔV et de distance VHF. Les courbes servent à comparer la pente du tracé à celle des lignes imprimées (début de décélération, fin de décélération, potentiel de portée).
+- Rentrée type : le freinage augmente, la portance remonte la capsule, le stylet remonte quand le vaisseau ressort de l'atmosphère, il stagne pendant le vol balistique, puis une seconde courbe apparaît à la rentrée finale.
+- Dans NASSP, la trace peut être écrite dans un fichier image (ProjectApollo EMSScroll.bmp) : interrupteur GTA mis vers le haut. La procédure est dans le document PRÉAMBULE du tutoriel, page 16.
+
+## Valeurs de référence
+
+| Valeur | Source |
+|---|---|
+| Voyant .05 G : 0,05 g (à 0,005 g près) ; s'éteint à 0,02 g | Manuel Block II |
+| Évaluation du corridor : environ 10 s après le .05 G, seuil 0,262 g (à 0,009 g près) | Manuel Block II, *Displays and Controls* |
+| Entrée dans l'atmosphère (EI) à 400 000 ft | Checklist de retour |
+| Angles d'entrée : standard 6,5°, trop fort 7,3° (plus de 12 g), trop faible 5,7° | Tutoriel, figure 83 |
+| Retour lunaire : environ 36 500 ft/s (11 100 m/s) | Tutoriel |
+| Retour d'orbite basse : bande à 23 100 ft/s (7 040 m/s environ) | Tutoriel, exemple |
+| Exemple d'initialisation : stylet au repère 35,6 | Tutoriel, figure 117 |
+| Distance de plané : 1 350 n. mi. proposés pour un exercice d'initialisation à la main | Tutoriel |
+| g maximaux des missions : de 3,33 g (Apollo 7) à 7,19 g (Apollo 16) | Tutoriel |
 
 ## Liens avec le CMC
 
-- **N63** (V06 N63, P61/P62) : R1 distance entre l'altitude EMS et le point d'impact (n. mi.), R2 vitesse inertielle prévue, R3 temps jusqu'à l'altitude EMS. Ces valeurs sont à noter pour initialiser l'EMS (fiches P61-P67 et N-vitesses-orbite-et-rendez-vous).
+- **N63** (V06 N63, P61/P62) : R1 distance entre l'altitude EMS et le point d'impact (n. mi.), R2 vitesse inertielle prévue, R3 temps jusqu'à l'altitude EMS. On note ces valeurs pour initialiser l'EMS (fiches P61-P67 et N-vitesses-orbite-et-rendez-vous).
 - **N64** (P63/P64) : le livret NASSP affiche R3 en distance × 10.
-- **R30, N50** : donnent l'erreur d'amerrissage en poussée et en orbite (voir la fiche R30).
-- **P40 et poussées SPS** : les checklists de poussée demandent sélecteur EMS TEST sur ∆V et MODE sur NORMAL. Dans le mode de poussée contrôlé par l'EMS (SC CONT sur SCS ou levier THC vers CLOCKWISE) le compteur ∆V/RANGE doit être supérieur ou égal à 0, et la poussée est commandée avec THRUST ON. Le checklist de TLI demande aussi EMS TEST sur ∆V et MODE sur NORMAL.
-- **Rentrée sans CMC** : le tutoriel pilote la rentrée à la main avec l'EMS (CMC hors circuit), en gardant SC CONT sur SCS et CMC MODE sur FREE.
+- **P63 et P64** : P63 détecte le 0,05 g et sélectionne P64. P64 sélectionne P67 à 0,2 g si la vitesse est inférieure à 27 000 ft/s à 0,05 g (guide E-2448).
+- **R30, N50** : erreur d'amerrissage en poussée et en orbite (fiche R30).
+- **P40 et poussées SPS** : les checklists demandent sélecteur sur ΔV et MODE sur NORMAL ; la checklist de TLI aussi.
 
-*Remarques :*
-- Le tutoriel donne la conversion « V en ft/s = V en m/s / 0,348 » (checklist de retour, page 7). Ce facteur est incohérent avec les exemples du même texte (23 100 ft/s ≈ 7 040 m/s, soit un rapport de 0,3048, le facteur ft/m). À corriger ou à traiter comme une coquille.
-- Les noms des positions 1 à 5 du sélecteur ne figurent pas dans les textes disponibles, seulement leurs numéros et leurs effets. Les positions ∆V SET/VHF RNG, ∆V TEST, ∆V, RNG SET et ENTRY sont, elles, nommées.
-- Le seuil de 0,2 g est cité par le tutoriel pour l'angle de pénétration trop faible, et par le guide E-2448 pour la transition P64 vers P67 : ce sont deux mentions distinctes, je n'ai pas pu confirmer qu'elles désignent le même seuil de l'EMS.
-- Le seuil de freinage « trop fort » du comparateur n'est pas chiffré dans les textes disponibles.
-- Les documents ne précisent pas l'alimentation électrique de l'EMS ni les disjoncteurs concernés : non traité ici.
+## Remarques
+
+- La conversion « V en ft/s = V en m/s / 0,348 » du tutoriel est fausse : un pied vaut 0,3048 m. Ses exemples (23 100 ft/s pour 7 040 m/s) suivent bien le rapport 0,3048, mais l'exemple « 10 750 m/s = 30 890 ft/s » utilise 0,348. À traiter comme une coquille.
+- Les noms des positions du sélecteur (EMS TEST 1 à 5, Vo SET, RNG SET, ENTRY, ΔV TEST, ΔV SET/VHF RNG, ΔV) viennent du manuel Block II. La checklist de retour les numérote seulement de 1 à 5.
+- Le seuil de 0,2 g de P64 vers P67 (CMC) et le seuil de 0,262 g des voyants de corridor (EMS) sont deux seuils distincts.
+- Pour le voyant SPS THRUST, *Displays and Controls* parle d'une commande de poussée vers le SPS, le manuel Block II d'une masse présente sur les électrovannes. J'ai retenu la seconde, plus précise.
+- Les limites du test ΔV (−0,1 à −41,5) sont en ft/s dans la checklist de l'équipage de secours, comme le compteur.
+- Le tutoriel donne cinq noms aux courbes imprimées sur la bande (ligne d'initialisation, risque de satellisation, portée potentielle, vitesse de satellisation, profil de portance) et précise lui-même que cette traduction est suspecte. Je ne les ai pas repris.
+- La position du poussoir de test et des interrupteurs ENTRY sur le panneau 1 (partie droite, 1D) vient de *Displays and Controls*. Je n'ai pas d'image lisible de ces interrupteurs.

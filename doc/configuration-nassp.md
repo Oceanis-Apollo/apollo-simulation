@@ -8,9 +8,9 @@ On décrit ici la configuration pour *NASSP 8.0/Orbiter 2016 Beta r90* décrite 
 - Parameters / Gravity-gradient torque: unchecked  
 - Parameters / Atmospheric wind effects: unchecked  
 - Visual effects: libre 
-- Visual effects / surface elevation, using: linear interpolation  
-- Visual effects / Particle streams: checked  
-- Visual effects / Local light sources: checked  
+- Visual effects / Planetary Effects / surface elevation, using: linear interpolation  
+- Visual effects / General Effects / Particle streams: checked  
+- Visual effects / General Effects / Local light sources: checked  
 - Modules / XRSound: checked  
 - Modules / ProjectApolloMFD: checked    
 - Modules / ApolloRTCCMFD: checked  

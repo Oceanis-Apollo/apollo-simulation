@@ -190,10 +190,10 @@ Ces deux petits contrôles portent sur des circuits qui ne servent pas pendant l
 
 | Temps (GET) | Text | Panel | Man | Ce qu'on fait et pourquoi |
 |---|---|---|---|---|
-|  | cb FC 1 RAD - close | 226 |  | Début du contrôle des radiateurs des piles à combustible. On arme le disjoncteur de la commande du radiateur de la pile 1. Les piles dégagent de la chaleur évacuée par des radiateurs, dont la régulation doit être alimentée. |
+|  | cb FC 1 RAD - close | 226 |  | Début du contrôle des radiateurs des piles à combustible. On arme le disjoncteur de la commande du radiateur de la pile 1. Les piles dégagent de la chaleur évacuée par des radiateurs passifs ; ce qui a besoin de courant, ce sont les vannes qui contournent une partie de leur surface (disjoncteur RAD/REACS de la pile, panneau 226). Sans courant, le commutateur FUEL CELL RADIATORS n'agit plus sur la vanne. |
 |  | cb FC 2 RAD - close | – |  | Même disjoncteur pour la pile 2. |
 |  | cb FC 3 RAD - close | – |  | Même disjoncteur pour la pile 3. |
-|  | FC Rad tb (all) - grey | 3 |  | Les trois témoins de radiateur doivent être gris : les commandes sont alimentées et les vannes dans leur position normale. Un témoin resté rayé signalerait un défaut d'alimentation ou de position. |
+|  | FC Rad tb (all) - grey | 3 |  | Chaque pile a son témoin, au-dessus de son commutateur FUEL CELL RADIATORS. Gris veut dire que la pile utilise son radiateur en entier, rayé qu'une partie (3/8) est contournée, ce qui correspond à la position EMER BYPASS. Les trois doivent être gris ici. Un témoin rayé n'est pas forcément une panne : il indique que le contournement est en service, et c'est au commutateur qu'on regarde pour savoir si c'est voulu. Ce que le manuel ne dit pas, c'est ce que le témoin montre quand le disjoncteur est ouvert ou si la commande n'est pas alimentée. |
 |  | cb FC 1 RAD - open | 226 |  | Le contrôle fait, on rouvre le disjoncteur de la pile 1 : la configuration de départ est rétablie. |
 |  | cb FC 2 RAD - open | – |  | On rouvre celui de la pile 2. |
 |  | cb FC 3 RAD - open | – |  | On rouvre celui de la pile 3. |
@@ -234,7 +234,7 @@ On entre dans la partie « configuration » de la checklist : au lieu de tester,
 |  | H2O ACCUM 1 - RMTE | – |  | L'accumulateur d'eau 1 est sur RMTE (commande à distance), c'est-à-dire pilotée par le système et non à la main. |
 |  | H2O ACCUM 2 - RMTE | – |  | Même réglage pour l'accumulateur d'eau 2. |
 |  | Close cool cont atten pnl | – |  | On referme le volet pour protéger ces commandes de tout contact accidentel. |
-|  | MAIN REG A vlv - open | 351 |  | On ouvre la section A du régulateur principal d'oxygène. Ce régulateur ramène la pression de l'oxygène à une valeur utilisable par les systèmes ; il est en deux sections qui travaillent normalement ensemble. |
+|  | MAIN REG A vlv - open | 351 |  | On ouvre la section A du régulateur principal d'oxygène (panneau 351). Le Block II dit qu'il réduit la pression d'alimentation à 85-110 psig pour les composants du sous-système, et que le régulateur est double, normalement utilisé en parallèle : deux vannes à l'entrée permettent d'isoler l'une des deux sections en cas de panne. |
 |  | MAIN REG B vlv - open | – |  | On ouvre la section B : les deux sections sont en parallèle et chacune peut prendre le relais de l'autre. |
 |  | H2O/GLY TK REG sel - BOTH | – |  | Le sélecteur du régulateur qui pressurise les réservoirs d'eau et de glycol est sur BOTH : les deux voies sont utilisées. Cette pression pousse les liquides dans les canalisations, car la pesanteur ne le fait pas en orbite. |
 |  | H2O/GLY TK RELF sel - BOTH | – |  | Même principe pour les soupapes de sécurité de ces réservoirs : les deux voies sont actives, ce qui protège contre une surpression. |
@@ -305,7 +305,7 @@ Ici on s'occupe de la baie d'équipements de droite (*Right-Hand Equipment Bay*,
 |  | cb FC 1 RAD - open | – |  | La commande de radiateur de la pile 1 est rouverte : on l'a testée plus haut et on la laisse hors circuit. |
 |  | cb FC 2 RAD - open | – |  | Même chose pour la pile 2. |
 |  | cb FC 3 RAD - open | – |  | Même chose pour la pile 3. |
-|  | cb FC 1 REACS - open | – |  | Le disjoncteur des vannes de réactifs de la pile 1 reste ouvert. Déduction : l'inverseur de ces vannes n'agit plus, les vannes ne peuvent donc pas être fermées par erreur, ce qui couperait l'alimentation de la pile en hydrogène et en oxygène. |
+|  | cb FC 1 REACS - open | – |  | Le disjoncteur des vannes de réactifs de la pile 1 (panneau 226) reste ouvert. Le Block II explique le montage : avant le lancement, l'inverseur FC REACS VALVES est sur LATCH, ce qui maintient les vannes de réactifs ouvertes pendant la montée, et les trois disjoncteurs REACS sont ouverts pendant la préparation. Ainsi les inverseurs REACTANTS ne peuvent pas fermer ces vannes par erreur, ce qui couperait la pile en hydrogène et en oxygène. Voir EPS.md. |
 |  | cb FC 2 REACS - open | – |  | Même précaution pour la pile 2. |
 |  | cb FC 3 REACS - open | – |  | Même précaution pour la pile 3. |
 |  | cb COAS/TUNL LTG MNB - open | – |  | Le disjoncteur de l'éclairage du collimateur de visée (COAS) et du tunnel reste ouvert : on n'en a pas besoin pour l'instant. |
@@ -353,7 +353,7 @@ Retour aux vannes de l'ECS, cette fois côté gauche, pour l'oxygène, la pressi
 |  | SRG TK RELF vlv - open (CW) | 375 |  | La soupape de décharge du réservoir tampon d'oxygène est ouverte, donc active. D'après mes connaissances générales, ce réservoir sert à la rentrée et la soupape le protège d'une surpression. |
 |  | PLVC sw - NORM | 376 |  | Le commutateur PLVC est sur NORM, son fonctionnement normal. Les manuels fournis n'expliquent pas ce sigle. |
 |  | DEMAND REG sel - BOTH | 380 |  | Le détendeur de demande qui alimente les combinaisons en oxygène a deux sections ; on utilise les deux, pour la redondance. |
-|  | SUIT TEST vlv - OFF | – |  | La vanne de test du circuit des combinaisons est fermée : on suppose qu'elle ne sert qu'à vérifier l'étanchéité des combinaisons. |
+|  | SUIT TEST vlv - OFF | – |  | La vanne SUIT TEST est sur OFF. Le Block II explique qu'elle sert à pressuriser ou dépressuriser le circuit des combinaisons à débit contrôlé pour tester leur étanchéité : PRESS monte à environ 4 psi au-dessus de la cabine en au moins 75 secondes, DEPRESS les dépressurise en au moins 75 secondes, et OFF fait retomber la pression immédiatement. |
 |  | SUIT RETURN vlv - close (push) | – |  | La vanne de retour des combinaisons est fermée en poussant le levier. Les manuels fournis ne détaillent pas cette vanne. |
 |  | PRIM GLY TO RAD - NORM | 325 |  | La vanne qui envoie le glycol primaire vers les radiateurs est sur NORM : le glycol passe dans les radiateurs. La vanne poussée laisse passer le glycol dans les radiateurs, tirée elle les contourne. La checklist de lancement la tirera sur BYPASS à T-00:02:00 : pendant la montée, les radiateurs sont chauffés par le frottement aérodynamique, et le contournement évite que cette chaleur s'ajoute à la charge thermique du module de commande (le manuel Block II cite environ 75 secondes avant le lancement ; la feuille d'Apollo 8 donne T-00:02:00). |
 |  | CAB PRESS RELF vlv (LH) - BOOST/ENTRY | – |  | La soupape de décharge de la cabine (côté gauche) est mise sur BOOST/ENTRY, sa position pour la montée et la rentrée. D'après mes connaissances générales, elle ne laisse alors sortir l'air que si la cabine dépasse nettement la pression extérieure : au sol rien ne sort, et la cabine se vide progressivement pendant la montée. La procédure d'Apollo 7 la remet sur NORMAL après le lancement. |
@@ -616,10 +616,10 @@ C'est le tableau principal de droite, celui des piles à combustible. La séquen
 
 | Temps (GET) | Text | Panel | Man | Ce qu'on fait et pourquoi |
 |---|---|---|---|---|
-|  | FC1 RAD - off (ctr) | 3 |  | Début de la configuration du tableau principal de droite, celui des piles à combustible. La commande de radiateur de la pile 1 est au centre : le radiateur est en régulation automatique. |
+|  | FC1 RAD - off (ctr) | 3 |  | Début de la configuration du tableau principal de droite, celui des piles à combustible. Le commutateur FUEL CELL RADIATORS de la pile 1 est au centre : c'est sa position de repos, il est à rappel. NORMAL (radiateur entier) et EMER BYPASS (3/8 du radiateur contournés) sont les deux positions qu'on commande, puis il revient au centre. |
 |  | FC2 RAD - off (ctr) | – |  | Même réglage pour la pile 2. |
 |  | FC3 RAD - off (ctr) | – |  | Même réglage pour la pile 3. |
-|  | FC RAD tb (all) - gray | – |  | Les trois témoins de radiateur sont gris : les radiateurs sont dans leur position normale. |
+|  | FC RAD tb (all) - gray | – |  | Les trois témoins de radiateur sont gris : chaque pile utilise son radiateur en entier. Rayé voudrait dire qu'une partie est contournée. Cette mesure est distincte de FC RAD TEMP LOW, qui est rayé quand le glycol à la sortie du radiateur de la pile sélectionnée est à −30 °F ou moins, gris au-dessus. |
 |  | FC1 HTRS - on (up) | – |  | Le réchauffeur de la pile 1 est allumé : la pile doit rester en température pour que la réaction chimique se fasse correctement. |
 |  | FC2 HTRS - on (up) | – |  | Même chose pour la pile 2. |
 |  | FC3 HTRS - on (up) | – |  | Même chose pour la pile 3. |
@@ -720,7 +720,7 @@ Suite du tableau de droite : on pose la configuration des communications (liaiso
 |  | UP TLM CMD - RSET | – |  | On remet à zéro le décodeur de commandes montantes, ce qui efface un éventuel état erroné. |
 |  | UP TLM CMD - OFF | – |  | Le décodeur est ensuite mis sur OFF. |
 |  | PWR AMPL tb - bp | – |  | Le témoin d'amplificateur est rayé : l'amplificateur n'est pas alimenté, ce qui est normal puisque la bande S est éteinte pour le moment. |
-|  | TAPE MOTION tb - bp | – |  | Le témoin de l'enregistreur est rayé : la bande est arrêtée. |
+|  | TAPE MOTION tb - bp | – |  | Le témoin TAPE MOTION doit être rayé d'après la feuille. Le manuel Displays and Controls dit qu'il est rayé quand la bande défile et gris quand elle est arrêtée ; or la bande n'a pas encore été lancée ici, donc la feuille et le manuel ne concordent pas (désaccord non résolu, voir la fiche TELECOM). |
 |  | S BD ANT OMNI A - B | – |  | On sélectionne l'antenne omnidirectionnelle B. |
 |  | S BD ANT OMNI - OMNI | – |  | On met l'antenne en mode omnidirectionnel : elle émet dans toutes les directions, sans avoir besoin d'être pointée. |
 |  | VHF AM SQLCH A - noise +1 (2) | – |  | On règle le seuil de bruit (squelch) du récepteur A à un cran au-dessus du bruit : il ne s'ouvrira pas sur le bruit de fond, mais sur un signal. |
@@ -738,13 +738,13 @@ Suite du tableau de droite : on pose la configuration des communications (liaiso
 |  | TAPE RCDR FWD - off (ctr) | – |  | Une fois rembobinée, on arrête l'enregistreur : la bande est prête pour le vol. |
 |  | SCE PWR - NORM | – |  | L'équipement de conditionnement des signaux (SCE) est alimenté normalement : il met en forme les mesures du vaisseau avant leur envoi. |
 |  | PMP PWR - NORM | – |  | Même chose pour le processeur de prémodulation (PMP), qui prépare les données pour la transmission. |
-|  | PCM BIT RATE - HI | – |  | Le débit de télémesure est élevé : plus d'informations sont envoyées au sol. La feuille ne dit pas quand il sera réduit. |
+|  | PCM BIT RATE - HI | – |  | Le débit de télémesure PCM est sur HIGH, le mode normal : 51,2 kbit/s contre 1,6 kbit/s en LOW (Block II). Plus d'informations sont envoyées au sol et à l'enregistreur de bande. En position LOW, le sol peut commander le débit élevé par la liaison montante (UDL). |
 |  | MSN TIMER - RSET | 2 |  | On remet à zéro le chronomètre de mission de ce panneau. |
 |  | MSN TIMER ind - zero | – |  | L'affichage doit être à zéro. |
 |  | MSN TIMER - START | – |  | On le démarre. |
 |  | MSN TIMER ind - counting up | – |  | Il compte vers le haut : le chronomètre fonctionne. |
 |  | C/W NORM - ACK | – |  | Le système d'alarmes est mis sur ACK, comme à la fin des tests précédents. |
-|  | C/W CSM - CSM | – |  | Il surveille le module de commande et le module de service ensemble. |
+|  | C/W CSM - CSM | – |  | Le deuxième commutateur du système d'alarmes est sur CSM : il surveille le module de commande et le module de service ensemble, ce qui convient avant la séparation (voir C&WS). |
 |  | C/W PWR - 1 (up) | – |  | Il est alimenté par sa source 1 (le manuel ne désigne aucune des deux sources comme principale). |
 |  | C/W LAMP TEST sw - ctr | – |  | Le commutateur de test est revenu au centre. Les réglages du système d'alarmes sont ainsi revérifiés avant le lancement. |
 |  | PL VENT vlv - push | – |  | La commande de ventilation d'après-amerrissage est poussée : verrouillée. |

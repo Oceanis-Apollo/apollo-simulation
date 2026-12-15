@@ -48,8 +48,8 @@ Température des réservoirs d'hélium, quantité d'ergols et pression du carbur
 |  | SM RCS IND sw - PRPLNT QTY | – |  | Le sélecteur SM RCS IND passe sur PRPLNT QTY : quantité d'ergols. |
 |  | SM RCS PRPLNT QTY ind - record | – |  | On note la quantité d'ergols. Le classeur ne donne pas de valeur. |
 |  | SM RCS SEC FUEL PRESS ind - 178-192 psi | – |  | La pression du carburant secondaire doit être entre 178 et 192 psi. Le Block II donne une alarme C&WS au-dessous de 145 psia et au-dessus de 215 psia, par groupe. |
-|  | When SM RCS SEC FUEL PRESS ind - < 150 psi | – |  | Condition : si la pression du carburant secondaire tombe sous 150 psi, on passe à la ligne suivante. Ce seuil est un peu au-dessus de celui de l'alarme (145 psia, Block II). Attendre 5 s. |
-|  | SM RCS SEC FUEL PRESS - OPEN | – |  | On met SEC FUEL PRESS sur OPEN. Cette commande n'est pas expliquée dans les manuels consultés ; d'après le contexte, elle rouvre la pressurisation du circuit secondaire (interprétation). |
+|  | When SM RCS SEC FUEL PRESS ind - < 150 psi | – |  | Condition : si la pression du carburant secondaire tombe sous 150 psi, on passe à la ligne suivante. Le Block II explique ce que mesure cette pression : le capteur est placé en aval du réservoir de carburant primaire, et une chute de pression indique que ce réservoir est vide. L'alarme C&WS se déclenche à 145 psia ; le seuil de 150 psi de la feuille est juste au-dessus. Attendre 5 s. |
+|  | SM RCS SEC FUEL PRESS - OPEN | – |  | On met SEC FUEL PRESS sur OPEN (position à rappel). Le Block II décrit cette vanne : elle laisse passer l'hélium régulé vers le réservoir de carburant secondaire, et on ne l'ouvre que lorsque le carburant primaire est épuisé, ce que la chute de pression de la ligne précédente indique. OPEN la verrouille ouverte magnétiquement, CLOSE la déverrouille, et le centre coupe l'alimentation. Aucun témoin ne montre sa position sur le tableau. |
 
 ---
 
@@ -57,5 +57,5 @@ Température des réservoirs d'hélium, quantité d'ergols et pression du carbur
 - Colonne Man : X signale une ligne à exécuter manuellement (colonne « Automatic » à 0 dans le classeur) ; sans X, la ligne est déroulée par le MFD checklist. La colonne Panel reprend celle du classeur, « – » quand elle y est vide.
 - Cette checklist n'a pas d'heure propre : la colonne Temps est vide. Les attentes de 5 s ou de 2 s citées dans les explications sont des délais internes du classeur.
 - Les plages de température (115–175 °F, 60–90 °F) et de pression (4100–4200 psi, 178–192 psi) viennent de la feuille. Seuls le remplissage d'hélium (4150 ± 50 psig) et les seuils d'alarme (75 / 205 °F, 145 / 215 psia) sont confirmés par le Block II.
-- L'interprétation de la ligne « SEC FUEL PRESS - OPEN » reste à confirmer.
+- Le rôle des deux dernières lignes (pression secondaire et vanne SEC FUEL PRESS) vient du Block II (section sur le RCS du module de service).
 - Le tiret « – » signifie que la colonne est vide dans le classeur.

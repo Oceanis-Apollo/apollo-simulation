@@ -17,9 +17,9 @@ Débit et pressions d'oxygène.
 |  | SUIT CAB dP ind - -1.0 to -3.5 inH2O | 2 |  | La pression différentielle entre le circuit des combinaisons et la cabine doit être comprise entre −1,0 et −3,5 pouces d'eau, soit une pression des combinaisons un peu inférieure à celle de la cabine (la fiche ECS donne environ −2 in H2O une fois la cabine fermée). |
 |  | O2 FLOW ind - 0.2-0.45 lb/hr | – |  | Le débit d'oxygène consommé par l'ECS doit être de 0,2 à 0,45 lb/h : c'est la consommation de régime (la fiche ECS donne 0,3 à 0,5 lb/h à l'activation de la boucle primaire). Le système d'alarmes signale un débit élevé au-delà de 1 lb/h pendant plus de 16,5 s. |
 |  | O2 PRESS IND sw - SURGE TK | – |  | Le sélecteur O2 PRESS IND choisit la pression que l'indicateur affiche. Il est mis sur SURGE TK, le réservoir tampon d'oxygène du module de commande. |
-|  | CRYO O2 PRESS 1 ind - 865-935 psi | – |  | La pression doit être de 865 à 935 psi. Le classeur nomme cet indicateur « CRYO O2 PRESS 1 » alors que le sélecteur est sur SURGE TK ; la plage est cohérente avec une pression d'environ 900 psi, mais ce nom reste à confirmer (interprétation). Attendre 5 s. |
+|  | CRYO O2 PRESS 1 ind - 865-935 psi | – |  | La pression doit être de 865 à 935 psi. Le Block II explique le nom : le signal de pression du réservoir tampon utilise le même indicateur que le réservoir cryogénique n° 1 (O2 1 du panneau 2), et on l'obtient avec le sélecteur O2 PRESS IND sur SURGE TANK. Le réservoir tampon est plein à 900 ± 35 psi, c'est-à-dire 865 à 935 psi. Attendre 5 s. |
 |  | O2 PRESS IND sw - TK 1 | – |  | Le sélecteur O2 PRESS IND passe sur TK 1 : l'indicateur affiche maintenant la pression du réservoir n° 1. |
-|  | REPRESS O2 PRESS ind > 865 psi | 602 |  | La pression de l'oxygène du bloc de repressurisation (REPRESS PKG, panneau 602) doit être supérieure à 865 psi. La fiche ECS donne le même seuil de 865 PSIA pour le réservoir d'appoint de la cabine. |
+|  | REPRESS O2 PRESS ind > 865 psi | 602 |  | La pression de l'oxygène du bloc de repressurisation (REPRESS PKG, panneau 602) doit être supérieure à 865 psi, soit la limite basse de la plage pleine (900 ± 35 psi) du réservoir tampon. Le Block II dit que ce manomètre lit directement la pression du bloc quand la vanne PLSS est fermée, mais qu'on obtient une lecture plus précise en mettant la vanne PLSS sur FILL et en lisant le réservoir tampon. |
 
 ### Circuit de glycol primaire
 
@@ -51,7 +51,7 @@ Températures, pressions et CO2 de l'atmosphère de l'équipage.
 |  | CAB PRESS ind - 4.7-5.3 psi | – |  | La pression de la cabine doit être de 4,7 à 5,3 psi : c'est le régime de croisière de 5 psia. |
 |  | CO2 PP ind - < 7.6 mmHg | – |  | La pression partielle de CO2 doit rester inférieure à 7,6 mmHg : c'est le seuil du voyant CO2 PRESS du système d'alarmes (fiche ECS). |
 |  | SUIT COMP dP ind - 0.3-0.4 psi | – |  | La différence de pression de part et d'autre du compresseur des combinaisons doit être de 0,3 à 0,4 psi. Cette plage est plus basse que celle de la checklist de prélancement (0,7 à 0,9 psi) ; la feuille ne l'explique pas. |
-|  | PRIM ACCUM QTY ind - 30-65% | – |  | La quantité de l'accumulateur de glycol primaire doit être de 30 à 65 %. La fiche ECS signale que la plage varie selon les passages. |
+|  | PRIM ACCUM QTY ind - 30-65% | – |  | On regarde le cadran ACCUM PRIM/SEC du panneau 2 : c'est le cadran rond de droite de la rangée basse, juste à côté de SUIT COMP ΔP. Le « H2O » imprimé au-dessus désigne le mélange eau-glycol (manuel D&C). Il affiche la quantité de ce mélange dans l'accumulateur de la boucle choisie par ECS INDICATORS (ici PRIM). L'accumulateur garde une pression positive à l'entrée des pompes en absorbant les variations de volume du glycol quand sa température change. Lecture sur l'échelle de 0 à 100 % ; la plage de 30 à 65 % vient de la feuille, sans explication dans les manuels. |
 
 ### Eau
 
@@ -63,7 +63,7 @@ Quantités d'eau potable et d'eaux usées.
 |  | POT H2O QTY ind - 10-100% | – |  | La quantité d'eau potable doit être de 10 à 100 %. |
 |  | H2O QTY IND sw - WASTE | – |  | Le sélecteur H2O QTY IND passe sur WASTE : l'indicateur affiche le niveau du réservoir d'eaux usées. |
 |  | WASTE H2O QTY ind - 25-85% | – | X | Le niveau d'eaux usées doit être de 25 à 85 %. Ligne manuelle : l'équipage lit et juge la valeur. |
-|  | if >85% - dump waste water tank | – | X | Si le niveau dépasse 85 %, on vide le réservoir d'eaux usées. Ligne manuelle. La fiche ECS précise que la vidange des eaux usées ne fonctionne que si le CSM et l'étage S-IVB sont séparés, et qu'il faut d'abord armer et chauffer le réchauffeur de la buse. |
+|  | if >85% - dump waste water tank | – | X | Si le niveau des eaux usées dépasse 85 %, on vide le réservoir par la vanne d'eaux usées du panneau 352 (ECS water panel), après avoir mis le réchauffeur WASTE H2O DUMP HTR en chauffe (sélecteur du panneau 101, LEB). D'après le Block II, la vidange n'a lieu qu'une fois le CSM séparé du S-IVB, et le trop-plein est évacué par la soupape de pression du panneau 352. Ligne manuelle. Attention : le Block II dit que le réservoir d'eaux usées est maintenu sous 75 % en vol, par des vidanges manuelles ; la feuille dit 85 %. Les deux seuils ne concordent pas (désaccord non résolu). |
 
 ---
 
@@ -71,5 +71,5 @@ Quantités d'eau potable et d'eaux usées.
 - Colonne Man : X signale une ligne à exécuter manuellement (colonne « Automatic » à 0 dans le classeur) ; sans X, la ligne est déroulée par le MFD checklist. La colonne Panel reprend celle du classeur, « – » quand elle y est vide.
 - Cette checklist n'a pas d'heure propre : la colonne Temps est vide. Les attentes en secondes citées dans les explications sont des délais internes du classeur.
 - Les plages viennent de la feuille. Les fiches ECS et SERVITUDES donnent parfois des plages un peu différentes : elles sont citées dans la ligne quand l'écart est notable.
-- Le nom « CRYO O2 PRESS 1 » lu avec le sélecteur sur SURGE TK, le seuil de pression de l'évaporateur sans ébullition et la plage plus étroite de la température des combinaisons avec évaporateur sont des interprétations.
+- Le seuil de pression de l'évaporateur sans ébullition et la plage plus étroite de la température des combinaisons avec évaporateur sont des interprétations. Le nom « CRYO O2 PRESS 1 » est expliqué par le Block II.
 - Le tiret « – » signifie que la colonne est vide dans le classeur.

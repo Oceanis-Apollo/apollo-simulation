@@ -2,96 +2,140 @@
 
 ## Rôle
 
-Le CMC est l'ordinateur de bord du module de commande. C'est une instance de l'AGC (Apollo Guidance Computer), le système informatique complet développé par le MIT. Il calcule la navigation, guide le vaisseau et pilote les manœuvres. Le CMC exécute le logiciel COLOSSUS, gravé dans sa mémoire morte (Core Rope). Il ne faut pas le confondre avec le LGC, l'ordinateur du module lunaire, qui est matériellement identique mais exécute le logiciel LUMINARY.
+Le CMC est l'ordinateur de bord du module de commande, une instance de l'AGC (Apollo Guidance Computer). Il calcule la navigation, guide le vaisseau et pilote les manœuvres, avec le logiciel COLOSSUS gravé dans sa mémoire morte. Il ne faut pas le confondre avec le LGC, l'ordinateur du module lunaire, matériellement identique mais qui exécute LUMINARY.
 
-Du point de vue de l'astronaute, le CMC, le DSKY et l'AGC forment un seul ensemble : l'ordinateur et l'interface par laquelle on lui parle. Le DSKY est l'interface ; le CMC est l'ordinateur qu'elle commande.
+Pour l'équipage, le CMC et le DSKY forment un seul ensemble : le DSKY est le clavier et l'écran par lesquels on parle à l'ordinateur. Le CMC fait partie du sous-système informatique (CSS), qui reçoit les données du sous-système inertiel (ISS, l'IMU) et des optiques.
 
-Le CMC fait partie du sous-système informatique (CSS, Computer SubSystem), qui comprend le calculateur et le DSKY. Le sous-système inertiel (ISS) et les optiques lui fournissent les données de navigation.
+## Le DSKY : ce qu'on voit et ce qu'on touche
 
-## Le DSKY
+Il y a deux DSKY, reliés au même CMC et qui affichent la même chose : l'un sur le panneau principal (panneau 2, appelé 2C dans le manuel *Displays and Controls*), l'autre au poste de navigation, dans la baie d'équipement inférieure (LEB).
 
-Le DSKY (Display and Keyboard) est l'interface entre l'équipage et l'ordinateur. Il se compose de trois parties : un panneau de voyants, un écran d'affichage et un clavier de saisie. Il y en a deux, l'un sur le panneau principal (panneau 2) et l'autre dans la baie d'équipement inférieure (LEB). Ce sont deux interfaces pour le même ordinateur : elles sont reliées au même CMC et affichent les mêmes informations.
+![Le DSKY du panneau principal (photo du manuel Displays and Controls, panneau 2C) : voyants à gauche, afficheur à droite, clavier en bas](img/cmc-dsky-panneau2.png)
 
-Le nom vient de l'anglais *Display and Keyboard*. Le DSKY est une conception d'Eldon Hall, du MIT, qui a dû créer un ordinateur assez petit pour un vaisseau spatial.
+### Le clavier
 
-### Panneau de voyants
+Les procédures écrivent **V** pour VERB, **N** pour NOUN, **E** pour ENTR et **P** pour PRO.
 
-Le panneau du CMC comporte dix voyants : UPLINK ACTY, TEMP, NO ATT, GIMBAL LOCK, STBY, PROG, KEY REL, RESTART, OPR ERR et TRACKER. Le LGC en ajoute deux, ALT et VEL, pour le module lunaire.
+| Touche | À quoi elle sert |
+|---|---|
+| VERB, puis 2 chiffres | Choisit l'action. Efface l'affichage du verbe, les deux chiffres suivants sont le code du verbe. |
+| NOUN, puis 2 chiffres | Choisit la cible (la donnée concernée). Même fonctionnement. |
+| ENTR (E) | Exécute le couple verbe-nom affiché. Rien ne se passe tant qu'on n'a pas appuyé dessus. Après une saisie de donnée, valide le mot saisi. |
+| PRO (P) | « Poursuivre » : répond à une demande du programme (V50 clignotant, par exemple). Sert aussi à mettre le CMC en veille puis à le réveiller (voir plus bas). |
+| CLR | Efface le registre en cours de saisie, avant ENTR. Appuyer plusieurs fois remonte aux registres précédents pour un chargement à plusieurs composantes. Sans effet après ENTR. |
+| KEY REL | Rend l'afficheur au programme (voir « Quand un voyant s'allume »). |
+| RSET | Éteint les voyants d'alarme OPR ERR, PROG, RESTART, STBY et UPLINK ACTY. |
+| + et − | Signe d'une donnée décimale. |
+| 0 à 9 | Chiffres des verbes, des noms et des données. |
 
-- **UPLINK ACTY** : des informations arrivent à l'ordinateur depuis la Terre.
-- **NO ATT** : le sous-système inertiel ne peut pas fournir de référence de position. On l'éteint avec RSET.
-- **STBY** : l'ordinateur est en mode d'attente. On l'éteint avec PRO.
-- **KEY REL** : conflit entre l'ordinateur, qui veut afficher une information, et l'astronaute, qui saisit des données. On l'éteint avec KEY REL.
-- **OPR ERR** : erreur de saisie. On l'éteint avec RSET.
-- **TEMP** : la température du sous-système inertiel dépasse les normes.
-- **GIMBAL LOCK** : l'angle de cardan moyen fourni par le sous-système inertiel dépasse 70 degrés.
-- **PROG** : l'ordinateur signale une erreur, qui est transmise au centre de contrôle.
-- **RESTART** : l'ordinateur redémarre.
-- **TRACKER** : le couplage du sous-système optique est défaillant.
+Dans le manuel Block II du PGNCS et dans *Displays and Controls*, la touche PRO s'appelle STBY. C'est la même touche, et la photo ci-dessus montre bien PRO.
 
-### Écran d'affichage
+### L'afficheur
 
-L'écran montre le programme en cours (PROG, par exemple 68), le verbe (VERB) et le nom (NOUN), puis trois registres de mémoire, R1, R2 et R3. Le témoin COMP ACTY clignote quand l'ordinateur travaille.
+- **PROG** : numéro du programme en cours (2 chiffres). **VERB** et **NOUN** : code de l'action et de la cible, 2 chiffres chacun.
+- **R1, R2, R3** : trois registres de 5 chiffres, précédés d'un signe. Un signe + ou − veut dire décimal ; sans signe, c'est de l'octal. Exemple : 139,45 s'affiche +13945.
+- **COMP ACTY** : s'allume quand le calculateur est occupé. Tant qu'il est allumé en continu, certaines demandes sont refusées (voir V37 dans la fiche des verbes).
+- **VERB et NOUN clignotants** : le programme attend quelque chose de l'équipage (une donnée à saisir, ou PRO / ENTR pour continuer).
 
-Les valeurs des registres sont signées : un signe + ou - précède une donnée décimale. Un nombre sans signe est en format octal. Par exemple, 139,45 s'affiche +13945.
+### Les voyants
 
-### Clavier de saisie
+Le DSKY du CM a dix voyants. Le DSKY du LM en a deux de plus, ALT et VEL, que le CM n'utilise pas. Le tableau dit ce que signale chaque voyant et ce qu'on fait (les sources n'ont pas toujours le même libellé, voir les remarques en fin de fiche).
 
-- **VERB** et **NOUN** : indiquent respectivement l'action et la cible.
-- **Chiffres 0 à 9, + et -** : saisissent un programme, une action, une cible ou une donnée numérique.
-- **CLR** : efface le registre en cours de saisie.
-- **PRO** (représentée par P dans la documentation) : procède à l'action ou indique à l'ordinateur de cesser le mode d'attente.
-- **ENTR** (représentée par E) : exécute la fonction en cours, ou valide la saisie de données.
-- **KEY REL** : éteint le voyant KEY REL.
-- **RSET** : éteint les voyants OPR ERR et NO ATT après une erreur de saisie.
+| Voyant | Il signale | Que faire |
+|---|---|---|
+| UPLINK ACTY | Un message complet est arrivé du sol par la liaison montante. | Rien. RSET l'éteint. |
+| NO ATT | L'IMU ne peut pas servir de référence d'attitude (par exemple pendant un alignement grossier). | Rétablir la référence (fiche IMU). |
+| STBY | Le CMC est en veille. | PRO pour le réveiller (voir « Mise en veille »). |
+| KEY REL | Un programme veut afficher quelque chose alors que le clavier est occupé. | KEY REL. |
+| OPR ERR | Séquence de touches incorrecte. | RSET, puis recommencer la saisie. |
+| TEMP | La température de l'IMU est hors de la plage 126,3 à 134,3 °F. | Rien à faire au DSKY : voir la fiche IMU. |
+| GIMBAL LOCK | L'angle du cardan moyen de l'IMU dépasse 70°. | Manœuvrer pour s'éloigner de la zone de blocage. |
+| PROG | Le programme a détecté une difficulté de calcul : c'est une alarme. | V05 N09 E pour lire le code d'alarme, traiter la cause, puis RSET. |
+| RESTART | Le CMC a détecté une panne matérielle ou logicielle passagère et s'est relancé. | RSET, puis vérifier que le programme en cours tourne. |
+| TRACKER | Défaut d'un des coupleurs de données optiques (OCDU), ou mesure de distance VHF sans signal « données valides » en rendez-vous. | Voir les fiches des optiques. |
 
-### Syntaxe des commandes
+Le voyant rouge CMC du tableau d'alarmes (fiche C&WS) s'allume en même temps que certains de ces défauts.
 
-Une commande est formée d'une action (VERB) et d'une cible (NOUN). Par exemple, pour afficher l'heure d'allumage (TIG), on tape V06 N33 E : V06 signifie « afficher en format décimal d'une manière statique » et N33 désigne « heure d'allumage ». Le temps restant avant l'allumage s'affiche avec N40.
+## Alimentation et éclairage
 
-Les listes de verbes et de noms sont des références, et elles ne sont pas propres à un programme. Un même verbe peut être associé à plusieurs cibles, et une même cible à plusieurs actions.
+| Quoi | Où | Rôle |
+|---|---|---|
+| G/N COMPUTER MNA et MNB | disjoncteurs du panneau 5 | Alimentent le CMC en 28 V continu, MNA depuis MAIN BUS A, MNB depuis MAIN BUS B. On les arme ensemble. |
+| NUMERICS | rhéostat du panneau 8 (INTERIOR LIGHTS) | Règle la luminosité des chiffres verts des deux DSKY, de l'EMS et des chronomètres, et les éteint en bout de course. La LEB a son propre réglage NUMERICS, panneau 100. |
+| INTEGRAL | rhéostat du panneau 5 (INTERIOR LIGHTS) | Éclairage des touches et des voyants (à 1/4 avant le lancement). |
+| FLOOD | panneaux 5, 8 et 100 selon la phase | Éclairage d'ambiance de la cabine, indépendant du DSKY. |
+| G/N PWR (AC1/AC2) | commutateur du panneau 5 | Alimente en alternatif l'éclairage du groupe guidage et navigation. Il ne désigne pas une source du CMC. |
+| UP TLM (CM) | commutateur du panneau 2E | ACCEPT laisse passer les messages du sol vers le CMC, BLOCK les bloque. |
 
-Une fois une donnée inscrite, on peut la réutiliser sans la retaper. Si l'équipage a déjà tapé V06 N18, il suffit ensuite de taper V06 E pour afficher la deuxième fonction qui utilise le même verbe, ou N40 E pour une fonction qui utilise la même cible.
+Quelques règles du manuel d'exploitation (SC012) :
+- Le CMC doit être allumé avant qu'on mette l'IMU en fonctionnement, et allumé ou en veille avant qu'on mette l'IMU en veille. Le CMC se met donc sous tension en premier.
+- Le CMC consomme 115 W en fonctionnement et 15 W en veille. En veille, seule la section 3 V (horloge) reste alimentée, ce qui économise environ 100 W.
+- Il décrit les disjoncteurs 56 et 57 comme les deux disjoncteurs de fonctionnement de l'AGC. Je suppose qu'ils correspondent à G/N COMPUTER MNA et MNB, mais le manuel ne l'écrit pas.
 
-### Exemple d'appel de programme
+## Utilisation pendant la mission
 
-Le programme P42, qui gère la propulsion de l'APS du module lunaire, illustre les appels. Après V37 E 42 E, l'écran affiche V50 N18 (procéder à l'auto-manœuvre FDAI). On appuie sur PRO, puis V06 E affiche les informations de la manœuvre en cours, et N40 E le temps restant avant l'allumage. Une fois l'allumage autorisé (V99 N40, puis PRO), l'ordinateur affiche la vitesse relative des axes tridimensionnels. Le programme se termine par V37, qui permet d'en démarrer un nouveau.
+### Mise sous tension
 
-Cet exemple provient d'une présentation du DSKY faite par un amateur (COUSSINI, 2006), non d'un manuel officiel. Il décrit le fonctionnement général du DSKY ; les numéros de programme et de cible sont ceux du module lunaire. La source note l'appel « V37 N42 E » ; cette note suit la notation « V37 E 42 E » utilisée dans les fiches de programmes.
+La séquence suit la checklist de démarrage ; l'éclairage vient du tutoriel NASSP.
+1. Éclairer le DSKY : rhéostat NUMERICS du panneau 8 vers BRT. Sans cela, l'écran reste éteint.
+2. Armer les disjoncteurs G/N COMPUTER MNA et MNB (panneau 5).
+3. À froid, RESTART et PROG s'allument : c'est le comportement normal. RSET les éteint. Le code d'alarme reste lisible avec V05 N09 E (R3 garde la dernière alarme).
+4. Tester les voyants avec V35 E : tous les voyants et tous les segments s'allument environ 5 secondes. V35 n'est accepté que depuis P00 ; ailleurs, seul OPR ERR s'allume (à confirmer dans NASSP).
+5. V37 E 00 E pour mettre le CMC en attente (P00).
 
-## Alimentation électrique et redondances
+Dans NASSP, si le CMC avait été laissé en veille, l'écran allumé montre le voyant STBY. Après avoir armé les disjoncteurs, PRO affiche PROG 00 et VERB 37 clignotant, et allume NO ATT ; le tutoriel éteint ce dernier avec RSET.
 
-Le CMC fonctionne en 28 volts continus, fournis par le bus principal. Le manuel d'exploitation du module de commande (SM2A-03-SC012) donne les détails suivants.
+### Le dialogue de base
 
-- **Commande de fonctionnement :** les disjoncteurs 56 et 57 alimentent l'AGC en fonctionnement normal. Ils sont donnés comme deux disjoncteurs utilisés ensemble.
-- **Veille :** la veille passe par le commutateur de mode de l'AGC, qui réduit la consommation. Un commutateur de la face avant de l'AGC applique une alimentation partielle (veille) ou complète, selon sa position.
-- **Deux sections internes :** une section à +13 V alimente les DSKY et une partie de la logique, une section à +3 V alimente la synchronisation et la logique. En veille, seule la section à +3 V fonctionne.
-- **Disjoncteurs de bord :** les procédures de pré-lancement nomment ces disjoncteurs G/N COMPUTER MNA et MNB, sur le panneau 5, et l'équipage les arme ensemble. MNA prend le courant sur MAIN BUS A, MNB sur MAIN BUS B.
-- **Interrupteur G/N PWR (AC1) :** le commutateur G/N PWR du panneau 5 se place sur AC1 ou AC2 et alimente le variateur d'éclairage de la PSA. Il ne désigne pas une source alternative du CMC (voir remarques).
+On tape VERB, deux chiffres, NOUN, deux chiffres, puis ENTR. Un verbe ou un nom déjà affiché reste valable : pour changer seulement la cible, on retape NOUN et ses chiffres, puis ENTR. Une erreur avant ENTR se corrige en retapant VERB ou NOUN.
 
-*Remarques :*
-- Le manuel montre les disjoncteurs 56 et 57 comme deux disjoncteurs utilisés ensemble. Il ne confirme donc pas la règle « une seule voie à la fois » tirée du manuel technique. Les deux informations sont à concilier, je n'ai pas tranché.
-- Le numéro de panneau des disjoncteurs 56 et 57 n'est pas donné dans les extraits du manuel. Le lien avec les disjoncteurs MNA et MNB du panneau 5 reste à confirmer.
-- Le commutateur G/N POWER du panneau 100 a les positions IMU et OPTICS, comme vu dans la fiche IMU. Il n'alimente pas le CMC.
+Exemples (tutoriel NASSP) :
+- **V16 N65 E** : temps de mission en continu (R1 heures, R2 minutes, R3 secondes). Compare avec le MISSION TIMER, juste à gauche du DSKY.
+- **V16 N43 E** : latitude, longitude, altitude.
+- **V16 N73 E** : altitude, vitesse, incidence. Utile pour contrôler une attitude prograde ou rétrograde.
+- **V06 E** : fige l'affichage courant. V16 rafraîchit l'affichage deux fois par seconde, V06 affiche la valeur à l'instant de la validation.
+- **V37 E 00 E** : retour au programme d'attente P00.
 
-## Modes de fonctionnement
+Quand une donnée à l'écran ne sert plus, V37 E 00 E nettoie l'affichage.
 
-- **P00 (attente) :** le CMC est alimenté, mais n'exécute aucun calcul particulier. On y passe avec V37 E 00 E. C'est le point de départ de la plupart des procédures.
-- **P06 (mise en veille) :** alternative à P00, prévue quand le CMC ne sera pas utilisé pendant longtemps. On tape V37 E 06 E ; le DSKY demande de cliquer sur PRO, ce qui efface les champs et allume le témoin de veille. Un second PRO réactive l'ordinateur.
-- **Redémarrage (V36 E) :** V36 E remet le CMC à zéro et initialise le FDAI 1. Les procédures enchaînent ensuite sur la mise à jour du vecteur d'état (P27), la mise à zéro des angles IMU et la saisie des angles de référence (REFSMMAT).
+### Saisir une donnée
 
-## Luminosité du DSKY
+Quand un verbe demande une donnée, VERB et NOUN clignotent et le registre à charger est vide.
+- On saisit 5 caractères par registre. Les caractères en trop sont ignorés.
+- Une donnée décimale commence par + ou −, et doit comporter ses 5 chiffres (on ne peut pas supprimer les zéros de tête). Une donnée octale n'a pas de signe et peut omettre ses zéros de tête.
+- On ne mélange pas octal et décimal dans un même verbe.
+- ENTR valide chaque mot saisi.
+- 8 et 9 ne sont acceptés que dans une donnée décimale, + et − qu'avant le premier chiffre. Sinon, OPR ERR s'allume.
+- Si on se trompe, CLR efface le registre avant ENTR. Une fois ENTR pressé, il faut recommencer le verbe.
+- Une demande de chargement se termine toujours par ENTR (dernier mot), PRO (poursuivre avec les anciennes données, V33) ou V34 (arrêter). Sinon le programme qui l'a lancée risque de ne plus pouvoir être rappelé.
 
-Il y a deux DSKY, un sur le panneau principal (panneau 2) et un dans la LEB, reliés au même CMC. Leurs réglages de luminosité sont séparés, parce qu'ils sont sur des panneaux différents.
+Pendant un affichage ou une saisie, toute touche pressée (sauf RSET) empêche les programmes d'utiliser le DSKY : on garde la main sur l'afficheur. Quand on a fini, on appuie sur KEY REL pour le rendre au programme.
 
-- **NUMERICS :** intensité des afficheurs verts. Le DSKY du panneau principal se règle sur le panneau 8 (INTERIOR LIGHTS, cont NUMERICS) ; celui de la LEB sur le panneau 100 (LEB LIGHTS, cont NUMERICS).
-- **INTEGRAL :** rétroéclairage des touches et des voyants, réglé sur le panneau 5 (INTERIOR LIGHTS, cont INTEGRAL), sur « 1/4 » avant le lancement.
-- **FLOOD :** éclairage d'ambiance de la cabine, réglé sur les panneaux 5, 8 et 100 selon la phase de vol. Ce n'est pas un réglage propre au DSKY.
+### Quand un voyant s'allume
 
-*Remarques :*
-- Le manuel Block II confirme que les disjoncteurs LMDC AC1 et LEB AC2, sur le RHEB-226, alimentent les variateurs des panneaux 8 et 100 pour l'éclairage des DSKY.
-- Le même manuel donne le commutateur INTEGRAL sur MDC-8 et sur LEB-100 pour les DSKY, alors que nos procédures le placent sur le panneau 5 : à concilier.
-- Le commutateur BRIGHT / DIM des voyants d'alarme, cité dans tes notes, n'apparaît pas dans les manuels fournis.
+Voir le tableau des voyants. Les cas fréquents :
+- **OPR ERR** : RSET, puis refaire la saisie.
+- **KEY REL** : on a gardé le clavier alors qu'un programme veut afficher ; KEY REL.
+- **PROG** : V05 N09 E, noter les codes (R1, R2, R3 : premier, deuxième et dernier ; R3 contient toujours le dernier), traiter la cause, puis RSET. Exemple (guide d'exploitation du DSKY) : pendant la sélection d'étoile, 00405 ou 00407 veut dire que l'étoile ne convient pas ; RSET, roulis de 180°, puis V32 E et PRO pour reprendre la séquence de marquage.
+- **RESTART** : RSET. Un redémarrage peut aussi venir d'une tension d'alimentation hors tolérance ou d'une panne de l'oscillateur.
+
+### Mise en veille et réveil
+
+P06 met le CMC en veille quand on ne s'en sert pas pendant longtemps. La veille réduit la consommation (15 W au lieu de 115 W) mais l'horloge continue.
+
+1. **V37 E 06 E** : le DSKY affiche V50 N25 clignotant, R1 = 00062 (« appuyez sur PRO »).
+2. **PRO** : l'afficheur s'efface et STBY s'allume.
+3. Si le CMC doit rester éteint longtemps, on peut aussi couper les deux disjoncteurs G/N COMPUTER et mettre le rhéostat NUMERICS sur OFF (tutoriel NASSP).
+
+Un programme déjà lancé continue de tourner en veille. Le tutoriel le montre avec P15 : l'écran est éteint, la manœuvre se déroule à l'heure prévue.
+
+Pour réveiller le DSKY : **PRO**, puis **RSET**, puis n'importe quelle commande (par exemple V16 E N95 E pour suivre la TLI en cours). Si le programme de mise en veille n'a pas été lancé, PRO commande au contraire de poursuivre sans donnée.
+
+Pour abandonner un programme en cours, V34 E, puis V37 E 00 E. Certains ne s'arrêtent plus ainsi : le tutoriel signale que la séquence de TLI, une fois programmée, ne peut plus être arrêtée par V34 E.
+
+### Redémarrage (V36 E)
+
+V36 E est un redémarrage à froid (« fresh start ») : il réinitialise le logiciel de contrôle des programmes et le système clavier-afficheur, et les procédures initialisent aussi le FDAI 1. Elles enchaînent ensuite sur la mise à jour du vecteur d'état (P27), la mise à zéro des angles IMU et la saisie des angles de référence (REFSMMAT). On l'emploie, par exemple, si la sphère du FDAI ne tourne plus après une coupure électrique.
 
 ## Verbes, noms et routines de référence
 
@@ -275,16 +319,17 @@ Il y a des exceptions : P17 (recherche de TPI) est rangé avec le lancement dans
 
 Les fiches s'appuient sur deux versions de COLOSSUS : COLOSSUS 3 (guide E-2448 rév. 4, avec LUMINARY 1E) et COLOSSUS 2A (manuel AC Electronics d'Apollo 11). Elles diffèrent par endroits : P31 est la HAM dans COLOSSUS 3 et le guidage de Lambert dans COLOSSUS 2A ; P77 et P79 changent de fonction ; P15, P24, P29 et P36 n'existent pas dans COLOSSUS 2A ; P17, P38 et P39 existent dans COLOSSUS 2A mais pas dans COLOSSUS 3. La version chargée dans NASSP reste à confirmer.
 
-## Points à confirmer
+## Remarques et points à confirmer
 
-- **Panneau 229 :** écarté. Les procédures placent les disjoncteurs de l'ordinateur sur le panneau 5, et le panneau 229 ne concerne que les systèmes électriques (EPS) et pyrotechniques. La note d'origine, qui le place dans la LEB, n'est pas retenue sur ce point.
-- **Alimentation simultanée :** le manuel SC012 présente les disjoncteurs 56 et 57 comme utilisés ensemble, ce qui va dans le sens des notes. Le manuel technique indique une seule voie à la fois. Les deux informations restent à concilier.
-- **Source du DSKY :** la description générale du clavier et des voyants vient d'une présentation d'amateur (COUSSINI, 2006), qui cite le guide officiel d'Apollo 15 et le logiciel Luminary 1E. Elle n'est pas un document officiel ; elle est à citer comme telle.
-- **Consommation :** le manuel SC012 donne 115 W pour l'AGC en fonctionnement et 15 W en veille, soit une réduction d'environ 100 W. Ces chiffres remplacent la fourchette précédemment retirée faute de source.
-- **Touche STBY :** les manuels utilisent la touche PRO pour la mise en veille, pas une touche STBY du DSKY. Corrigé.
-- **P00 n'est pas la veille :** P00 est le programme d'attente. La veille est P06.
-- **Extinction et perte de mémoire :** le manuel montre qu'un redémarrage exige de recharger le vecteur d'état et les angles de référence. Les notes disent que la mémoire vive est perdue si on coupe les disjoncteurs ; cette conséquence est une connaissance générale, non vérifiée dans les extraits. Le cas d'Apollo 13 est lui aussi à vérifier dans un document de référence.
-- **Bouton CAUTION/WARNING BRIGHT/DIM :** cet interrupteur n'apparaît pas dans les extraits consultés. Les procédures ne mentionnent qu'un interrupteur DIM de l'éclairage intérieur. À vérifier.
-- **Panneau 5 pour le réglage du DSKY :** les notes disent que le potentiomètre se trouve sur le panneau 5 et sur le panneau 100. Les procédures donnent le panneau 8 pour NUMERICS. Corrigé.
-- **Voyant NO ATT :** le manuel dit seulement qu'il s'allume quand il n'y a pas de référence inertielle. La phrase « on l'éteint avec RSET » vient de la présentation d'amateur et reste à vérifier.
-- **Notation V37 :** les fiches écrivent « V37 E nn E ». La présentation d'amateur écrit « V37 Nnn E ». À confirmer dans NASSP.
+- **Libellés des voyants selon les sources :**
+  - GIMBAL LOCK : 70° dans le manuel d'exploitation et dans *Displays and Controls*, 75° dans le manuel Block II du PGNCS. J'ai retenu 70°.
+  - TRACKER : défaut d'un coupleur optique dans *Displays and Controls* et le manuel d'exploitation ; « non utilisé » dans le manuel du PGNCS.
+  - PROG : difficulté de calcul (manuel d'exploitation) ou échec d'un contrôle de programme (manuel PGNCS) ; *Displays and Controls* écrit que l'ordinateur demande une information, ce qui ne correspond pas à l'usage des checklists, où PROG est une alarme.
+- **NO ATT et RSET :** le manuel d'exploitation ne cite pas NO ATT parmi les voyants que RSET éteint. Le tutoriel NASSP et la présentation du DSKY disent que RSET l'éteint. À vérifier dans NASSP.
+- **Disjoncteurs 56 et 57 :** le manuel d'exploitation les présente comme utilisés ensemble, ce qui va avec l'armement simultané de MNA et MNB. Le manuel technique parle d'une seule voie à la fois. Je n'ai pas tranché, et le lien entre 56/57 et MNA/MNB reste une supposition.
+- **INTEGRAL et NUMERICS :** *Displays and Controls* donne NUMERICS sur le panneau 8 et INTEGRAL sur le panneau 5, comme les procédures. Le manuel Block II place INTEGRAL sur MDC-8 et sur LEB-100 pour les DSKY ; je ne l'ai pas retenu.
+- **BRIGHT/DIM des voyants d'alarme :** je n'ai trouvé cet interrupteur dans aucun manuel. Les procédures ne mentionnent qu'un interrupteur DIM de l'éclairage intérieur (choix des projecteurs 1 ou 2 sur le panneau 8).
+- **Perte de mémoire à la coupure :** les manuels fournis ne disent pas si la mémoire vive est perdue quand on coupe les disjoncteurs. Ce qu'ils montrent, c'est qu'un redémarrage exige de recharger le vecteur d'état et les angles de référence. Le cas d'Apollo 13 reste à vérifier dans un document de référence.
+- **Notation V37 :** les fiches écrivent « V37 E nn E », la présentation du DSKY écrit « V37 Nnn E ». À confirmer dans NASSP.
+- **Source de la description générale du DSKY :** la présentation d'amateur (COUSSINI, 2006) n'est pas un document officiel ; les voyants et les touches ci-dessus sont recoupés avec le manuel d'exploitation Block II et *Displays and Controls*.
+- **Panneau 229 :** écarté. Les procédures placent les disjoncteurs de l'ordinateur sur le panneau 5, et le panneau 229 ne concerne que l'EPS et la pyrotechnie.

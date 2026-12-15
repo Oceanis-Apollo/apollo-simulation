@@ -81,8 +81,8 @@ Liaisons batteries / bus, témoins des bus, courant des piles, tensions des bus 
 |  | DC IND sel - BAT C | – |  | Le sélecteur DC IND passe sur BAT C : la batterie C. |
 |  | DC VOLTS ind - 31.5-38.0 vdc | – |  | La tension doit être entre 31,5 et 38 V. |
 |  | DC AMPS ind - < 3.0 amps | – |  | Le courant doit être inférieur à 3 A. Attendre 5 s. |
-|  | cb PYRO A SEQ A - close | – |  | Le disjoncteur PYRO A SEQ A est fermé, pour pouvoir lire la batterie pyrotechnique A (interprétation). |
-|  | cb PYRO B SEQ B - close | – |  | Le disjoncteur PYRO B SEQ B est fermé, pour lire la batterie pyrotechnique B (interprétation). |
+|  | cb PYRO A SEQ A - close | – |  | Le disjoncteur PYRO A SEQ A est fermé. D'après le Block II, sa fermeture complète le circuit de la batterie pyrotechnique A vers le système pyrotechnique A (le circuit de secours passe par un autre disjoncteur, BAT BUS TO PYRO TIE). Il faut donc qu'il soit fermé pour que la batterie soit lue et utilisable. |
+|  | cb PYRO B SEQ B - close | – |  | Même chose pour PYRO B SEQ B et la batterie pyrotechnique B. |
 |  | DC IND sel - PYRO BAT A | – |  | Le sélecteur DC IND est sur PYRO BAT A : la batterie pyrotechnique A. |
 |  | DC VOLTS ind - 36.5-37.5 vdc | – |  | La tension doit être entre 36,5 et 37,5 V. Le Block II note que la tension en charge de ces batteries n'est pas mesurable dans le vaisseau, car elles ne servent que très brièvement ; ici, c'est la lecture au repos. Attendre 5 s. |
 |  | DC IND sel - PYRO BAT B | – |  | Le sélecteur DC IND passe sur PYRO BAT B. |
@@ -97,13 +97,13 @@ Lecture du bus du relais des batteries, puis évent des batteries.
 | Temps (GET) | Text | Panel | Man | Ce qu'on fait et pourquoi |
 |---|---|---|---|---|
 |  | DC IND sel - MNB | – |  | Le sélecteur DC IND est remis sur MNB. |
-|  | SYS TEST (LH) - 4 | 101 |  | Le sélecteur SYS TEST gauche (panneau 101) est sur la position 4. Le classeur n'indique pas ce que lit cette position ; la ligne suivante désigne le bus du relais des batteries. |
-|  | SYS TEST (RH) - B | – |  | Le sélecteur SYS TEST droit est sur B. |
-|  | BAT RLY BUS - 3.4-4.1 vdc | – |  | La tension du bus du relais des batteries (BAT RLY BUS) doit être entre 3,4 et 4,1 V d'après la feuille. Attendre 5 s. L'unité et l'échelle de cette lecture ne sont pas expliquées dans les manuels consultés. |
-|  | SYS TEST (RH) - A | – |  | Le sélecteur SYS TEST droit passe sur A. |
-|  | BAT VENT vlv - VENT | 252 |  | La vanne BAT VENT (panneau 252) est mise sur VENT : le collecteur d'évent des batteries s'ouvre vers l'espace. Elle sert à évacuer les gaz des batteries (connaissance générale). |
-|  | Vent Manifold To 0 | – | X | Ligne manuelle : on attend que la pression du collecteur de vidange tombe à zéro. Le classeur ne dit pas sur quel indicateur on la lit. |
-|  | BAT VENT vlv - CLOSE | 252 |  | La vanne BAT VENT est fermée. |
+|  | SYS TEST (LH) - 4 | 101 |  | Le sélecteur SYS TEST gauche (panneau 101) est sur la position 4. D'après le Block II, les positions 4 (gauche) et B (droite) du Systems Test Meter permettent de lire la tension du bus du relais des batteries, comme la ligne suivante le montrent. |
+|  | SYS TEST (RH) - B | – |  | Le sélecteur SYS TEST droit est sur B : avec 4 à gauche, le Systems Test Meter affiche la tension du bus du relais des batteries (Block II). |
+|  | BAT RLY BUS - 3.4-4.1 vdc | – |  | La tension du bus du relais des batteries (BAT RLY BUS) doit être entre 3,4 et 4,1 V d'après la feuille. Le Block II dit qu'on surveille cette tension avec le Systems Test Meter (LEB, panneau 101) sur les positions 4 et B et, depuis les couchettes, avec les témoins Fuel Cell - Main Bus du MDC-3 (hachurés quand le bus est alimenté). Attendre 5 s. L'échelle de 3,4 à 4,1 V n'est pas expliquée. |
+|  | SYS TEST (RH) - A | – |  | Le sélecteur SYS TEST droit passe sur A : avec le 4 de gauche, le Systems Test Meter (panneau 101) est en position 4A, celle qui affiche la pression du collecteur d'évent des batteries, lue aux deux lignes suivantes. |
+|  | BAT VENT vlv - VENT | 252 |  | La vanne BAT VENT (panneau 252) est mise sur VENT. Elle ouvre le collecteur commun d'évent des trois batteries d'entrée vers l'extérieur (par la ligne d'évacuation des eaux usées), pour laisser s'échapper la pression à l'intérieur des boîtiers. D'après le Block II, on la laisse ouverte environ 5 secondes après l'insertion en orbite et la purge de cabine. |
+|  | Vent Manifold To 0 | – | X | Ligne manuelle : **on va lire la pression du collecteur d'évent sur le Systems Test Meter (panneau 101, baie d'équipement de gauche), en mettant son sélecteur sur la position 4A**, et on attend qu'elle tombe à zéro. Le sélecteur de gauche (SYS TEST LH) doit donc être sur 4 et celui de droite sur A. Une pression nulle montre que les boîtiers sont vidés. |
+|  | BAT VENT vlv - CLOSE | 252 |  | On referme la vanne BAT VENT. La pression lue en position 4A doit ensuite **rester à zéro** (Block II) : si elle remonte vanne fermée, une batterie dégaze (panne interne ou fonctionnement anormal) ; une hausse sert aussi à détecter une buse d'évacuation gelée ou bouchée. |
 
 ### A-C Voltage Check
 

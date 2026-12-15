@@ -49,7 +49,7 @@ Mise en service de la boucle secondaire et de son évaporateur, puis retour à l
 |  | SEC ACCUM QTY - 30-55% | – |  | La quantité de l'accumulateur secondaire doit être de 30 à 55 %. Attendre 10 s. |
 |  | SEC COOL EVAP - EVAP | – |  | L'évaporateur secondaire est mis en service (position EVAP) : le glycol secondaire est refroidi par évaporation d'eau. |
 |  | SEC GLY EVAP TEMP OUT - 40 deg-50.5 deg | – |  | La température de sortie du glycol de l'évaporateur secondaire doit être de 40 à 50,5 °F, après un délai pour laisser l'évaporateur se stabiliser. Attendre 5 min après la ligne précédente. |
-|  | SEC COOL EVAP - RSET for 1 min | – |  | Le commutateur est maintenu sur RSET pendant 1 minute : c'est la position de réarmement de l'évaporateur secondaire (interprétation). Le classeur place l'attente de 60 s sur la ligne suivante. |
+|  | SEC COOL EVAP - RSET for 1 min | – |  | Le commutateur est maintenu sur RSET pendant 1 minute. Le Block II explique que sur RSET la commande ferme la vanne de pression de vapeur de l'évaporateur secondaire (OFF coupe l'alimentation de la commande). L'évaporateur cesse donc de bouillir et la commande repart de zéro. Le classeur place l'attente de 60 s sur la ligne suivante. |
 |  | SEC COOL EVAP - off (ctr) | – |  | On remet le commutateur au centre (OFF) : l'évaporateur secondaire est arrêté. Attendre 60 s. |
 |  | ECS IND sel - PRIM | – |  | Le sélecteur ECS INDICATORS revient sur PRIM, la boucle primaire. |
 |  | SEC COOL PUMP - off (ctr) | – |  | On remet la pompe secondaire au centre (OFF). |
@@ -63,5 +63,5 @@ Mise en service de la boucle secondaire et de son évaporateur, puis retour à l
 - Cette checklist n'a pas d'heure propre : la colonne Temps est vide. Les attentes en secondes citées dans les explications sont des délais internes du classeur.
 - Le test de l'alimentation de cabine de secours est indiqué « Test not implemented yet » dans le classeur : il n'a pas d'effet dans NASSP. C'est le même test que celui du Main Reg Check de l'Insertion Checklist.
 - Le feuillet du classeur « ECS Redundant Component Check » (27 lignes) est une version voisine, qui n'est pas celle appelée par l'Insertion Checklist.
-- Le rôle de la position RSET de l'évaporateur secondaire est une interprétation.
+- Le rôle de la position RSET de l'évaporateur secondaire vient du Block II (fermeture de la vanne de pression de vapeur).
 - Le tiret « – » signifie que la colonne est vide dans le classeur.

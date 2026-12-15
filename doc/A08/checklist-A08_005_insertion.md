@@ -54,11 +54,11 @@ On met le vaisseau en configuration d'orbite : les systèmes d'atterrissage et d
 
 | Temps (GET) | Text | Panel | Man | Ce qu'on fait et pourquoi |
 |---|---|---|---|---|
-|  | ELS - MAN | – |  | L'inverseur ELS passe sur MAN : le système d'atterrissage (Earth Landing System) n'enclenche plus sa séquence automatique. Dans la procédure SCS d'AS-205, ELS est sur MAN après l'insertion. Le rôle exact de MAN n'est pas détaillé dans les manuels que j'ai consultés. |
-|  | CM RCS LOGIC - OFF | – |  | CM RCS LOGIC sur OFF : le Block II dit que cet inverseur doit être sur CM RCS LOGIC pour alimenter les circuits de commande des propulseurs du module de commande. En orbite c'est le SM RCS qui pilote : le circuit logique du CM est donc mis hors service (connaissance générale, non expliquée dans les manuels consultés). Même réglage dans AS-205. |
-|  | CAB PRESS RELF vlv (LH) - NORM | 325 |  | Les deux vannes de décharge de la pression de cabine (côté gauche et côté droit) sont sur NORMAL. Les autres positions de cette vanne ne sont pas décrites dans les manuels que j'ai consultés. |
+|  | ELS - MAN | – |  | L'inverseur ELS passe sur MAN. Le Block II explique le rôle de cette position : en AUTO, la séquence de l'Earth Landing System s'enclenche seule à l'altitude des capteurs barométriques (environ 24 000 pieds) ; en MAN, les fonctions automatisées du séquenceur sont inhibées et seuls les commutateurs de commande directe permettent de larguer le cône d'apex et de déployer les parachutes. On évite ainsi tout déploiement intempestif en orbite. Même réglage dans la procédure SCS d'AS-205. |
+|  | CM RCS LOGIC - OFF | – |  | CM RCS LOGIC sur OFF. Le Block II dit que cet inverseur est placé sur CM RCS LOGIC avant T+0, pour que les circuits des propulseurs du module de commande soient prêts en cas d'abandon pendant la montée. En orbite c'est le SM RCS qui pilote : on remet le circuit logique du CM hors service. Même réglage dans AS-205. |
+|  | CAB PRESS RELF vlv (LH) - NORM | 325 |  | Les deux leviers du bas et du haut de CABIN PRESSURE RELIEF (panneau 325) sont sur NORMAL. Les checklists d'exploitation connaissent aussi BOOST ENTRY (pour le lancement et pour la rentrée), DUMP et CLOSE (les leviers du bas, à 3 000 puis 800 pieds pendant la descente sous parachutes). Le Block II explique le principe : en montée la cabine reste à la pression du sol, puis la soupape de décharge évacue l'excès pour la tenir à environ 6 psi au-dessus de l'ambiante ; à la descente elle s'ouvre quand l'ambiante dépasse la cabine de 0,9 psi. En orbite, la cabine est régulée par le régulateur de pression de cabine (environ 5 psia). |
 |  | CAB PRESS RELF vlv (RH) - NORM | – |  | Même réglage pour la vanne droite. |
-|  | PLSS vlv - OFF | – |  | La vanne du bloc de repressurisation (« Repress Pkg Vlv » dans le classeur) est fermée. Son rôle n'est pas décrit dans les manuels consultés ; le nom de l'élément dans le classeur est « OxygenRepressPackageRotary ». |
+|  | PLSS vlv - OFF | – |  | La vanne OXYGEN-PLSS (panneau 326) commande l'oxygène vers et depuis le bloc de repressurisation de cabine : trois réservoirs d'une livre d'oxygène en parallèle, une vanne REPRESS O2 à action rapide (panneau 601) pour vider l'oxygène dans la cabine à très fort débit, et un détendeur pour les masques de secours. Positions : FILL remplit le bloc à partir du réservoir de secours (SURGE TANK), ON ajoute le bloc au réservoir pour la rentrée ou les urgences, OFF isole le bloc. Ici OFF : le bloc est fermé, on ne s'en sert pas encore. Il sert à repressuriser la cabine de 0 à 3 psia en une minute (Block II). |
 |  | cb SECS ARM A BAT A - open (verify) | – |  | Le disjoncteur SECS ARM A BAT A est ouvert (on vérifie qu'il l'est). SECS est le système de séquence d'événements, qui commande les charges pyrotechniques. Disjoncteur ouvert, le circuit d'armement du système A n'est pas alimenté ; c'est le Block II qui nomme ces disjoncteurs (SEQ EVENTS CONT SYS ARM A BAT A). |
 |  | cb SECS ARM B BAT B - open (verify) | – |  | Même vérification pour le système B (BAT B). |
 |  | cb FLOAT BAG 1 - open | – |  | Le disjoncteur FLOAT BAG 1 est ouvert. Les trois flotteurs servent à redresser le module de commande s'il se retrouve à l'envers après l'amerrissage (Block II). Disjoncteur ouvert, ils ne peuvent pas être gonflés par erreur. |
@@ -66,7 +66,7 @@ On met le vaisseau en configuration d'orbite : les systèmes d'atterrissage et d
 |  | cb FLOAT BAG 3 - open | – |  | Même chose pour le flotteur 3, alimenté par le bus FLT/PL. |
 |  | cb ELS BAT A - open | 8 |  | Le disjoncteur ELS BAT A est ouvert : le système d'atterrissage n'est pas alimenté par la batterie A. Il figure dans la liste de la procédure SCS d'AS-205. |
 |  | cb ELS BAT B - open | – |  | Même chose pour la batterie B. |
-|  | cb PL VENT FLT/PL - open | – |  | Le disjoncteur PL VENT FLT/PL est ouvert. Ce disjoncteur est cité dans AS-205 avec les autres ; son rôle précis n'est pas expliqué dans les manuels consultés. |
+|  | cb PL VENT FLT/PL - open | – |  | Le disjoncteur PL VENT FLT/PL (panneau 8) alimente la commande de la ventilation d'après-amerrissage (vannes de ventilation et ventilateur), depuis le bus FLIGHT & POST LANDING (Block II). Il reste ouvert en vol et n'est armé qu'au moment de l'amerrissage (checklist RETOUR DE MISSION : armé avec la procédure POSTLANDING). Le Block II précise que cette ventilation fonctionne uniquement sur les batteries. Voir PLVC dans le lexique. |
 |  | DIRECT O2 vlv - close (CW) | 7 |  | La vanne DIRECT O2 est fermée, en tournant dans le sens horaire. Le Block II précise que, quelque temps après l'insertion en orbite, il faut la fermer pour économiser l'oxygène. Ensuite, l'oxygène d'appoint du circuit des combinaisons vient du régulateur à la demande quand la vanne SUIT CIRCUIT RETURN est fermée, ou de la cabine via le régulateur de pression de cabine quand elle est ouverte. |
 |  | THC PWR - OFF | – |  | L'alimentation du contrôleur de translation (THC) est coupée. Le contrôleur n'est pas utilisé en orbite d'attente ; AS-205 coupe les alimentations directes du THC et du RHC. |
 |  | RHC PWR DIR 1 - OFF | – |  | L'alimentation directe du contrôleur de rotation (RHC) voie 1 est coupée. Elle avait été mise avant le lancement (procédure d'abandon). Le désarmement évite une commande directe accidentelle des propulseurs. |
@@ -78,7 +78,7 @@ On surveille les pressions des réservoirs du lanceur (l'étage S-IVB).
 
 | Temps (GET) | Text | Panel | Man | Ce qu'on fait et pourquoi |
 |---|---|---|---|---|
-|  | MONITOR LV TK PRESS | 1 |  | On surveille l'indicateur LV TK PRESS du panneau 1 : les pressions des réservoirs du lanceur (l'étage S-IVB). Les seuils des trois lignes suivantes viennent de la feuille. Aucun manuel consulté ne les justifie ; c'est vraisemblablement une surveillance de la tenue des réservoirs de l'étage. |
+|  | MONITOR LV TK PRESS | 1 |  | On surveille l'indicateur LV TANK PRESS du tableau 1. D'après le manuel Displays and Controls, il montre sur trois échelles la pression du réservoir de carburant du deuxième étage (S-II) et celles des réservoirs de comburant et de carburant du troisième étage (S-IVB), surveillées pendant la montée. Les seuils des trois lignes suivantes viennent de la feuille et ne sont expliqués par aucun manuel. |
 |  | dP < 36 psi (oxid > fuel) | – |  | Si l'oxydant a une pression supérieure à celle du carburant, l'écart doit rester inférieur à 36 psi. |
 |  | dP < 26 psi (fuel > oxid) | – |  | Si le carburant a une pression supérieure à celle de l'oxydant, l'écart doit rester inférieur à 26 psi. |
 |  | LV TK PRESS < 50 psi | – |  | La pression des réservoirs doit rester inférieure à 50 psi. |
@@ -93,13 +93,13 @@ On met les chauffages du SM RCS, isole le CM RCS, remet les alarmes en mode norm
 |  | SM RCS HTRS B - PRIM | – |  | Même réglage pour le quad B. |
 |  | SM RCS HTRS C - PRIM | – |  | Même réglage pour le quad C. |
 |  | SM RCS HTRS D - PRIM | – |  | Même réglage pour le quad D. |
-|  | CM RCS PRPLNT 1 - off | – |  | L'inverseur CM RCS PRPLNT 1 est sur OFF. Il commande l'isolement du circuit d'ergols du module de commande ; il reste isolé tant qu'on n'a pas besoin de ce circuit (interprétation). |
-|  | CM RCS PRPLNT 2 - off | – |  | Même réglage pour le circuit 2. |
-|  | CM RCS PRPLNT 1 tb - bp | – |  | Le témoin du circuit 1 doit être en « bp » (barber pole, hachuré) : la vanne est bien fermée. Un témoin (tb, talkback) est un petit carré à côté des commandes : tout gris, l'état est en général normal ; hachuré à 45° (barber pole, « bp »), c'est l'autre état. |
+|  | CM RCS PRPLNT 1 - off | – |  | L'inverseur CM RCS PRPLNT 1 commande les deux vannes d'isolement (carburant et comburant) du circuit 1 du CM RCS. D'après le Block II, ON pousse la vanne dans son verrou magnétique (ouverte), OFF la déverrouille et ferme la vanne, et le centre coupe l'alimentation. En OFF, le circuit d'ergols du CM est donc isolé : on ne le rouvre que lorsqu'on aura besoin du CM RCS. |
+|  | CM RCS PRPLNT 2 - off | – |  | Même chose pour le circuit 2. |
+|  | CM RCS PRPLNT 1 tb - bp | – |  | Le témoin du circuit 1 doit être en « bp » (barber pole, hachuré). D'après le Block II, le témoin est gris quand les vannes sont dans leur position normale (ouverte), et hachuré si l'une des deux au moins est fermée. Ici il doit donc être hachuré : les vannes sont fermées, ce qui confirme l'isolement du circuit. |
 |  | CM RCS PRPLNT 2 tb - bp | – |  | Même vérification pour le circuit 2. |
 |  | C/W NORM - NORM | – |  | L'inverseur C/W (alarme et avertissement) repasse de BOOST à NORMAL : le mode BOOST avait été choisi avant le lancement (voir la checklist de prélancement). AS-205 fait le même retour de BOOST à NORMAL. |
-|  | Gear box sel - LATCH | Side Hatch |  | Le sélecteur du mécanisme de la trappe latérale est sur LATCH (verrouillé). Avant le lancement il avait été mis sur UNLATCH pour fermer la trappe. Le rôle exact n'est pas détaillé dans les manuels consultés (interprétation). |
-|  | Actr handle sel - N (neutral) | – |  | La poignée de l'actionneur de la trappe est sur N (neutre). |
+|  | Gear box sel - LATCH | Side Hatch |  | Le Block II décrit la trappe latérale : elle se verrouille et se déverrouille à la main avec une poignée fixée au boîtier d'engrenages. Avant de l'actionner, on place deux sélecteurs sur LATCH ou UNLATCH, toujours dans la même position, puis on pompe la poignée par environ cinq coups de 60°. Ici, après le lancement, le sélecteur du boîtier est sur LATCH : la trappe est verrouillée. Avant le lancement il avait été mis sur UNLATCH pour fermer la trappe. |
+|  | Actr handle sel - N (neutral) | – |  | La poignée d'actionnement est sur N (neutre). Le Block II précise qu'on ne doit jamais fermer la trappe de l'extérieur avec le bouton de commande sur LATCH : NEUTRAL ou UNLATCH sont les positions de repos. |
 
 ### Chauffages, télémesure et piles
 
@@ -192,7 +192,7 @@ Pose du viseur COAS, mise en marche du réchauffeur d'eau potable et des ventila
 
 | Temps (GET) | Text | Panel | Man | Ce qu'on fait et pourquoi |
 |---|---|---|---|---|
-|  | Install COAS | – | X | Pose du viseur COAS (Crewman Optical Alignment Sight) : ligne manuelle. Le Block II cite le COAS parmi les équipements de l'équipage ; il sert à viser un objet lors du rendez-vous. Pas de détail dans les documents consultés pour cette étape. |
+|  | Install COAS | – | X | Pose du viseur COAS (Crewman Optical Alignment Sight) : ligne manuelle. Le COAS est rangé près du hublot gauche au lancement. On le monte sur le support du hublot de rendez-vous gauche ou droit, on le met sous tension avec le commutateur COAS POWER du panneau 15 (gauche) ou 16 (droite), puis on règle l'intensité de son réticule. Pour un hublot gauche, on place le repère du tube sur LW et on verrouille le tube. En cas de soleil très vif, un filtre se place entre le tube et la vitre de projection du réticule. Il sert de référence d'attitude et de viseur de rendez-vous (voir COAS dans le lexique). |
 |  | POT H2O HTR - MNA | – |  | Le réchauffeur d'eau potable est mis sur MNA. Le tutoriel CSM 1 recommande de surveiller l'ampèremètre quand on l'enclenche : il ajoute environ 2 A de consommation. |
 |  | CAB FAN 1 - ON | 2 |  | Le ventilateur de cabine 1 est mis en marche. |
 |  | CAB FAN 2 - ON | – |  | Le ventilateur de cabine 2 est mis en marche. |
@@ -210,8 +210,8 @@ Contrôles de surveillance EPS, ECS et SPS, alignement du GDC, BMAG, montage et 
 |  | BMAG MODE ROLL - RATE 2 | – |  | Mode du BMAG roulis sur RATE 2, comme dans la procédure d'AS-205. Avant le lancement, les trois axes étaient sur RATE 1. |
 |  | BMAG MODE PITCH - RATE 2 | – |  | Même réglage en tangage. |
 |  | BMAG MODE YAW - RATE 2 | – |  | Même réglage en lacet. |
-|  | Mount ORDEAL | – | X | Montage de l'ORDEAL (Orbital Rate Display Earth And Lunar) : ligne manuelle. D'après le tutoriel CSM 2, c'est un tableau supplémentaire situé près du hublot de gauche, qui permet à la sphère des FDAI de tourner pour garder une orientation constante par rapport au sol. |
-|  | Perform ORDEAL Initialization | – |  | Appel de la checklist « ORDEAL Initialization » : mise en service de l'ORDEAL. Le tutoriel précise que, dans NASSP, seul l'affichage du FDAI semble influencé : le maintien automatique de l'attitude n'est pas émulé. Contenu : [ORDEAL Initialization](./checklist-A08_GC_ORDEAL-initialization.md). |
+|  | Mount ORDEAL | – | X | Montage de l'ORDEAL (Orbital Rate Display Earth And Lunar) : ligne manuelle. L'ORDEAL est un boîtier fourni par la NASA, ajouté près du hublot de gauche : il fait tourner la sphère des FDAI en tangage au rythme de l'orbite pour en faire un horizon artificiel (voir la fiche ORDEAL). Il est monté et alimenté par les disjoncteurs ORDEAL AC2 et ORDEAL MNB du tableau 8. |
+|  | Perform ORDEAL Initialization | – |  | Appel de la checklist « ORDEAL Initialization » : mise en service de l'ORDEAL. Les étapes sont dans la fiche ORDEAL : orienter le vaisseau (axe de tangage perpendiculaire au plan orbital, orbite circulaire), armer les disjoncteurs, régler ALT SET, FDAI sur ORB RATE, choisir EARTH ou LUNAR, recaler avec SLEW, puis MODE sur OPR/SLOW. Dans NASSP, seul l'affichage du FDAI semble influencé (tutoriel CSM 2) : le maintien automatique de l'attitude n'est pas émulé. Contenu : [ORDEAL Initialization](./checklist-A08_SM_ORDEAL-initialization.md). |
 |  | Perform ECS Redundant Component Check | – |  | Appel de la checklist « ECS TLI LOI Redundant Comp Ck » : contrôle des composants redondants du système ECS. Le contenu est dans une autre feuille du classeur. Contenu : [ECS TLI LOI Redundant Comp Ck](./checklist-A08_SM_ECS-TLI-LOI-redundant-comp-ck.md). |
 
 ### FC H2 Purge Check
@@ -280,7 +280,7 @@ On éjecte les couvercles des optiques.
 |  | OPT MODE - MAN | – |  | Le mode des optiques (OPT MODE) est MAN : pilotage manuel. |
 |  | OPT COUPLING - DIR | – |  | Le couplage des optiques (OPT COUPLING) est sur DIRECT : le contrôleur commande directement les optiques, sans passer par le calculateur. |
 |  | OPT SPEED - HI | – |  | La vitesse du contrôleur des optiques (OPT SPEED) est sur HI. |
-|  | OHC - MAX RIGHT | – | X | On pousse la manette OHC (optics hand controller) à fond vers la droite : ligne manuelle. C'est la dernière ligne de la procédure « Optics Dust Cover Jett » : c'est donc ce geste qui déclenche l'éjection (déduction à partir du titre). Le tutoriel CSM 2 précise que le mécanisme est mécanique et qu'on peut le tester dès l'orbite, même si le CSM est encore attaché au S-IVB. |
+|  | OHC - MAX RIGHT | – | X | On pousse la manette OHC (optics hand controller) à fond vers la droite : ligne manuelle. L'Exploite DSKY (page 43) le confirme : pour démasquer les optiques, on maintient le mini-manche d'orientation du sextant ou du télescope incliné à droite jusqu'à l'éjection (environ 8 secondes), avec G/N POWER sur OPTICS, MODE sur MANUAL et SPEED sur HI. Le tutoriel CSM 2 précise que le mécanisme d'éjection est mécanique, pour ne pas salir les objectifs, et qu'on peut le tester dès l'orbite, même si le CSM est encore attaché au S-IVB. |
 
 ### Réalignement et contrôle du SCS
 
@@ -288,12 +288,12 @@ Réalignement de la centrale inertielle, nouvel alignement du GDC, contrôle des
 
 | Temps (GET) | Text | Panel | Man | Ce qu'on fait et pourquoi |
 |---|---|---|---|---|
-| GET +00:50:00 | P52 IMU Realign (REFSMMAT) | – |  | Appel de la checklist « P52 IMU Realign (REFSMMAT) » : réalignement de la centrale inertielle avec le programme P52. L'heure vient de la feuille : 50 minutes après le lancement. Contenu : [P52 IMU Realign (REFSMMAT)](./checklist-A08_AL_P52-IMU-realign-REFSMMAT.md). |
+| GET +00:50:00 | P52 IMU Realign (REFSMMAT) | – |  | Appel de la checklist « P52 IMU Realign (REFSMMAT) » : réalignement de la centrale inertielle avec le programme P52. L'heure vient de la feuille : 50 minutes après le lancement. Contenu : [P52 IMU Realign (REFSMMAT)](./checklist-A08_SM_P52-IMU-realign-REFSMMAT.md). |
 |  | Perform GDC Alignment to IMU | – |  | Appel de la checklist « GDC Alignment to IMU » : le GDC est de nouveau aligné sur l'IMU, après le réalignement de la plate-forme. Contenu : [GDC Alignment to IMU](./checklist-A08_GC_GDC-alignment-to-imu.md). |
 |  | V37E 00E | – |  | V37 E 00 E : retour au programme d'attente P00. |
 |  | V46E | – |  | V46 E : on réactive le DAP. |
 |  | G/N OPT PWR - off | – |  | L'alimentation des optiques est coupée (G/N OPT PWR sur OFF). |
-| GET +01:20:00 | Perform SCS Att Ref Comp Check | – |  | Appel de la checklist « SCS Attitude Ref Comp Check » : contrôle des comparaisons d'attitude du SCS. L'heure vient de la feuille : 1 h 20 après le lancement. Contenu : [SCS Attitude Ref Comp Check](./checklist-A08_GC_SCS-attitude-ref-comp-check.md). |
+| GET +01:20:00 | Perform SCS Att Ref Comp Check | – |  | Appel de la checklist « SCS Attitude Ref Comp Check » : contrôle des comparaisons d'attitude du SCS. L'heure vient de la feuille : 1 h 20 après le lancement. Contenu : [SCS Attitude Ref Comp Check](./checklist-A08_SM_SCS-attitude-ref-comp-check.md). |
 
 ### MCC Update
 
@@ -314,7 +314,7 @@ Attente des messages de manœuvre et des mises à jour envoyées par le sol, ava
 *Remarques :*
 - Colonne Man : X signale une ligne à exécuter manuellement (colonne « Automatic » à 0 dans le classeur) ; sans X, la ligne est déroulée par le MFD checklist. La colonne Panel reprend celle du classeur, « – » quand elle y est vide.
 - Les heures viennent uniquement du classeur Apollo 8. La première (« Insertion +00:01:30 ») est comptée à partir de l'insertion en orbite ; les autres sont des heures de mission (GET). Les attentes de quelques secondes citées dans les explications sont des délais internes du classeur, pas des heures de mission.
-- Les seuils de l'indicateur LV TK PRESS, le contrôle de fuite de la boucle secondaire, le COAS, le bloc de repressurisation, les circuits PL VENT, la trappe latérale et le CM RCS PRPLNT ne sont pas expliqués dans les manuels consultés : les descriptions correspondantes viennent des noms des éléments dans le classeur ou de connaissances générales, et restent à confirmer.
+- Les seuils de l'indicateur LV TK PRESS et le contrôle de fuite de la boucle secondaire ne sont expliqués par aucun manuel consulté. Les autres lignes (COAS, ORDEAL, bloc de repressurisation, circuits PL VENT, trappe latérale, CM RCS PRPLNT, ELS, soupape de cabine, éjection des couvercles des optiques) sont maintenant expliquées d'après le Block II, le manuel Displays and Controls, l'Exploite DSKY et nos fiches.
 - Le test de l'alimentation de cabine de secours (EMER CAB PRESS) est indiqué « Test not implemented yet » dans le classeur : il n'a pas d'effet dans NASSP.
 - La copie du vecteur d'état par V66 et la valeur nulle de R1 et R2 en V83 sont une déduction : le classeur dit seulement que les valeurs concernent l'étage S-IVB.
 - Les purges des piles à combustible suivent la feuille. SERVITUDES ajoute des délais que la feuille ne mentionne pas : environ 1 min 20 s de purge avant de couper, 10 min d'attente avant de couper le réchauffeur après une purge H2 (5 min après une purge O2 suivant une purge H2).

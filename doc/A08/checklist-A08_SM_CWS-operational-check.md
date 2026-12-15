@@ -26,7 +26,7 @@ Test des voyants de gauche (14), puis de droite (20), puis essai de l'alarme gé
 |  | MASTER ALARM pb/lt - out | 3 |  | Le MASTER ALARM du panneau 3 est éteint. |
 |  | rh C/W lt (20) - out | 2 |  | Les 20 voyants de droite sont éteints. |
 |  | C/W CSM - CM | – |  | Le commutateur C/W CSM-CM passe sur CM. Le Block II explique que, sur CM, les voyants d'état et les indicateurs d'événements des systèmes du module de service sont désactivés ; seuls ceux du module de commande restent actifs. |
-|  | CM RCS lt (both) - on | – |  | Les deux voyants CM RCS s'allument. Le Block II précise que ces voyants ne fonctionnent que lorsque le commutateur est sur CM : ils s'allument parce que le circuit du CM RCS n'est pas sous pression (déduction : le Block II donne un seuil de pression basse du collecteur d'hélium à 260 psia). |
+|  | CM RCS lt (both) - on | – |  | Les deux voyants CM RCS s'allument. Le Block II précise que ces voyants ne fonctionnent que lorsque le commutateur est sur CM, et qu'ils s'allument quand la pression du collecteur d'hélium du circuit est inférieure à 260 psia ou supérieure à 330 psia. Avant l'activation du CM RCS, le circuit n'est pas pressurisé (voir la checklist CM RCS Monitoring Check) : la pression est donc sous le seuil et le voyant est allumé (déduction à partir de ces deux sources). |
 |  | MASTER ALARM pb/lt (3) & tone - on | 1,3,122 |  | L'alarme générale se déclenche : les trois boutons MASTER ALARM (panneaux 1, 3 et 122) s'allument et la tonalité retentit. |
 |  | MASTER ALARM pb/lt - push | – |  | On appuie sur un bouton MASTER ALARM pour l'acquitter. |
 |  | MASTER ALARM pb/lt (3) & tone - out | – |  | Les trois boutons s'éteignent et la tonalité s'arrête. Le voyant CM RCS reste allumé tant que la cause persiste (fiche C&WS). |
@@ -39,5 +39,5 @@ Test des voyants de gauche (14), puis de droite (20), puis essai de l'alarme gé
 - Colonne Man : X signale une ligne à exécuter manuellement (colonne « Automatic » à 0 dans le classeur) ; sans X, la ligne est déroulée par le MFD checklist. La colonne Panel reprend celle du classeur, « – » quand elle y est vide.
 - Cette checklist n'a pas d'heure propre : la colonne Temps est vide. Les attentes de 5 s ou de 2 s citées dans les explications sont des délais internes du classeur.
 - Les nombres de voyants (14 à gauche, 20 à droite) viennent de la feuille de vérification, comme dans la fiche C&WS.
-- Le voyant CM RCS s'allume en raison d'un circuit non pressurisé : c'est une déduction, la feuille ne donne pas la cause.
+- Le voyant CM RCS s'allume en raison d'un circuit non pressurisé : le seuil de 260 psia vient du Block II ; l'absence de pression avant l'activation est une déduction, la feuille ne donne pas la cause.
 - Le tiret « – » signifie que la colonne est vide dans le classeur.
