@@ -1,15 +1,17 @@
 # Documentation
 
-- [Setup Github](./setup-GitHub.md)
-- [Installation](./installation.md)  
-  - [Installation NASSP](./installation-nassp.md)  
+- [Setup Github](./setup-GitHub.md): Setup indispensable GitHub.  
+- [Installation](./installation.md): Documentation d'introduction de l'installation du simulateur.   
+  - [Installation NASSP](./installation-nassp.md): Documentation spécifique NASSP.  
 - Configuration  
-  - [Configuration NASSP](./configuration-nassp.md)  
+  - [Configuration NASSP](./configuration-nassp.md): Les points de configuration d'Orbiter, spécifiques à NASSP.   
+- MFD: Liste des MFD utiles au projet et documentation de ces MFD.  
+  - [Project Apollo Checklist](./MFD/project-Apollo-checklist.md): MFD de checklist pour NASSP.  
+  - [Project Apollo](./MFD/project-Apollo.md): MFD NASSP donnant les informations contextuelles de déroulement de la mission (tout ce qui n'est pas accessible via le vaisseau).  
 - Missions  
-  - [Mission Apollo 8](./mission-A08.md)  
-- [Lexique](./lexique.md)  
-- Systèmes Apollo
-  - [Caution & Warning System](./systemes-Apollo/cws.md)
+  - [Mission Apollo 8](./A08/README.md)  
+- [Lexique](./lexique.md): Lexique des termes Apollo. Certains sont indispensables à connaitre tants dans NASSP que AMSO.  
+- [Systèmes Apollo](./systemes-Apollo/README.md): Descriptions des différents systèmes qui architecturent Apollo. Indispensable en particulier pour NASSP, mais aussi utile pour AMSO et la culture générale.  
 
 ## Bibliographie
 - [Tuto / NASSP Installation Information](https://drive.proton.me/urls/W0X3CKA2X4#Wep0CpB2QQDy)  
