@@ -1,0 +1,57 @@
+# Ce script peut être lancé à tout moment il ne supprime pas de données utilisateur pas plus qu'il les met à jour. Il permet simplementd e travailler dans une configuration optimale.
+
+# Necessite que la variable __AS_PRJ soit correctement initialisée.
+if [ -z "${__AS_PRJ}" ]
+then
+    echo "__AS_PRJ not set" 1>&2
+    exit 1
+fi
+
+# This function backups a dir or a file wit its path relative to __AS_PRJ passed as argument.
+backup() {
+    __src_path="${__AS_PRJ}/${1}"
+    __dst_path="${__AS_PRJ}/bak/${1}"
+    # Si le répertoire parent de la destination n'existe pas il faut le créer
+    __dst_dir=$(dirname "${__dst_path}")
+    if [ ! -d "${__dst_dir}" ]
+    then
+        mkdir -p "${__dst_dir}"
+    fi
+    # backup répertoire
+    if [ -d "${__src_path}" ]
+    then
+        # Si le répertoire destination existe déjà il faut copier par dessus et non pas dedans. Puis on supprime la source.
+        if [ -d "${__dst_path}" ]
+        then
+            cp -TR "${__src_path}" "${__dst_path}"
+            rm -rf "${__src_path}"
+        # Si le répertoire destination n'existe pas encore on effectue un simple mv (rename).
+        else
+            mv "${__src_path}" "${__dst_path}"
+        fi
+    elif [ -f "${__src_path}" ]
+    then
+        mv "${__src_path}" "${__dst_path}"
+    else
+        echo "WARNING: ${__src_path} does not exist"
+    fi
+}
+
+# Suppression des scénarios inutiles (stockage dans répertoire bak/).
+#### backup "orbiter-2016/Scenarios/2016 Edition/# Welcome to Orbiter 2016.scn"
+backup "orbiter-2016/Scenarios/2016 Edition/"
+backup "orbiter-2016/Scenarios/Challenges/"
+backup "orbiter-2016\Scenarios\Checklists"
+backup "orbiter-2016\Scenarios\Delta-glider"
+backup "orbiter-2016\Scenarios\Demo"
+backup "orbiter-2016\Scenarios\Dragonfly"
+backup "orbiter-2016\Scenarios\Launch sites and spaceports"
+backup "orbiter-2016\Scenarios\Navigation"
+backup "orbiter-2016\Scenarios\Satellites and Probes"
+backup "orbiter-2016\Scenarios\Shuttle-A"
+backup "orbiter-2016\Scenarios\Space Shuttle Atlantis"
+backup "orbiter-2016\Scenarios\Space Stations"
+backup "orbiter-2016\Scenarios\Tests"
+backup "orbiter-2016\Scenarios\The Solar System"
+backup "orbiter-2016\Scenarios\Tutorials"
+backup "orbiter-2016\Scenarios\Views"
