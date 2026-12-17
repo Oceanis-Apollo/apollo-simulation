@@ -88,6 +88,10 @@ Idéalement on télécharge dans `~/Downloads/`.
 unzip ~/Downloads/MicroTextures.zip -d ${__AS_PRJ}/orbiter-2016 # On accepte toutes les surcharges
 rm ~/Downloads/MicroTextures.zip
 ```
+- Video / Advanced / Surface micro textures / Render Mode: Enabled   
+- Video / Advanced / Surface micro textures / Texture filter: Anisotropic 16x    
+- Video / Advanced / Surface micro textures / Blend Mode: Normal light  
+- Video / Advanced / Surface micro textures / Mipmap bias: default    
 
 ## Installation D3D9Client
 Le logiciel Orbiter qu’on vient d’installer dispose d’un moteur de rendu graphique embarqué. Cependant, il existe un moteur graphique de bien meilleure qualité appelé *D3D9*. Il est indispensable de l’installer.  
