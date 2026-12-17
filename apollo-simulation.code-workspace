@@ -7,8 +7,7 @@
 	"settings": {
 		"terminal.integrated.defaultProfile.windows": "Git Bash",
 		"terminal.integrated.env.windows": {
-			"_PROJECT_DIR": "${workspaceFolder}",
-		    "_ORBITER_VERSION": "2016"
+			"__AS_PRJ": "${workspaceFolder}"
 		}
 	}
 }

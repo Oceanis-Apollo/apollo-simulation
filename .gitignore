@@ -1,0 +1,16 @@
+/.ssh/*
+!/.ssh/README.md
+
+/bak/*
+!/bak/orbiter-2016/
+!/bak/orbiter-2016/Config/
+/bak/orbiter-2016/Scenarios/*
+!/bak/orbiter-2016/Scenarios/apollo-simulation/
+!/bak/scripts/
+
+/doc-drives/*
+!/doc-drives/README.md
+
+/orbiter-2016/*
+!/orbiter-2016/as_scenarios/
+!/orbiter-2016/Orbiter_NG.cfg
