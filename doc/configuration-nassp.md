@@ -1,5 +1,9 @@
 # Configuration NASSP  
 On décrit ici la configuration pour *NASSP 8.0/Orbiter 2016 Beta r90* décrite dans [Installation NASSP ](./installation-nassp.md).  
+NOTA BENE: La version fournie dans le repository Git projet contient à priori la configuration correcte. Pour installer cette version on utilise:
+```bash
+${__AS_PRJ}/scripts/post-install.sh
+```
 
 - Lancer Orbiter_ng.exe  
 - Parameters / Complex flight model: checked  

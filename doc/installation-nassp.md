@@ -18,6 +18,12 @@ unzip ~/Downloads/NASSP-XRSound-Config-V8.0-Beta-Orbiter2016-2670.zip -d ${__AS_
 rm ~/Downloads/NASSP-XRSound-Config-V8.0-Beta-Orbiter2016-2670.zip
 ```
 
+## Nettoyage et normalisation
+Lancer  
+```bash
+${__AS_PRJ}/scripts/post-install.sh
+```
+
 ## Configuration NASSP
 La configuration pour NASSP est décrite dans [Configuration NASSP](./configuration-nassp.md).  
 

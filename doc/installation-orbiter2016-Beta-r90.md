@@ -24,15 +24,15 @@ Il semble (mais c'est à confirmer) que les textures low res apportées par Orbi
 - On télécharge [Low Res Textures.rar - Orbiter File](https://drive.google.com/file/d/1EQU9hUbt-XXvEvixUAMbo6oGgzsTQJc1/view?usp=drive_link) — *[archive](https://drive.google.com/file/d/1HkzFQ_K92vK0f7h3hRjjboqGYBLpUuYs/view?usp=drive_link)*  
 Idéalement on télécharge dans `~/Downloads/`. Avec 7Zip on fait *Extract to "Low Res Textures/"*.  
   ```bash
-  cp -r ~/Downloads/Low\ Res\ Textures/Textures/ ${__AS_PRJ}/orbiter-2016/
+  cp -rv ~/Downloads/Low\ Res\ Textures/Textures/ ${__AS_PRJ}/orbiter-2016/
   rm -rf ~/Downloads/Low\ Res\ Textures/
   rm ~/Downloads/Low\ Res\ Textures.rar
   ```
 - On télécharge [Landing Site Textures - Orbiter File](https://drive.google.com/file/d/1kqeuoH37LLqe3CqiGqPTdHx2ETzU28bn/view?usp=drive_link) — *[archive](https://drive.google.com/file/d/1v5fHo8wVdvjkYs0MoV6M7tneQKaTS1XQ/view?usp=drive_link)*  
 Idéalement on télécharge dans `~/Downloads/`. Avec 7Zip on fait *Extract to "LS Textures/"*.  
   ```bash
-  cp -r ~/Downloads/LS\ Textures/Textures/ ${__AS_PRJ}/orbiter-2016/
-  cp -r ~/Downloads/LS\ Textures/Doc/ ${__AS_PRJ}/orbiter-2016/
+  cp -rv ~/Downloads/LS\ Textures/Textures/ ${__AS_PRJ}/orbiter-2016/
+  cp -rv ~/Downloads/LS\ Textures/Doc/ ${__AS_PRJ}/orbiter-2016/
   rm -rf ~/Downloads/LS\ Textures/
   rm ~/Downloads/LS\ Textures.rar
   ```
@@ -50,6 +50,7 @@ On télécharge (cf. batch plus bas):
   - [Moon Elev.tree - Orbiter Forum](https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Moon/Elev.tree)  
   - [Moon Label.tree - Orbiter Forum](https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Moon/Label.tree)  
 On ne dispose pas d'archives pour ces très gros fichiers.
+Plutôt que de lancer chaque ligne une par une, le batch ci dessous est aussi accessible par la commande: `${__AS_PRJ}/scripts/dl-high-resolution.sh`  
 ```bash
 curl https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Earth/Surf.tree -o ${__AS_PRJ}/orbiter-2016/Textures/Earth/Archive/Surf.tree
 curl https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Earth/Mask.tree -o ${__AS_PRJ}/orbiter-2016/Textures/Earth/Archive/Mask.tree

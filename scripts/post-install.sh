@@ -37,6 +37,10 @@ backup() {
     fi
 }
 
+# Initialisation du fichier de configuration Orbiter_NG.cfg
+git fetch origin
+git restore --source=origin/nassp -- orbiter-2016/Orbiter_NG.cfg
+
 # Suppression des scénarios inutiles (stockage dans répertoire bak/).
 #### backup "orbiter-2016/Scenarios/2016 Edition/# Welcome to Orbiter 2016.scn"
 backup "orbiter-2016/Scenarios/2016 Edition/"
