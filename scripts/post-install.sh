@@ -105,8 +105,8 @@ for moon_file in $(find ${__AS_PRJ}/orbiter-2016/ -name "Moon.cfg")
 do
     echo "update_config ${moon_file} ElevationResolution = 0.5"
     update_config "${moon_file}" "ElevationResolution" "0.5"
-    echo "update_config ${moon_file} MaxPatchResolution = 18"
-    update_config "${moon_file}" "MaxPatchResolution" "18"
+    echo "update_config ${moon_file} MaxPatchResolution = 19"
+    update_config "${moon_file}" "MaxPatchResolution" "19"
 done
 
 # Suppression des scénarios inutiles (stockage dans répertoire bak/).

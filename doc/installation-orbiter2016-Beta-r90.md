@@ -38,11 +38,17 @@ Idéalement on télécharge dans `~/Downloads/`. Avec 7Zip on fait *Extract to "
   ```
 Pour tirer le meilleur parti de ces versions détaillées des sites, il faut aussi agir sur la configuration Orbiter:
 - Visual effects / Planetary Effects / surface elevation, using: linear interpolation  
-- Visual effects / Planetary Effects / Max resolution level: 18  
-- Video / Advanced / Enable absolute animation handling: checked  
+- Visual effects / Planetary Effects / Max resolution level: 19  
+- Video / Advanced / Graphics options / Enable absolute animation handling: checked  
+- Video / Advanced / Graphics options / Antialisasing: 4x  
+- Video / Advanced / Graphics options / Anisotropic filtering: 16x  
+- Video / Advanced / Terrain resolution / Texture Bias: default  
+- Video / Advanced / Terrain resolution / Mesh resolution: 32  
+- Video / Advanced / Surface texture load options / Load on demand: checked   
+
 De plus, dans les fichiers Moon.cfg (il peut y en avoir un peu partout) il faut vérifier qu'on a bien les deux lignes:  
 `ElevationResolution = 0.5`  
-`MaxPatchResolution = 18`  
+`MaxPatchResolution = 19`  
 Cette opération est incluse dans `post-intall.sh`:  
 ```bash
 ${__AS_PRJ}/scripts/post-install.sh
@@ -91,15 +97,15 @@ Idéalement on télécharge dans `~/Downloads/`.
 unzip ~/Downloads/D3D9ClientBeta30.7-forBETA\ r90\(r1436\).zip -d ${__AS_PRJ}/orbiter-2016 # On accepte toutes les surcharges
 rm ~/Downloads/D3D9ClientBeta30.7-forBETA\ r90\(r1436\).zip
 ```
-- Lancer Orbiter_ng.exe  
+- Lancer Orbiter_ng.exe. On ouvre une fenêtre d'Orbiter qu'on appelle le *Launchpad*.  
 - Modules / Graphic engines / D3D9Client: checked  
 - Video: Choisir la configuration graphique (nota le mode plein écran buggue avec les bureaux virtuels).  
-- Video / Advanced / Enable absolute animation handling: checked  
+- Video / Advanced / Graphic options / Enable absolute animation handling: checked  
 - Video / Advanced / Reflections and Custom camera settings / Reflection Mode: Full Scene  
 - Video / Advanced: cliquer sur le bouton 'Create symbolic links'    
   Ca crée un lien de `${__AS_PRJ}/orbiter-2016/Modules/Server/Config` vers `${__AS_PRJ}/orbiter-2016/Config`.  
 - On vérifie la présence des micro textures en observant que le sol lunaire est bien granuleux sur le scénario *Delta Glider/Brighton Beach*.  
-- Start Paused: checked
+- Scenarios / Start Paused: checked
 
 ## Installation XRSound  
 NOTE: Orbiter Sound a été porté pour Orbiter 2016 beta. Donc on peut l'installer aussi... Mais NASSP dispose d'une configuration spéciale pour XRSound.  
@@ -109,7 +115,4 @@ Idéalement on télécharge dans `~/Downloads/`.
 unzip ~/Downloads/XRSound-2.0.zip -d ${__AS_PRJ}/orbiter-2016 # On accepte toutes les surcharges
 rm ~/Downloads/XRSound-2.0.zip
 ```
-Penser à activer le module XRSound dans la configiration Orbiter.  
-
-## Bibliographie
-- [NASSP Quick Start Guide - Révision 1.6.3 - 2026-11-23](https://drive.proton.me/urls/W0X3CKA2X4#Wep0CpB2QQDy)  
+- Modules / Sound module for Orbiter / XRSound: checked

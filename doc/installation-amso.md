@@ -5,7 +5,7 @@ La documentation de référence pour l'installation de AMSO est [AMSO User manua
 L'installation d'*Orbiter 2016 Beta r90* dans `${__AS_PRJ}/orbiter-2016` est un prérequis. Elle doit être conduite si ca n'a pas été préalablement fait. Cette installation est décrite dans [Installation Orbiter 2016 Beta r90](./installation-orbiter2016-Beta-r90.md)  
 
 ## Installation AMSO
-On télécharge la [dernière release de AMSO pour Orbiter 2016](https://www.acsoft.ch/AMSO/2016/2016.html) — *[archive (add-ons/AMSO-2016-123-191221.zip)](https://drive.google.com/file/d/14ULiWo2ZGvLPK-phg21O3-61E7ywzjtI/view?usp=sharing).  
+On télécharge la [dernière release de AMSO pour Orbiter 2016](https://www.acsoft.ch/AMSO/2016/2016.html) — *[archive (add-ons/AMSO-2016-123-191221.zip)](https://drive.google.com/file/d/14ULiWo2ZGvLPK-phg21O3-61E7ywzjtI/view?usp=sharing)*.  
 Idéalement on télécharge dans `~/Downloads/`.  
 ```bash
 unzip ~/Downloads/AMSO-2016-123-191221.zip -d ${__AS_PRJ}/orbiter-2016 # Pas de collisions en théorie

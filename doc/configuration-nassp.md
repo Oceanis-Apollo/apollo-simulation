@@ -6,26 +6,23 @@ ${__AS_PRJ}/scripts/post-install.sh
 ```
 
 - Lancer Orbiter_ng.exe  
-- Parameters / Complex flight model: checked  
-- Parameters / Limited fuel: checked  
-- Parameters / Nonspherical gravity sources: checked  
-- Parameters / Gravity-gradient torque: unchecked  
-- Parameters / Atmospheric wind effects: unchecked  
+- Parameters / Realism / Complex flight model: checked  
+- Parameters / Realism / Limited fuel: checked  
+- Parameters / Perturbations / Nonspherical gravity sources: checked  
+- Parameters / Perturbations / Gravity-gradient torque: unchecked  
+- Parameters / Perturbations / Atmospheric wind effects: unchecked  
 - Visual effects: libre 
 - Visual effects / Planetary Effects / surface elevation, using: linear interpolation  
 - Visual effects / General Effects / Particle streams: checked  
 - Visual effects / General Effects / Local light sources: checked  
-- Modules / XRSound: checked  
-- Modules / ProjectApolloMFD: checked    
-- Modules / ApolloRTCCMFD: checked  
-- Modules / ExtMFD: checked (optionnel)  
+- Modules / Sound module for Orbiter / XRSound: checked  
+- Modules / MFD modes / ProjectApolloMFD: checked    
+- Modules / Miscellaneous / ApolloRTCCMFD: checked  
+- Modules / Tools and dialogs / ExtMFD: checked (optionnel)  
 - Video: libre  
-- Video / Multiple displays: si nécessaire  
-- Video / Disable vertical sync. checked  
-- Extra / Vessel configuration / Project Apollo configuration / Controls: Joystick  
-- Joystick: disabled  
-- Extra / Vessel configuration / Project Apollo configuration / Miscellaneous / Multi-Threading in time acceleration: checked  
-- Extra / Vessel configuration / Project Apollo configuration / Max time acceleration: 50-  
+- Extra / Vessel configuration / Project Apollo configuration / Controls / Joysticks: tout disabled  
+- Extra / Vessel configuration / Project Apollo configuration / Miscellaneous / Time acceleration / Multi-Threading in time acceleration: checked  
+- Extra / Vessel configuration / Project Apollo configuration / Miscellaneous / Time acceleration / Max time acceleration: 50-  
 - Extra / Vessel configuration / Project Apollo configuration / Visuals / Mesh resolution: High Resolution  
 - Extra / Vessel configuration / Project Apollo configuration / Visuals / FDAI: Smooth scrolling  
 - Extra / Vessel configuration / Project Apollo configuration / Autosave / Enable autosave: checked  

@@ -5,7 +5,7 @@ La documentation de référence *NASSP Quick Start Guide - Révision 1.6.3 - 202
 L'installation d'*Orbiter 2016 Beta r90* dans `${__AS_PRJ}/orbiter-2016` est un prérequis. Elle doit être conduite si ca n'a pas été préalablement fait. Cette installation est décrite dans [Installation Orbiter 2016 Beta r90](./installation-orbiter2016-Beta-r90.md)  
 
 ## Installation NASSP
-On télécharge la [dernière release de NASSP 8.0](https://github.com/orbiternassp/NASSP/releases) — *[archive (NASSP-V8.0-Beta-Orbiter2016-2670)](https://drive.google.com/file/d/1gvbdLuH5kad1QnEU_Z8xVXbCz3fhbuRL/view?usp=sharing).  
+On télécharge la [dernière release de NASSP 8.0](https://github.com/orbiternassp/NASSP/releases) — *[archive (NASSP-V8.0-Beta-Orbiter2016-2670)](https://drive.google.com/file/d/1gvbdLuH5kad1QnEU_Z8xVXbCz3fhbuRL/view?usp=sharing)*.  
 Idéalement on télécharge dans `~/Downloads/`.  
 ```bash
 unzip ~/Downloads/NASSP-V8.0-Beta-Orbiter2016-2670.zip -d ${__AS_PRJ}/orbiter-2016 # On accepte toutes les surcharges

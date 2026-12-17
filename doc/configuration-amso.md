@@ -6,10 +6,10 @@ ${__AS_PRJ}/scripts/post-install.sh
 ```
 
 - Lancer Orbiter_ng.exe  
-- Parameters / Complex flight model: checked  
-- Parameters / Damage & failure simulation: unchecked
-- Parameters / Limited fuel: checked  
-- Parameters / Gravity-gradient torque: unchecked  
+- Parameters / Realism / Complex flight model: checked  
+- Parameters / Realism / Damage & failure simulation: unchecked
+- Parameters / Realism / Limited fuel: checked  
+- Parameters / Perturbations/ Gravity-gradient torque: unchecked  
 - Visual effects / General Effects / Particle streams: checked  
-- Visual effects / Ambient light level: [5-30]  
+- Visual effects / General Effects / Ambient light level: [5-30] -> 30  
 - Video / Advanced / Reflections and Custom camera settings / Reflection Mode: Full Scene  
