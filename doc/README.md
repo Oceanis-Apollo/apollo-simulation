@@ -2,6 +2,8 @@
 
 - [Setup Github](./setup-GitHub.md): Setup indispensable GitHub.  
 - [Installation](./installation.md): Documentation d'introduction de l'installation du simulateur.   
+  - [Installation Orbiter 2016 Beta r90](./installation-orbiter2016-Beta-r90.md): Installation d'Orbiter 2016 sans lequel rien n'est possible. Il faut commencer par là!  
+  - [Installation AMSO](./installation-amso.md): Documentation spécifique AMSO.  
   - [Installation NASSP](./installation-nassp.md): Documentation spécifique NASSP.  
 - Configuration  
   - [Configuration NASSP](./configuration-nassp.md): Les points de configuration d'Orbiter, spécifiques à NASSP.   

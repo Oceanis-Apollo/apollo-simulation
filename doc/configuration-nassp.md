@@ -1,5 +1,5 @@
 # Configuration NASSP  
-On décrit ici la configuration pour *NASSP 8.0/Orbiter 2016 Beta r90* décrite dans [Installation NASSP ](./installation-nassp.md).  
+On décrit ici la configuration pour *NASSP 8.0/Orbiter 2016 Beta r90* décrite dans [Installation NASSP ](./installation-nassp.md). Cette configuration est aussi documentée dans [NASSP Installation Information - Orbiter Forum](https://www.orbiter-forum.com/threads/nassp-installation-information.43603/) *[archive:](https://drive.proton.me/urls/W0X3CKA2X4#Wep0CpB2QQDy)*.  
 NOTA BENE: La version fournie dans le repository Git projet contient à priori la configuration correcte. Pour installer cette version on utilise:
 ```bash
 ${__AS_PRJ}/scripts/post-install.sh

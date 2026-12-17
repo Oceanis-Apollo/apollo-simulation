@@ -7,7 +7,7 @@ then
     exit 1
 fi
 
-# This function backups a dir or a file wit its path relative to __AS_PRJ passed as argument.
+# This function backups a dir or a file with its path relative to __AS_PRJ passed as argument.
 backup() {
     __src_path="${__AS_PRJ}/${1}"
     __dst_path="${__AS_PRJ}/bak/${1}"
@@ -37,12 +37,79 @@ backup() {
     fi
 }
 
+# Cette fonction met à jour un fichier de configuration FILE avec une ligne contenant CLEF = VALZUR.
+# Les arguments de cette fonction sont $1=FILE, $2=CLEF, $3=VALEUR
+update_config() {
+    fichier="$1"
+    cle="$2"
+    valeur="$3"
+
+    if [ ! -f "$fichier" ]; then
+        echo "Erreur : Le fichier $fichier n'existe pas." >&2
+        return 1
+    fi
+
+    tmp_file=$(mktemp)
+
+    awk -v key="$cle" -v val="$valeur" '
+    BEGIN {
+        found = 0
+        modified = 0
+    }
+    {
+        if ($0 ~ "^[[:space:]]*" key "[[:space:]]*=") {
+            found = 1
+            current_val = $0
+            sub("^[[:space:]]*" key "[[:space:]]*=[[:space:]]*", "", current_val)
+            sub("[[:space:]]*$", "", current_val)
+            
+            if (current_val != val) {
+                print key " = " val
+                modified = 1
+            } else {
+                print $0
+            }
+        } else {
+            print $0
+        }
+    }
+    END {
+        if (!found) {
+            print key " = " val
+            modified = 1
+        }
+        if (modified) exit 2
+    }
+    ' "$fichier" > "$tmp_file"
+
+    status=$?
+
+    if [ $status -eq 2 ]; then
+        mv "$tmp_file" "$fichier"
+        echo "[$cle] mis à jour -> $valeur"
+    elif [ $status -eq 0 ]; then
+        rm -f "$tmp_file"
+        echo "[$cle] déjà conforme."
+    else
+        rm -f "$tmp_file"
+        echo "Erreur lors du traitement de [$cle]." >&2
+        return 1
+    fi
+}
+
 # Initialisation du fichier de configuration Orbiter_NG.cfg
 git fetch origin
 git restore --source=origin/nassp -- orbiter-2016/Orbiter_NG.cfg
 
+for moon_file in $(find ${__AS_PRJ}/orbiter-2016/ -name "Moon.cfg")
+do
+    echo "update_config ${moon_file} ElevationResolution = 0.5"
+    update_config "${moon_file}" "ElevationResolution" "0.5"
+    echo "update_config ${moon_file} MaxPatchResolution = 18"
+    update_config "${moon_file}" "MaxPatchResolution" "18"
+done
+
 # Suppression des scénarios inutiles (stockage dans répertoire bak/).
-#### backup "orbiter-2016/Scenarios/2016 Edition/# Welcome to Orbiter 2016.scn"
 backup "orbiter-2016/Scenarios/2016 Edition/"
 backup "orbiter-2016/Scenarios/Challenges/"
 backup "orbiter-2016/Scenarios/Checklists"

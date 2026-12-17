@@ -36,6 +36,17 @@ Idéalement on télécharge dans `~/Downloads/`. Avec 7Zip on fait *Extract to "
   rm -rf ~/Downloads/LS\ Textures/
   rm ~/Downloads/LS\ Textures.rar
   ```
+Pour tirer le meilleur parti de ces versions détaillées des sites, il faut aussi agir sur la configuration Orbiter:
+- Visual effects / Planetary Effects / surface elevation, using: linear interpolation  
+- Visual effects / Planetary Effects / Max resolution level: 18  
+- Video / Advanced / Enable absolute animation handling: checked  
+De plus, dans les fichiers Moon.cfg (il peut y en avoir un peu partout) il faut vérifier qu'on a bien les deux lignes:  
+`ElevationResolution = 0.5`  
+`MaxPatchResolution = 18`  
+Cette opération est incluse dans `post-intall.sh`:  
+```bash
+${__AS_PRJ}/scripts/post-install.sh
+```
 
 ## Installation des textures haute résolution
 Mais on ne se contente pas des textures low res pour la Terre et la Lune. On télécharge donc les textures haute résolution.  
@@ -86,6 +97,7 @@ rm ~/Downloads/D3D9ClientBeta30.7-forBETA\ r90\(r1436\).zip
 - Video / Advanced / Enable absolute animation handling: checked  
 - Video / Advanced / Reflections and Custom camera settings / Reflection Mode: Full Scene  
 - Video / Advanced: cliquer sur le bouton 'Create symbolic links'    
+  Ca crée un lien de `${__AS_PRJ}/orbiter-2016/Modules/Server/Config` vers `${__AS_PRJ}/orbiter-2016/Config`.  
 - On vérifie la présence des micro textures en observant que le sol lunaire est bien granuleux sur le scénario *Delta Glider/Brighton Beach*.  
 - Start Paused: checked
 

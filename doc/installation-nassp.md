@@ -25,7 +25,7 @@ ${__AS_PRJ}/scripts/post-install.sh
 ```
 
 ## Configuration NASSP
-La configuration pour NASSP est décrite dans [Configuration NASSP](./configuration-nassp.md).  
+La configuration pour NASSP est décrite dans [Configuration NASSP](./configuration-nassp.md). A priori elle a été initialisée en grande partie par `post-install.sh`, mais il est d'usage de la contrôler.  
 
 ## Bibliographie
 - [NASSP Quick Start Guide - Révision 1.6.3 - 2026-11-23](https://drive.proton.me/urls/W0X3CKA2X4#Wep0CpB2QQDy)
