@@ -16,7 +16,7 @@ On a vu que la version d'Orbiter à utiliser avec NASSP 8.0 était la version Be
 On télécharge [Orbiter 2016 Beta r90 - Orbiter Forum](https://www.orbiter-forum.com/resources/orbiter-beta-r90.954/) — *[archive](https://drive.google.com/file/d/1jPltDpbUneQ_Y5bQB6LJUrmq_uQOBGQF/view?usp=drive_link)*.  
 Idéalement on télécharge dans `~/Downloads/`.  
 ```bash
-unzip ~/Downloads/Orbiter_beta_r90.zip -d ${__AS_PRJ}/orbiter-2016
+unzip ~/Downloads/Orbiter_beta_r90.zip -d ${__AS_PRJ}/orbiter-2016-beta
 rm ~/Downloads/Orbiter_beta_r90.zip
 ```
 ## Installation des textures
@@ -24,15 +24,15 @@ Il semble (mais c'est à confirmer) que les textures low res apportées par Orbi
 - On télécharge [Low Res Textures.rar - Orbiter File](https://drive.google.com/file/d/1EQU9hUbt-XXvEvixUAMbo6oGgzsTQJc1/view?usp=drive_link) — *[archive](https://drive.google.com/file/d/1HkzFQ_K92vK0f7h3hRjjboqGYBLpUuYs/view?usp=drive_link)*  
 Idéalement on télécharge dans `~/Downloads/`. Avec 7Zip on fait *Extract to "Low Res Textures/"*.  
   ```bash
-  cp -rv ~/Downloads/Low\ Res\ Textures/Textures/ ${__AS_PRJ}/orbiter-2016/
+  cp -rv ~/Downloads/Low\ Res\ Textures/Textures/ ${__AS_PRJ}/orbiter-2016-beta/
   rm -rf ~/Downloads/Low\ Res\ Textures/
   rm ~/Downloads/Low\ Res\ Textures.rar
   ```
 - On télécharge [Landing Site Textures - Orbiter File](https://drive.google.com/file/d/1kqeuoH37LLqe3CqiGqPTdHx2ETzU28bn/view?usp=drive_link) — *[archive](https://drive.google.com/file/d/1v5fHo8wVdvjkYs0MoV6M7tneQKaTS1XQ/view?usp=drive_link)*  
 Idéalement on télécharge dans `~/Downloads/`. Avec 7Zip on fait *Extract to "LS Textures/"*.  
   ```bash
-  cp -rv ~/Downloads/LS\ Textures/Textures/ ${__AS_PRJ}/orbiter-2016/
-  cp -rv ~/Downloads/LS\ Textures/Doc/ ${__AS_PRJ}/orbiter-2016/
+  cp -rv ~/Downloads/LS\ Textures/Textures/ ${__AS_PRJ}/orbiter-2016-beta/
+  cp -rv ~/Downloads/LS\ Textures/Doc/ ${__AS_PRJ}/orbiter-2016-beta/
   rm -rf ~/Downloads/LS\ Textures/
   rm ~/Downloads/LS\ Textures.rar
   ```
@@ -69,15 +69,15 @@ On télécharge (cf. batch plus bas):
 On ne dispose pas d'archives pour ces très gros fichiers.
 Plutôt que de lancer chaque ligne une par une, le batch ci dessous est aussi accessible par la commande: `${__AS_PRJ}/scripts/dl-high-resolution.sh`  
 ```bash
-curl https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Earth/Surf.tree -o ${__AS_PRJ}/orbiter-2016/Textures/Earth/Archive/Surf.tree
-curl https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Earth/Mask.tree -o ${__AS_PRJ}/orbiter-2016/Textures/Earth/Archive/Mask.tree
-curl https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Earth/Elev.tree -o ${__AS_PRJ}/orbiter-2016/Textures/Earth/Archive/Elev.tree
-curl https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Earth/Elev_mod.tree -o ${__AS_PRJ}/orbiter-2016/Textures/Earth/Archive/Elev_mod.tree
-curl https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Earth/Label.tree -o ${__AS_PRJ}/orbiter-2016/Textures/Earth/Archive/Label.tree
-curl https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Earth/Cloud.tree -o ${__AS_PRJ}/orbiter-2016/Textures/Earth/Archive/Cloud.tree
-curl https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Moon/Surf.tree -o ${__AS_PRJ}/orbiter-2016/Textures/Moon/Archive/Surf.tree
-curl https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Moon/Elev.tree -o ${__AS_PRJ}/orbiter-2016/Textures/Moon/Archive/Elev.tree
-curl https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Moon/Label.tree -o ${__AS_PRJ}/orbiter-2016/Textures/Moon/Archive/Label.tree
+curl https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Earth/Surf.tree -o ${__AS_PRJ}/orbiter-2016-beta/Textures/Earth/Archive/Surf.tree
+curl https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Earth/Mask.tree -o ${__AS_PRJ}/orbiter-2016-beta/Textures/Earth/Archive/Mask.tree
+curl https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Earth/Elev.tree -o ${__AS_PRJ}/orbiter-2016-beta/Textures/Earth/Archive/Elev.tree
+curl https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Earth/Elev_mod.tree -o ${__AS_PRJ}/orbiter-2016-beta/Textures/Earth/Archive/Elev_mod.tree
+curl https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Earth/Label.tree -o ${__AS_PRJ}/orbiter-2016-beta/Textures/Earth/Archive/Label.tree
+curl https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Earth/Cloud.tree -o ${__AS_PRJ}/orbiter-2016-beta/Textures/Earth/Archive/Cloud.tree
+curl https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Moon/Surf.tree -o ${__AS_PRJ}/orbiter-2016-beta/Textures/Moon/Archive/Surf.tree
+curl https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Moon/Elev.tree -o ${__AS_PRJ}/orbiter-2016-beta/Textures/Moon/Archive/Elev.tree
+curl https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Moon/Label.tree -o ${__AS_PRJ}/orbiter-2016-beta/Textures/Moon/Archive/Label.tree
 ```
 
 ## Installation des micro textures
@@ -85,7 +85,7 @@ Pour considérablement améliorer la texture du sol lunaire, et la rendre réali
 Téléchargement [D3D9 MicroTexture Pack 1.0 - Orbiter Forum](https://www.orbiter-forum.com/resources/d3d9-microtexture-pack.5496/) — *[archive](https://drive.google.com/file/d/1g5bSexWCFi0I45VFrObc4ygP-yzyyAhl/view?usp=sharing)*.
 Idéalement on télécharge dans `~/Downloads/`.  
 ```bash
-unzip ~/Downloads/MicroTextures.zip -d ${__AS_PRJ}/orbiter-2016 # On accepte toutes les surcharges
+unzip ~/Downloads/MicroTextures.zip -d ${__AS_PRJ}/orbiter-2016-beta # On accepte toutes les surcharges
 rm ~/Downloads/MicroTextures.zip
 ```
 - Video / Advanced / Surface micro textures / Render Mode: Enabled   
@@ -98,7 +98,7 @@ Le logiciel Orbiter qu’on vient d’installer dispose d’un moteur de rendu g
 Téléchargement [D3D9 for Orbiter Beta 30.7 - Orbiter Forum](https://www.orbiter-forum.com/resources/d3d9-for-orbiter-beta.5495/) — *[archive](https://drive.google.com/file/d/11fAgheXnXIVAtXk5TR2Ftk6VWwALJV1C/view?usp=sharing)*.  
 Idéalement on télécharge dans `~/Downloads/`.  
 ```bash
-unzip ~/Downloads/D3D9ClientBeta30.7-forBETA\ r90\(r1436\).zip -d ${__AS_PRJ}/orbiter-2016 # On accepte toutes les surcharges
+unzip ~/Downloads/D3D9ClientBeta30.7-forBETA\ r90\(r1436\).zip -d ${__AS_PRJ}/orbiter-2016-beta # On accepte toutes les surcharges
 rm ~/Downloads/D3D9ClientBeta30.7-forBETA\ r90\(r1436\).zip
 ```
 - Lancer Orbiter_ng.exe. On ouvre une fenêtre d'Orbiter qu'on appelle le *Launchpad*.  
@@ -107,7 +107,7 @@ rm ~/Downloads/D3D9ClientBeta30.7-forBETA\ r90\(r1436\).zip
 - Video / Advanced / Graphic options / Enable absolute animation handling: checked  
 - Video / Advanced / Reflections and Custom camera settings / Reflection Mode: Full Scene  
 - Video / Advanced: cliquer sur le bouton 'Create symbolic links'    
-  Ca crée un lien de `${__AS_PRJ}/orbiter-2016/Modules/Server/Config` vers `${__AS_PRJ}/orbiter-2016/Config`.  
+  Ca crée un lien de `${__AS_PRJ}/orbiter-2016-beta/Modules/Server/Config` vers `${__AS_PRJ}/orbiter-2016-beta/Config`.  
 - On vérifie la présence des micro textures en observant que le sol lunaire est bien granuleux sur le scénario *Delta Glider/Brighton Beach*.  
 - Scenarios / Start Paused: checked
 
@@ -116,7 +116,7 @@ NOTE: Orbiter Sound a été porté pour Orbiter 2016 beta. Donc on peut l'instal
 Téléchargement [XRSound Official 2.0 - Orbiter Forum](https://www.orbiter-forum.com/resources/xrsound-official.5455/) — *[archive](https://drive.google.com/file/d/1PJs5xh0R5OjjRoJSbsj-GMJ-PaUO1BRr/view?usp=sharing)*.  
 Idéalement on télécharge dans `~/Downloads/`.  
 ```bash
-unzip ~/Downloads/XRSound-2.0.zip -d ${__AS_PRJ}/orbiter-2016 # On accepte toutes les surcharges
+unzip ~/Downloads/XRSound-2.0.zip -d ${__AS_PRJ}/orbiter-2016-beta # On accepte toutes les surcharges
 rm ~/Downloads/XRSound-2.0.zip
 ```
 - Modules / Sound module for Orbiter / XRSound: checked
