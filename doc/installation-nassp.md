@@ -8,7 +8,7 @@ L'installation d'*Orbiter 2016 Beta r90* dans `${__AS_PRJ}/orbiter-2016-beta/` e
 On télécharge la [dernière release de NASSP 8.0](https://github.com/orbiternassp/NASSP/releases) — *[archive (NASSP-V8.0-Beta-Orbiter2016-2670)](https://drive.google.com/file/d/1gvbdLuH5kad1QnEU_Z8xVXbCz3fhbuRL/view?usp=sharing)*.  
 Idéalement on télécharge dans `~/Downloads/`.  
 ```bash
-unzip ~/Downloads/NASSP-V8.0-Beta-Orbiter2016-2670.zip -d ${__AS_PRJ}/orbiter-2016-beta # On accepte toutes les surcharges
+unzip ~/Downloads/NASSP-V8.0-Beta-Orbiter2016-2670.zip -d ${__AS_PRJ}/orbiter-2016-beta # Ay On accepte toutes les surcharges
 rm ~/Downloads/NASSP-V8.0-Beta-Orbiter2016-2670.zip
 ```
 
@@ -18,14 +18,35 @@ unzip ~/Downloads/NASSP-XRSound-Config-V8.0-Beta-Orbiter2016-2670.zip -d ${__AS_
 rm ~/Downloads/NASSP-XRSound-Config-V8.0-Beta-Orbiter2016-2670.zip
 ```
 
+## Configuration NASSP
+La configuration pour NASSP est décrite dans [Configuration NASSP](./configuration-nassp.md). A priori elle a été initialisée en grande partie par `post-install.sh`, mais il est d'usage de la contrôler.  
+- Lancer Orbiter_ng.exe  
+- Parameters / Realism / Complex flight model: checked  
+- Parameters / Realism / Limited fuel: checked  
+- Parameters / Perturbations / Nonspherical gravity sources: checked  
+- Parameters / Perturbations / Gravity-gradient torque: unchecked  
+- Parameters / Perturbations / Atmospheric wind effects: unchecked  
+- Visual effects: libre 
+- Visual effects / Planetary Effects / surface elevation, using: linear interpolation  
+- Visual effects / General Effects / Particle streams: checked  
+- Visual effects / General Effects / Local light sources: checked  
+- Modules / Sound module for Orbiter / XRSound: checked  
+- Modules / MFD modes / ProjectApolloMFD: checked    
+- Modules / Miscellaneous / ApolloRTCCMFD: checked  
+- Modules / Tools and dialogs / ExtMFD: checked (optionnel)  
+- Video: libre  
+- Extra / Vessel configuration / Project Apollo configuration / Controls / Joysticks: tout disabled  
+- Extra / Vessel configuration / Project Apollo configuration / Miscellaneous / Time acceleration / Multi-Threading in time acceleration: checked  
+- Extra / Vessel configuration / Project Apollo configuration / Miscellaneous / Time acceleration / Max time acceleration: 50-  
+- Extra / Vessel configuration / Project Apollo configuration / Visuals / Mesh resolution: High Resolution  
+- Extra / Vessel configuration / Project Apollo configuration / Visuals / FDAI: Smooth scrolling  
+- Extra / Vessel configuration / Project Apollo configuration / Autosave / Enable autosave: checked  
+
 ## Nettoyage et normalisation
 Lancer  
 ```bash
 ${__AS_PRJ}/scripts/post-install.sh
 ```
-
-## Configuration NASSP
-La configuration pour NASSP est décrite dans [Configuration NASSP](./configuration-nassp.md). A priori elle a été initialisée en grande partie par `post-install.sh`, mais il est d'usage de la contrôler.  
 
 ## Bibliographie
 - [NASSP Quick Start Guide - Révision 1.6.3 - 2026-11-23](https://drive.proton.me/urls/W0X3CKA2X4#Wep0CpB2QQDy)
