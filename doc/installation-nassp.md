@@ -22,9 +22,54 @@ mkdir -p ${__AS_PRJ}/orbiter-NASSP
 unzip ~/Downloads/Orbiter_beta_r90.zip -d ${__AS_PRJ}/orbiter-NASSP
 rm ~/Downloads/Orbiter_beta_r90.zip
 ```
-- Créer un lien symbolique orbiter-NASSP -> `${__AS_PRJ}/orbiter-NASSP/Orbiter_ng.exe`
+- Créer un raccourci orbiter-NASSP -> `${__AS_PRJ}/orbiter-NASSP/Orbiter_ng.exe`
 - Lancer *orbiter-NASSP*. On ouvre une fenêtre d'Orbiter qu'on appelle le *Launchpad*.  
 - Scenarios / Start Paused: checked
+
+## Installation des textures de base
+On télécharge les textures lores [Low Res Textures.rar - Orbiter File](https://drive.google.com/file/d/1EQU9hUbt-XXvEvixUAMbo6oGgzsTQJc1/view?usp=drive_link) — *[archive](https://drive.google.com/file/d/1HkzFQ_K92vK0f7h3hRjjboqGYBLpUuYs/view?usp=drive_link)*  
+Idéalement on télécharge dans `~/Downloads/`.  
+Avec 7Zip on fait *Extract to "Low Res Textures/"*.  
+Puis on exécute:  
+```bash
+cp -Trv ~/Downloads/Low\ Res\ Textures/Textures/ ${__AS_PRJ}/orbiter-NASSP/Textures/
+rm -rf ~/Downloads/Low\ Res\ Textures/
+rm ~/Downloads/Low\ Res\ Textures.rar
+```
+
+## Installation des sites d'atterrissage Apollo
+On télécharge [Landing Site Textures - Orbiter File](https://drive.google.com/file/d/1kqeuoH37LLqe3CqiGqPTdHx2ETzU28bn/view?usp=drive_link) — *[archive](https://drive.google.com/file/d/1v5fHo8wVdvjkYs0MoV6M7tneQKaTS1XQ/view?usp=drive_link)*  
+Idéalement on télécharge dans `~/Downloads/`. Avec 7Zip on fait *Extract to "LS Textures/"*.  
+```bash
+cp -Trv ~/Downloads/LS\ Textures/Textures/ ${__AS_PRJ}/orbiter-NASSP/Textures/
+cp -Trv ~/Downloads/LS\ Textures/Doc/ ${__AS_PRJ}/orbiter-NASSP/Doc/
+rm -rf ~/Downloads/LS\ Textures/
+rm ~/Downloads/LS\ Textures.rar
+```
+
+## Installation D3D9Client
+Le logiciel Orbiter qu’on vient d’installer dispose d’un moteur de rendu graphique embarqué. Cependant, il existe un moteur graphique de bien meilleure qualité appelé *D3D9*. Il est indispensable de l’installer.  
+Téléchargement [D3D9 for Orbiter Beta 30.7 - Orbiter Forum](https://www.orbiter-forum.com/resources/d3d9-for-orbiter-beta.5495/) — *[archive](https://drive.google.com/file/d/11fAgheXnXIVAtXk5TR2Ftk6VWwALJV1C/view?usp=sharing)*.  
+Idéalement on télécharge dans `~/Downloads/`.  
+```bash
+unzip ~/Downloads/D3D9ClientBeta30.7-forBETA\ r90\(r1436\).zip -d ${__AS_PRJ}/orbiter-NASSP # Ay On accepte toutes les surcharges
+rm ~/Downloads/D3D9ClientBeta30.7-forBETA\ r90\(r1436\).zip
+```
+- Lancer *orbiter-NASSP*.  
+- Modules / Graphic engines / D3D9Client: checked  
+- Visual effects / Planetary Effects / surface elevation: checked, using 'linear interpolation'  
+- Visual effects / Planetary Effects / Max resolution level: 19  
+- Video / Advanced / Graphics options / Enable absolute animation handling: checked  
+- Video / Advanced / Graphics options / Antialisasing: 4x  
+- Video / Advanced / Graphics options / Anisotropic filtering: 16x  
+- Video / Advanced / Terrain resolution / Texture Bias: default  
+- Video / Advanced / Terrain resolution / Mesh resolution: 32  
+- Video / Advanced / Reflections and Custom camera settings / Reflection Mode: Full Scene  
+- Video / Advanced / Surface texture load options / Load on demand: checked   
+- Video / Advanced / Surface texture load options / Max load frequebncy: 100Hz   
+- Video / Advanced: cliquer sur le bouton 'Create symbolic links'    
+  Ca crée un lien de `${__AS_PRJ}/orbiter-2016-beta/Modules/Server/Config` vers `${__AS_PRJ}/orbiter-2016-beta/Config`.  
+
 
 
 
