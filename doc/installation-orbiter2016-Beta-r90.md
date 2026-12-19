@@ -61,6 +61,7 @@ rm ~/Downloads/D3D9ClientBeta30.7-forBETA\ r90\(r1436\).zip
 - Video / Advanced / Terrain resolution / Mesh resolution: 32  
 - Video / Advanced / Reflections and Custom camera settings / Reflection Mode: Full Scene  
 - Video / Advanced / Surface texture load options / Load on demand: checked   
+- Video / Advanced / Surface texture load options / Max load frequebncy: 100Hz   
 - Video / Advanced: cliquer sur le bouton 'Create symbolic links'    
   Ca crée un lien de `${__AS_PRJ}/orbiter-2016-beta/Modules/Server/Config` vers `${__AS_PRJ}/orbiter-2016-beta/Config`.  
 
@@ -113,7 +114,10 @@ ${__AS_PRJ}/scripts/download-textures.sh
 On s'assure que `orbiter-2016-beta/Orbiter_NG.cfg` contient la directive `TextureDir = ..\orbiter-2016-commons\Textures\` (versionné dans Git).  
 On conserve tout de même le répertoire d'origine `orbiter-2016-beta/Textures/` car certains modules ne tiennent pas compte de la directive de configuration
 
-# Post-intall
+## Organisation des scénarios
+Pour le projet *Apollo Simulation* on choisit de localiser les scénarios dans un emplacement spécifique (`orbiter-2016-commons/Scenarios`) qui est maintenu dans Git. Il faut donc indiquer à Orbiter d'utiliser ce répertoire par le bias de la directive `ScenarioDir = ..\orbiter-2016-commons\Scenarios\` dans `orbiter-2016-beta/Orbiter_NG.cfg` (versionné par Git aussi). Il faut donc juste s'assurer que c'est en place.
+
+## Post-intall
 Pour tout mettre en place en particulier la gestion des textures dans `orbiter-2016-commons/` on lance une post-installation (ce n'est jamais risqué de lancer ce script).  
 ```bash
 ${__AS_PRJ}/scripts/post-install.sh
