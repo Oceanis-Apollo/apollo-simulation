@@ -98,10 +98,18 @@ update_config() {
 }
 
 # Initialisation du fichier de configuration Orbiter_NG.cfg
-git fetch origin
-git restore --source=origin/nassp -- orbiter-2016/Orbiter_NG.cfg
+#### git fetch origin
+#### git restore --source=origin/nassp -- orbiter-2016/Orbiter_NG.cfg
 
-for moon_file in $(find ${__AS_PRJ}/orbiter-2016/ -name "Moon.cfg")
+# Copie des textures dans orbiter-2016-communs/Textures/
+rm -rf ${__AS_PRJ}/orbiter-2016-beta/Textures/Earth
+rm -rf ${__AS_PRJ}/orbiter-2016-beta/Textures/Moon
+cp -rv ${__AS_PRJ}/orbiter-2016-beta/Textures ${__AS_PRJ}/orbiter-2016-commons/Textures
+
+# Inclusion, dans tous les fichiers Moon.cfg des directives:
+# ElevationResolution = 0.5
+# MaxPatchResolution = 19
+for moon_file in $(find ${__AS_PRJ}/orbiter-2016-beta/ -name "Moon.cfg")
 do
     echo "update_config ${moon_file} ElevationResolution = 0.5"
     update_config "${moon_file}" "ElevationResolution" "0.5"
@@ -110,22 +118,22 @@ do
 done
 
 # Suppression des scénarios inutiles (stockage dans répertoire bak/).
-backup "orbiter-2016/Scenarios/2016 Edition/"
-backup "orbiter-2016/Scenarios/Challenges/"
-backup "orbiter-2016/Scenarios/Checklists"
-backup "orbiter-2016/Scenarios/Delta-glider"
-backup "orbiter-2016/Scenarios/Demo"
-backup "orbiter-2016/Scenarios/Dragonfly"
-backup "orbiter-2016/Scenarios/Launch sites and spaceports"
-backup "orbiter-2016/Scenarios/Navigation"
-backup "orbiter-2016/Scenarios/Satellites and Probes"
-backup "orbiter-2016/Scenarios/Shuttle-A"
-backup "orbiter-2016/Scenarios/Space Shuttle Atlantis"
-backup "orbiter-2016/Scenarios/Space Stations"
-backup "orbiter-2016/Scenarios/Tests"
-backup "orbiter-2016/Scenarios/The Solar System"
-backup "orbiter-2016/Scenarios/Tutorials"
-backup "orbiter-2016/Scenarios/Views"
-backup "orbiter-2016/Scenarios/Playback/Atlantis undocking.scn"
-backup "orbiter-2016/Scenarios/Playback/Glider in orbit 1.scn"
-backup "orbiter-2016/Scenarios/Playback/Glider in orbit 2.scn"
+#### backup "orbiter-2016/Scenarios/2016 Edition/"
+#### backup "orbiter-2016/Scenarios/Challenges/"
+#### backup "orbiter-2016/Scenarios/Checklists"
+#### backup "orbiter-2016/Scenarios/Delta-glider"
+#### backup "orbiter-2016/Scenarios/Demo"
+#### backup "orbiter-2016/Scenarios/Dragonfly"
+#### backup "orbiter-2016/Scenarios/Launch sites and spaceports"
+#### backup "orbiter-2016/Scenarios/Navigation"
+#### backup "orbiter-2016/Scenarios/Satellites and Probes"
+#### backup "orbiter-2016/Scenarios/Shuttle-A"
+#### backup "orbiter-2016/Scenarios/Space Shuttle Atlantis"
+#### backup "orbiter-2016/Scenarios/Space Stations"
+#### backup "orbiter-2016/Scenarios/Tests"
+#### backup "orbiter-2016/Scenarios/The Solar System"
+#### backup "orbiter-2016/Scenarios/Tutorials"
+#### backup "orbiter-2016/Scenarios/Views"
+#### backup "orbiter-2016/Scenarios/Playback/Atlantis undocking.scn"
+#### backup "orbiter-2016/Scenarios/Playback/Glider in orbit 1.scn"
+#### backup "orbiter-2016/Scenarios/Playback/Glider in orbit 2.scn"
