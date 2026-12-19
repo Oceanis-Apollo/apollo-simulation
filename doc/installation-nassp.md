@@ -68,30 +68,52 @@ rm ~/Downloads/D3D9ClientBeta30.7-forBETA\ r90\(r1436\).zip
 - Video / Advanced / Surface texture load options / Load on demand: checked   
 - Video / Advanced / Surface texture load options / Max load frequebncy: 100Hz   
 - Video / Advanced: cliquer sur le bouton 'Create symbolic links'    
-  Ca crée un lien de `${__AS_PRJ}/orbiter-2016-beta/Modules/Server/Config` vers `${__AS_PRJ}/orbiter-2016-beta/Config`.  
+  Ca crée un lien de `${__AS_PRJ}/orbiter-NASSP/Modules/Server/Config` vers `${__AS_PRJ}/orbiter-NASSP/Config`.  
 
+## Installation des micro textures
+Micro textures est installé avec la version ci dessus de D3D9Client.  
+~~Pour considérablement améliorer la texture du sol lunaire, et la rendre réaliste lorsqu’on est proche du sol, on utilise un add-on qui va produire des textures procédurales. Il s’agit du MicroTexture pack.~~  
+~~Téléchargement [D3D9 MicroTexture Pack 1.0 - Orbiter Forum](https://www.orbiter-forum.com/resources/d3d9-microtexture-pack.5496/) — *[archive](https://drive.google.com/file/d/1g5bSexWCFi0I45VFrObc4ygP-yzyyAhl/view?usp=sharing)*.~~  
+~~Idéalement on télécharge dans `~/Downloads/`.~~  
+```bash
+#### unzip ~/Downloads/MicroTextures.zip -d ${__AS_PRJ}/orbiter-NASSP # Ay On accepte toutes les surcharges
+#### rm ~/Downloads/MicroTextures.zip
+```
+- Lancer *orbiter-NASSP*.  
+- Video / Advanced / Surface micro textures / Render Mode: Enabled  
+- Video / Advanced / Surface micro textures / Texture filter: Anisotropic 16x  
+- Video / Advanced / Surface micro textures / Blend Mode: Normal light  
+- Video / Advanced / Surface micro textures / Mipmap bias: default  
+- On vérifie la présence des micro textures en observant que le sol lunaire est bien granuleux sur le scénario *Delta Glider/Brighton Beach*.  
 
+## Installation XRSound  
+NOTE: Orbiter Sound a été porté pour Orbiter 2016 beta. Donc on peut l'installer aussi... Mais NASSP dispose d'une configuration spéciale pour XRSound (cf plus bas).  
+Téléchargement [XRSound Official 2.0 - Orbiter Forum](https://www.orbiter-forum.com/resources/xrsound-official.5455/) — *[archive](https://drive.google.com/file/d/1PJs5xh0R5OjjRoJSbsj-GMJ-PaUO1BRr/view?usp=sharing)*.  
+Idéalement on télécharge dans `~/Downloads/`.  
+```bash
+unzip ~/Downloads/XRSound-2.0.zip -d ${__AS_PRJ}/orbiter-NASSP
+rm ~/Downloads/XRSound-2.0.zip
+```
+- Lancer *orbiter-NASSP*.  
+- Modules / Sound module for Orbiter / XRSound: checked
 
-
-
-
-## Installation NASSP
+## Installation module NASSP
 On télécharge la [dernière release de NASSP 8.0](https://github.com/orbiternassp/NASSP/releases) — *[archive (NASSP-V8.0-Beta-Orbiter2016-2670)](https://drive.google.com/file/d/1gvbdLuH5kad1QnEU_Z8xVXbCz3fhbuRL/view?usp=sharing)*.  
 Idéalement on télécharge dans `~/Downloads/`.  
 ```bash
-unzip ~/Downloads/NASSP-V8.0-Beta-Orbiter2016-2670.zip -d ${__AS_PRJ}/orbiter-2016-beta # Ay On accepte toutes les surcharges
+unzip ~/Downloads/NASSP-V8.0-Beta-Orbiter2016-2670.zip -d ${__AS_PRJ}/orbiter-NASSP # Ay On accepte toutes les surcharges
 rm ~/Downloads/NASSP-V8.0-Beta-Orbiter2016-2670.zip
 ```
 
 On télécharge aussi la [dernière release du NASSP XRSound-Config](https://github.com/orbiternassp/NASSP/releases) — *[archive (NASSP-XRSound-Config-V8.0-Beta-Orbiter2016-2670)](https://drive.google.com/file/d/1hoSQipra_WgNHdRSj6Wtk6gQJIsJeiTI/view?usp=sharing).  
 ```bash
-unzip ~/Downloads/NASSP-XRSound-Config-V8.0-Beta-Orbiter2016-2670.zip -d ${__AS_PRJ}/orbiter-2016-beta
+unzip ~/Downloads/NASSP-XRSound-Config-V8.0-Beta-Orbiter2016-2670.zip -d ${__AS_PRJ}/orbiter-NASSP
 rm ~/Downloads/NASSP-XRSound-Config-V8.0-Beta-Orbiter2016-2670.zip
 ```
 
 ## Configuration NASSP
 La configuration pour NASSP est décrite dans [Configuration NASSP](./configuration-nassp.md). A priori elle a été initialisée en grande partie par `post-install.sh`, mais il est d'usage de la contrôler.  
-- Lancer Orbiter_ng.exe  
+- Lancer *orbiter-NASSP*.  
 - Parameters / Realism / Complex flight model: checked  
 - Parameters / Realism / Limited fuel: checked  
 - Parameters / Perturbations / Nonspherical gravity sources: checked  
@@ -106,18 +128,10 @@ La configuration pour NASSP est décrite dans [Configuration NASSP](./configurat
 - Modules / Miscellaneous / ApolloRTCCMFD: checked  
 - Modules / Tools and dialogs / ExtMFD: checked (optionnel)  
 - Video: libre  
-- Extra / Vessel configuration / Project Apollo configuration / Controls / Joysticks: tout disabled  
+- Extra / Vessel configuration / Project Apollo configuration / Controls / Joysticks: libre  
 - Extra / Vessel configuration / Project Apollo configuration / Miscellaneous / Time acceleration / Multi-Threading in time acceleration: checked  
 - Extra / Vessel configuration / Project Apollo configuration / Miscellaneous / Time acceleration / Max time acceleration: 50-  
 - Extra / Vessel configuration / Project Apollo configuration / Visuals / Mesh resolution: High Resolution  
 - Extra / Vessel configuration / Project Apollo configuration / Visuals / FDAI: Smooth scrolling  
 - Extra / Vessel configuration / Project Apollo configuration / Autosave / Enable autosave: checked  
 
-## Post-intall
-On a installé des modules et en particulier NASSP, il faut tout remettre à jour (er particulier les textures), pour ca  on lance une post-installation (ce n'est jamais risqué de lancer ce script).  
-```bash
-${__AS_PRJ}/scripts/post-install.sh
-```  
-
-## Bibliographie
-- [NASSP Quick Start Guide - Révision 1.6.3 - 2026-11-23](https://drive.proton.me/urls/W0X3CKA2X4#Wep0CpB2QQDy)
