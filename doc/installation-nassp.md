@@ -42,11 +42,11 @@ La configuration pour NASSP est décrite dans [Configuration NASSP](./configurat
 - Extra / Vessel configuration / Project Apollo configuration / Visuals / FDAI: Smooth scrolling  
 - Extra / Vessel configuration / Project Apollo configuration / Autosave / Enable autosave: checked  
 
-## Nettoyage et normalisation
-Lancer  
+## Post-intall
+On a installé des modules et en particulier NASSP, il faut tout remettre à jour (er particulier les textures), pour ca  on lance une post-installation (ce n'est jamais risqué de lancer ce script).  
 ```bash
 ${__AS_PRJ}/scripts/post-install.sh
-```
+```  
 
 ## Bibliographie
 - [NASSP Quick Start Guide - Révision 1.6.3 - 2026-11-23](https://drive.proton.me/urls/W0X3CKA2X4#Wep0CpB2QQDy)
