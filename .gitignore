@@ -11,6 +11,10 @@
 /doc-drives/*
 !/doc-drives/README.md
 
+/orbiter-NASSP/*
+!/orbiter-NASSP/D3D9Client.cfg
+!/orbiter-NASSP/Orbiter_NG.cfg
+
 /orbiter-2016/*
 !/orbiter-2016/D3D9Client.cfg
 !/orbiter-2016/Orbiter_NG.cfg
