@@ -1,8 +1,3 @@
-mkdir -p ${__AS_PRJ}/orbiter-2016-commons/Textures
-if [ -d "${__AS_PRJ}/orbiter-2016-beta" ]
-then
-    cp -Trv ${__AS_PRJ}/orbiter-2016-beta/Textures ${__AS_PRJ}/orbiter-2016-commons/Textures
-fi
 curl https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Earth/Surf.tree -o ${__AS_PRJ}/orbiter-2016-commons/Textures/Earth/Archive/Surf.tree
 curl https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Earth/Mask.tree -o ${__AS_PRJ}/orbiter-2016-commons/Textures/Earth/Archive/Mask.tree
 curl https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Earth/Elev.tree -o ${__AS_PRJ}/orbiter-2016-commons/Textures/Earth/Archive/Elev.tree

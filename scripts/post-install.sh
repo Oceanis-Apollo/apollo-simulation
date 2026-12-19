@@ -101,9 +101,10 @@ update_config() {
 #### git fetch origin
 #### git restore --source=origin/nassp -- orbiter-2016/Orbiter_NG.cfg
 
-# Copie des textures dans orbiter-2016-communs/Textures/
-rm -rf ${__AS_PRJ}/orbiter-2016-beta/Textures/Earth
-rm -rf ${__AS_PRJ}/orbiter-2016-beta/Textures/Moon
+# Fait une mise à jour des textures dans orbiter-2016-communs/Textures/ à partir de orbiter-2016-beta/Textures/
+# On ne doit pas surcharger les fichiers de texture highres Earth et Moon.
+mv ${__AS_PRJ}/orbiter-2016-beta/Textures/Earth/Archive ${__AS_PRJ}/orbiter-2016-beta/Textures/Earth/Archive-bak
+mv ${__AS_PRJ}/orbiter-2016-beta/Textures/Moon/Archive ${__AS_PRJ}/orbiter-2016-beta/Textures/Moon/Archive-bak
 cp -rv ${__AS_PRJ}/orbiter-2016-beta/Textures ${__AS_PRJ}/orbiter-2016-commons/Textures
 
 # Inclusion, dans tous les fichiers Moon.cfg des directives:

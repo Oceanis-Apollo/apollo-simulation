@@ -86,7 +86,7 @@ NOTE: Orbiter Sound a été porté pour Orbiter 2016 beta. Donc on peut l'instal
 Téléchargement [XRSound Official 2.0 - Orbiter Forum](https://www.orbiter-forum.com/resources/xrsound-official.5455/) — *[archive](https://drive.google.com/file/d/1PJs5xh0R5OjjRoJSbsj-GMJ-PaUO1BRr/view?usp=sharing)*.  
 Idéalement on télécharge dans `~/Downloads/`.  
 ```bash
-unzip ~/Downloads/XRSound-2.0.zip -d ${__AS_PRJ}/orbiter-2016-beta # Ay On accepte toutes les surcharges
+unzip ~/Downloads/XRSound-2.0.zip -d ${__AS_PRJ}/orbiter-2016-beta
 rm ~/Downloads/XRSound-2.0.zip
 ```
 - Lancer Orbiter_ng.exe.  
@@ -104,37 +104,12 @@ Mais on ne se contente pas des textures low res pour la Terre et la Lune. On té
   - [Moon Elev.tree - Orbiter Forum](https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Moon/Elev.tree)  
   - [Moon Label.tree - Orbiter Forum](https://mirror.orbiter-radio.uk/orbiter/assets/packages/tree/Moon/Label.tree)  
 On ne dispose pas d'archives pour ces très gros fichiers.
-L'update des textures dans `orbiter-2016-commons/` est assuré par `scripts/update-textures.sh`.
-Et on s'assure aussi que `orbiter-2016-beta/Orbiter_NG.cfg` contient la directive `TextureDir = ..\orbiter-2016-commons\` (versionné dans Git).  
+Le téléchargement des textures highres dans `orbiter-2016-commons/` est assuré par `scripts/download-textures.sh`.
+On recopie l'ensemble des textures dans `/orbiter-2016-commons/Textures/`, et on télécharge les textures highres.  
 ```bash
-mkdir ${__AS_PRJ}/orbiter-2016-commons/
-${__AS_PRJ}/scripts/update-textures.sh
+mkdir -p ${__AS_PRJ}/orbiter-2016-commons/Textures/
+cp -Trv ${__AS_PRJ}/orbiter-2016-beta/Textures/ ${__AS_PRJ}/orbiter-2016-commons/Textures/
+${__AS_PRJ}/scripts/download-textures.sh
 ```  
-Avant:
-```bash
-cd ${__AS_PRJ}
-du -hs ./orbiter-2016-commons/Textures/Earth/Archive/*
-295M    ./orbiter-2016-commons/Textures/Earth/Archive/Cloud.tree
-258M    ./orbiter-2016-commons/Textures/Earth/Archive/Elev.tree
-504K    ./orbiter-2016-commons/Textures/Earth/Archive/Elev_mod.tree
-76M     ./orbiter-2016-commons/Textures/Earth/Archive/Mask.tree
-492M    ./orbiter-2016-commons/Textures/Earth/Archive/Surf.tree
-du -hs ./orbiter-2016-commons/Textures/Moon/Archive/*
-260M    ./orbiter-2016-commons/Textures/Moon/Archive/Elev.tree
-245M    ./orbiter-2016-commons/Textures/Moon/Archive/Surf.tree
-```
-Après:
-```bash
-cd ${__AS_PRJ}
-du -hs ./orbiter-2016-commons/Textures/Earth/Archive/*
-295M    ./orbiter-2016-commons/Textures/Earth/Archive/Cloud.tree
-17G     ./orbiter-2016-commons/Textures/Earth/Archive/Elev.tree
-508K    ./orbiter-2016-commons/Textures/Earth/Archive/Elev_mod.tree
-106M    ./orbiter-2016-commons/Textures/Earth/Archive/Label.tree
-2.2G    ./orbiter-2016-commons/Textures/Earth/Archive/Mask.tree
-15G     ./orbiter-2016-commons/Textures/Earth/Archive/Surf.tree
-du -hs ./orbiter-2016-commons/Textures/Moon/Archive/*
-11G     ./orbiter-2016-commons/Textures/Moon/Archive/Elev.tree
-120K    ./orbiter-2016-commons/Textures/Moon/Archive/Label.tree
-3.5G    ./orbiter-2016-commons/Textures/Moon/Archive/Surf.tree
-```
+On s'assure que `orbiter-2016-beta/Orbiter_NG.cfg` contient la directive `TextureDir = ..\orbiter-2016-commons\Textures\` (versionné dans Git).  
+On conserve tout de même le répertoire d'origine `orbiter-2016-beta/Textures/` car certains modules ne tiennent pas compte de la directive de configuration
