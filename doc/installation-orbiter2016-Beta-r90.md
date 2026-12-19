@@ -42,14 +42,6 @@ rm -rf ~/Downloads/LS\ Textures/
 rm ~/Downloads/LS\ Textures.rar
 ```
 
-De plus, dans les fichiers Moon.cfg (il peut y en avoir un peu partout) il faut vérifier qu'on a bien les deux lignes:  
-`ElevationResolution = 0.5`  
-`MaxPatchResolution = 19`  
-Cette opération est prise en charge par `post-intall.sh`:  
-```bash
-${__AS_PRJ}/scripts/post-install.sh
-```
-
 ## Installation D3D9Client
 Le logiciel Orbiter qu’on vient d’installer dispose d’un moteur de rendu graphique embarqué. Cependant, il existe un moteur graphique de bien meilleure qualité appelé *D3D9*. Il est indispensable de l’installer.  
 Téléchargement [D3D9 for Orbiter Beta 30.7 - Orbiter Forum](https://www.orbiter-forum.com/resources/d3d9-for-orbiter-beta.5495/) — *[archive](https://drive.google.com/file/d/11fAgheXnXIVAtXk5TR2Ftk6VWwALJV1C/view?usp=sharing)*.  
@@ -73,12 +65,13 @@ rm ~/Downloads/D3D9ClientBeta30.7-forBETA\ r90\(r1436\).zip
   Ca crée un lien de `${__AS_PRJ}/orbiter-2016-beta/Modules/Server/Config` vers `${__AS_PRJ}/orbiter-2016-beta/Config`.  
 
 ## Installation des micro textures
-Pour considérablement améliorer la texture du sol lunaire, et la rendre réaliste lorsqu’on est proche du sol, on utilise un add-on qui va produire des textures procédurales. Il s’agit du MicroTexture pack. 
-Téléchargement [D3D9 MicroTexture Pack 1.0 - Orbiter Forum](https://www.orbiter-forum.com/resources/d3d9-microtexture-pack.5496/) — *[archive](https://drive.google.com/file/d/1g5bSexWCFi0I45VFrObc4ygP-yzyyAhl/view?usp=sharing)*.
-Idéalement on télécharge dans `~/Downloads/`.  
+Micro textures est installé avec la version ci dessus de D3D9Client.  
+~~Pour considérablement améliorer la texture du sol lunaire, et la rendre réaliste lorsqu’on est proche du sol, on utilise un add-on qui va produire des textures procédurales. Il s’agit du MicroTexture pack.~~  
+~~Téléchargement [D3D9 MicroTexture Pack 1.0 - Orbiter Forum](https://www.orbiter-forum.com/resources/d3d9-microtexture-pack.5496/) — *[archive](https://drive.google.com/file/d/1g5bSexWCFi0I45VFrObc4ygP-yzyyAhl/view?usp=sharing)*.~~  
+~~Idéalement on télécharge dans `~/Downloads/`.~~  
 ```bash
-unzip ~/Downloads/MicroTextures.zip -d ${__AS_PRJ}/orbiter-2016-beta # Ay On accepte toutes les surcharges
-rm ~/Downloads/MicroTextures.zip
+#### unzip ~/Downloads/MicroTextures.zip -d ${__AS_PRJ}/orbiter-2016-beta # Ay On accepte toutes les surcharges
+#### rm ~/Downloads/MicroTextures.zip
 ```
 - Lancer Orbiter_ng.exe.  
 - Video / Advanced / Surface micro textures / Render Mode: Enabled  
