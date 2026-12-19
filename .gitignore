@@ -20,9 +20,5 @@
 !/orbiter-2016/D3D9Client.cfg
 !/orbiter-2016/Orbiter_NG.cfg
 
-/orbiter-2016-beta/*
-!/orbiter-2016-beta/D3D9Client.cfg
-!/orbiter-2016-beta/Orbiter_NG.cfg
-
 /orbiter-2016-commons/*
 !/orbiter-2016-commons/Scenarios/
