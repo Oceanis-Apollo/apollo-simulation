@@ -15,7 +15,7 @@ On lance le setup .exe et on suit les instructions.
 On télécharge [Orbiter 2016 Beta r90 - Orbiter Forum](https://www.orbiter-forum.com/resources/orbiter-beta-r90.954/) — *[archive](https://drive.google.com/file/d/1jPltDpbUneQ_Y5bQB6LJUrmq_uQOBGQF/view?usp=drive_link)*.  
 Idéalement on télécharge dans `~/Downloads/`.  
 ```bash
-mkdir ${__AS_PRJ}/orbiter-2016-beta/
+mkdir -p ${__AS_PRJ}/orbiter-2016-beta/
 unzip ~/Downloads/Orbiter_beta_r90.zip -d ${__AS_PRJ}/orbiter-2016-beta
 rm ~/Downloads/Orbiter_beta_r90.zip
 ```
