@@ -80,7 +80,6 @@ Micro textures est installé avec la version ci dessus de D3D9Client.
 - Video / Advanced / Surface micro textures / Mipmap bias: default  
 - On vérifie la présence des micro textures en observant que le sol lunaire est bien granuleux sur le scénario *Delta Glider/Brighton Beach*.  
 
-
 ## Installation XRSound  
 NOTE: Orbiter Sound a été porté pour Orbiter 2016 beta. Donc on peut l'installer aussi... Mais NASSP dispose d'une configuration spéciale pour XRSound.  
 Téléchargement [XRSound Official 2.0 - Orbiter Forum](https://www.orbiter-forum.com/resources/xrsound-official.5455/) — *[archive](https://drive.google.com/file/d/1PJs5xh0R5OjjRoJSbsj-GMJ-PaUO1BRr/view?usp=sharing)*.  
@@ -113,3 +112,9 @@ ${__AS_PRJ}/scripts/download-textures.sh
 ```  
 On s'assure que `orbiter-2016-beta/Orbiter_NG.cfg` contient la directive `TextureDir = ..\orbiter-2016-commons\Textures\` (versionné dans Git).  
 On conserve tout de même le répertoire d'origine `orbiter-2016-beta/Textures/` car certains modules ne tiennent pas compte de la directive de configuration
+
+# Post-intall
+Pour tout mettre en place en particulier la gestion des textures dans `orbiter-2016-commons/` on lance une post-installation (ce n'est jamais risqué de lancer ce script).  
+```bash
+${__AS_PRJ}/scripts/post-install.sh
+```  

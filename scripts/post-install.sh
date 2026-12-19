@@ -103,8 +103,14 @@ update_config() {
 
 # Fait une mise à jour des textures dans orbiter-2016-communs/Textures/ à partir de orbiter-2016-beta/Textures/
 # On ne doit pas surcharger les fichiers de texture highres Earth et Moon.
-mv ${__AS_PRJ}/orbiter-2016-beta/Textures/Earth/Archive ${__AS_PRJ}/orbiter-2016-beta/Textures/Earth/Archive-bak
-mv ${__AS_PRJ}/orbiter-2016-beta/Textures/Moon/Archive ${__AS_PRJ}/orbiter-2016-beta/Textures/Moon/Archive-bak
+if [ -d "${__AS_PRJ}/orbiter-2016-beta/Textures/Earth/Archive"]
+then
+    mv ${__AS_PRJ}/orbiter-2016-beta/Textures/Earth/Archive ${__AS_PRJ}/orbiter-2016-beta/Textures/Earth/Archive-bak
+fi
+if [ -d "${__AS_PRJ}/orbiter-2016-beta/Textures/Moon/Archive"]
+then
+    mv ${__AS_PRJ}/orbiter-2016-beta/Textures/Moon/Archive ${__AS_PRJ}/orbiter-2016-beta/Textures/Moon/Archive-bak
+fi
 cp -rv ${__AS_PRJ}/orbiter-2016-beta/Textures ${__AS_PRJ}/orbiter-2016-commons/Textures
 
 # Inclusion, dans tous les fichiers Moon.cfg des directives:
