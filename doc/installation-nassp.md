@@ -100,6 +100,7 @@ unzip ~/Downloads/NASSP-V8.0-Beta-Orbiter2016-2670.zip -d ${__AS_PRJ}/orbiter-NA
 rm ~/Downloads/NASSP-V8.0-Beta-Orbiter2016-2670.zip
 ```
 
+## NASSP XRSound Config
 On télécharge aussi la [dernière release du NASSP XRSound-Config](https://github.com/orbiternassp/NASSP/releases) — *[archive (NASSP-XRSound-Config-V8.0-Beta-Orbiter2016-2670)](https://drive.google.com/file/d/1hoSQipra_WgNHdRSj6Wtk6gQJIsJeiTI/view?usp=sharing).  
 ```bash
 unzip ~/Downloads/NASSP-XRSound-Config-V8.0-Beta-Orbiter2016-2670.zip -d ${__AS_PRJ}/orbiter-NASSP

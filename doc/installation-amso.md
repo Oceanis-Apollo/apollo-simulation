@@ -77,11 +77,28 @@ unzip ~/Downloads/AMSO-2016-123-191221.zip -d ${__AS_PRJ}/orbiter-AMSO
 rm ~/Downloads/AMSO-2016-123-191221.zip
 ```
 
-## Nettoyage et normalisation
-Lancer  
+## Installation Sound Bridge OS
+AMSO a été conçu pour utiliser Orbiter Sound comme moteur de son. Mais l'usage, désormais veut qu'on utilise XRSound dans Orbiter. Pour pouvoir utiliser les sons de AMSO, il faut alors disposer d'un bridge qui permet à XRSound d'utilser des fichiers d'Orbiter Sound. [SoundBridge 2.0 - Orbiter Forum](https://www.orbiter-forum.com/resources/soundbridge.204/) — *[archive (add-ons/SoundBridge2.0.zip)](https://drive.google.com/file/d/12qGNpZLfT2zIC770p9m-WLDctlLEOZZh/view?usp=sharing)*.
+
 ```bash
-${__AS_PRJ}/scripts/post-install.sh
+unzip ~/Downloads/SoundBridge2.0.zip -d ${__AS_PRJ}/orbiter-AMSO
+rm ~/Downloads/SoundBridge2.0.zip
 ```
 
 ## Configuration AMSO
-La configuration pour AMSO est décrite dans [Configuration AMSO](./configuration-amso.md). A priori elle a été initialisée en grande partie par `post-install.sh`, mais il est d'usage de la contrôler.  
+- Lancer *orbiter-AMSO*.  
+- Parameters / Realism / Complex flight model: checked  
+- Parameters / Realism / Damage and failure simulation: libre  
+- Parameters / Realism / Limited fuel: checked  
+- Parameters / Perturbations / Gravity-gradient torque: unchecked  
+- Visual effects / General Effects / Particle streams: checked  
+- Visual effects / General Effects / Ambient light level: 15-30  
+- Video: libre  
+
+On désactive les communications ATC (aléatoires Orbiter) en écrivant dans le fichier `orbiter-AMSO\XRSound\XRSound.cfg` (maintenu dans Git)  
+```cfg
+[SOUND_FILES]
+AudioGreeting = none
+[ATC]
+Folder = none
+```

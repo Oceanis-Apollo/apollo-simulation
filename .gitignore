@@ -20,6 +20,9 @@
 !/orbiter-AMSO/D3D9Client.cfg
 !/orbiter-AMSO/Orbiter_NG.cfg
 !/orbiter-AMSO/Scenarios/
+!/orbiter-AMSO/XRSound/
+/orbiter-AMSO/XRSound/*
+!/orbiter-AMSO/XRSound/XRSound.cfg
 
 /orbiter-2016/*
 !/orbiter-2016/D3D9Client.cfg
