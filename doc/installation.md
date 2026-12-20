@@ -1,5 +1,6 @@
 # Install  
 Installation du simulateur Orbiter et des modules.  
+Les fichiers *Landing Site Textures* qui permettent d'ajouter de la précisions sur les sites d'aterrisage historiques Apollo, ne sont pas compatibles avec AMSO. De sorte qu'on doit impérativement avoir deux installations différentes pour AMSO et NASSP. Cela permet en plus d'affiner les configurations et séparer les scénarios.
 
 ## AMSO
 AMSO a été porté pour Orbiter 2016 (version stable non beta). Mais il faut se procurer la version spécifique de AMSO pour Orbiter 2016 (et non la version pour Orbiter 2010). On trouve cela sur la page [AMSO for Orbiter 2016](https://www.acsoft.ch/AMSO/2016/2016.html).

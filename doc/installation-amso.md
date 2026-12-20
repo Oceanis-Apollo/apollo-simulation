@@ -84,6 +84,8 @@ AMSO a été conçu pour utiliser Orbiter Sound comme moteur de son. Mais l'usag
 unzip ~/Downloads/SoundBridge2.0.zip -d ${__AS_PRJ}/orbiter-AMSO
 rm ~/Downloads/SoundBridge2.0.zip
 ```
+- Lancer *orbiter-AMSO*.  
+- Modules / Sound module for Orbiter / Orbiter Sound: checked
 
 ## Configuration AMSO
 - Lancer *orbiter-AMSO*.  
