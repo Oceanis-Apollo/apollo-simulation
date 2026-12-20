@@ -16,6 +16,11 @@
 !/orbiter-NASSP/Orbiter_NG.cfg
 !/orbiter-NASSP/Scenarios/
 
+/orbiter-AMSO/*
+!/orbiter-AMSO/D3D9Client.cfg
+!/orbiter-AMSO/Orbiter_NG.cfg
+!/orbiter-AMSO/Scenarios/
+
 /orbiter-2016/*
 !/orbiter-2016/D3D9Client.cfg
 !/orbiter-2016/Orbiter_NG.cfg

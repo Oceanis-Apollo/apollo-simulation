@@ -10,3 +10,6 @@ AMSO a été porté pour Orbiter 2016 (version stable non beta). Mais il faut se
 NASSP 8 (version stable) doit être déployé dans Orbiter 2016 Beta r90 (et non la version stable de Orbiter 2016). Il existe une version NASSP 9 installable dans Orbiter 2024 mais ces versions ne sont pas jugées suffisament stables à ce jour.  
 
 - [Installation NASSP](./installation-nassp.md)
+
+## Bibliographie  
+- [List of Orbiter downloads - OrbiterWiki](https://www.orbiterwiki.org/wiki/List_of_Orbiter_downloads)  

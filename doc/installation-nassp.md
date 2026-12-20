@@ -1,28 +1,22 @@
 # Installation NASSP  
-La documentation de référence *NASSP Quick Start Guide - Révision 1.6.3 - 2026-11-23* se trouve dans [NASSP Installation Information - Orbiter Forum](https://www.orbiter-forum.com/threads/nassp-installation-information.43603/) *[archive:](https://drive.proton.me/urls/W0X3CKA2X4#Wep0CpB2QQDy)* détaille deux types d'installation: NASSP 8.0/Orbiter 2016 Beta r90, et NASSP 9.0/Orbiter 2024+ (OpenOrbiter). Nous n'avons pas besoin de deux versions mais d'une qui soit fonctionnelle. **Il semble à ce jour que la version NASSP 8.0/Orbiter 2016 Beta r90 soit version de référence**.  
+La documentation de référence *NASSP Quick Start Guide - Révision 1.6.3 - 2026-11-23* se trouve dans [NASSP Installation Information - Orbiter Forum](https://www.orbiter-forum.com/threads/nassp-installation-information.43603/) *[archive (documentation/tuto/NASSP Quick Start Guide.pdf):](https://drive.proton.me/urls/W0X3CKA2X4#Wep0CpB2QQDy)* détaille deux types d'installation: NASSP 8.0/Orbiter 2016 Beta r90, et NASSP 9.0/Orbiter 2024+ (OpenOrbiter). Nous n'avons pas besoin de deux versions mais d'une qui soit fonctionnelle. **Il semble à ce jour que la version NASSP 8.0/Orbiter 2016 Beta r90 soit version de référence**.  
 
 On effectue l'installation de NASSP dans le répertoire `orbiter-NASSP/`
 
-## VC Redist
-Pour faire fonctionner Orbiter 2016, il faut installer 'Microsoft VS C++ 2017 Redistributable (x64) Package' si c'est pas déjà fait. On peut vérifier dans Windows settings/applications. A ce jour si 'Microsoft Visual C++ v14 Redistributable (x86)' est présent, il est inutile d'installer une autre version.  
-Les versions téléchargeables pour installation se trouvent dans [Microsoft Visual C++ Redistributable latest supported downloads - Microsoft | Learn](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-180) — *[archive (Visual C++ v14 Redistributable X64):](https://drive.google.com/file/d/1d6-NpQzwcLNQddMF1KJktfLvfrX-RICd/view?usp=drive_link)*.  
-On lance le setup .exe et on suit les instructions.  
+## Prérequis Orbiter
+- [Installation VC Redist](./installation-vc-redist.md)  
+- [Installation Direct X](./installation-direct-x.md)  
 
-## Direct X  
-Il faut aussi une version récente de [Microsoft DirectX Runtime](https://www.microsoft.com/en-us/download/details.aspx?id=35) — *[archive (DirectX End-User Runtime 9.29.1974.1 - 7/15/2024)](https://drive.google.com/file/d/1odqTkU8mIgRhcTJ_lvIoPa54Ixk0QRRO/view?usp=drive_link)*.  
-On lance le setup .exe et on suit les instructions.  
-**NOTA**: Si l'installeur détecte une version de Direct X plus/aussi performante il s'interrompt. Il n'y a donc aucun danger à lancer cet installeur.  
-
-## Orbiter
+## Orbiter 2016 Beta
 On a vu que la version d'Orbiter à utiliser avec NASSP 8.0 était la version Beta r90.  
-On télécharge [Orbiter 2016 Beta r90 - Orbiter Forum](https://www.orbiter-forum.com/resources/orbiter-beta-r90.954/) — *[archive](https://drive.google.com/file/d/1jPltDpbUneQ_Y5bQB6LJUrmq_uQOBGQF/view?usp=drive_link)*.  
+On télécharge [Orbiter 2016 Beta r90 - Orbiter Forum](https://www.orbiter-forum.com/resources/orbiter-beta-r90.954/) — *[archive (software/Orbiter_beta_r90.zip)](https://drive.google.com/file/d/1jPltDpbUneQ_Y5bQB6LJUrmq_uQOBGQF/view?usp=drive_link)*.  
 Idéalement on télécharge dans `~/Downloads/`.  
 ```bash
 mkdir -p ${__AS_PRJ}/orbiter-NASSP
 unzip ~/Downloads/Orbiter_beta_r90.zip -d ${__AS_PRJ}/orbiter-NASSP
 rm ~/Downloads/Orbiter_beta_r90.zip
 ```
-- Créer un raccourci orbiter-NASSP -> `${__AS_PRJ}/orbiter-NASSP/Orbiter_ng.exe`
+- Créer un raccourci 'orbiter-NASSP' -> `${__AS_PRJ}/orbiter-NASSP/Orbiter_ng.exe`
 - Lancer *orbiter-NASSP*. On ouvre une fenêtre d'Orbiter qu'on appelle le *Launchpad*.  
 - Scenarios / Start Paused: checked
 
@@ -49,6 +43,7 @@ rm ~/Downloads/LS\ Textures.rar
 
 ## Installation D3D9Client
 Le logiciel Orbiter qu’on vient d’installer dispose d’un moteur de rendu graphique embarqué. Cependant, il existe un moteur graphique de bien meilleure qualité appelé *D3D9*. Il est indispensable de l’installer.  
+**NOTA BENE**: NASSP (dans le contexte Orbiter 2016 Beta r90) n'utilise pas le même client D3D9 que AMSO.  
 Téléchargement [D3D9 for Orbiter Beta 30.7 - Orbiter Forum](https://www.orbiter-forum.com/resources/d3d9-for-orbiter-beta.5495/) — *[archive](https://drive.google.com/file/d/11fAgheXnXIVAtXk5TR2Ftk6VWwALJV1C/view?usp=sharing)*.  
 Idéalement on télécharge dans `~/Downloads/`.  
 ```bash
