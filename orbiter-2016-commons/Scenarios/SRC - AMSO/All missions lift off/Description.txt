@@ -1,3 +1,0 @@
-BEGIN_DESC
-This folder contains the lift off scenario of all missions.
-END_DESC

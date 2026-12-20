@@ -1,3 +1,0 @@
-BEGIN_DESC
-This folder contains Apollo 15 mission scenarios.
-END_DESC

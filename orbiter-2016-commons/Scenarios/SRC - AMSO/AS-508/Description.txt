@@ -1,3 +1,0 @@
-BEGIN_DESC
-This folder contains Apollo 13 mission scenarios, to be used in conjunction with "A13-tutorial.txt".
-END_DESC

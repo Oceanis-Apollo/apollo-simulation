@@ -1,3 +1,0 @@
-BEGIN_DESC
-Work In Progress scenarios.
-END_DESC
