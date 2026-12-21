@@ -36,7 +36,8 @@ rm ~/Downloads/NASSP-XRSound-Config-V8.0-Beta-Orbiter2016-2670.zip
 ```
 
 ## Configuration NASSP
-La configuration pour NASSP est décrite dans [Configuration NASSP](./configuration-nassp.md). A priori elle a été initialisée en grande partie par `post-install.sh`, mais il est d'usage de la contrôler.  
+NOTE: A priori les commandes `git checkout` qu'on effectue au paragraphe [Synchronisation Git](#synchronisation-git) restituent une configuration stable conforme à ce qui suit. La liste de configuration ci dessous permet de comprendre comment la configuration a été initialement établie.  
+
 - Lancer *orbiter-NASSP*.  
 - Parameters / Realism / Complex flight model: checked  
 - Parameters / Realism / Limited fuel: checked  

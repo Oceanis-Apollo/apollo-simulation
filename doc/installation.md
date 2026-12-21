@@ -12,5 +12,9 @@ NASSP 8 (version stable) doit être déployé dans Orbiter 2016 Beta r90 (et non
 
 - [Installation NASSP](./installation-nassp.md)
 
+## Installation des textures High Res
+On ajoute les textures High Res qui donnent un rendu planétaire bien plus agréable au simulateur.
+- [Textures High Res](./textures-high-res.md)
+
 ## Bibliographie  
 - [List of Orbiter downloads - OrbiterWiki](https://www.orbiterwiki.org/wiki/List_of_Orbiter_downloads)  

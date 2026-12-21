@@ -25,6 +25,8 @@ AMSO a été conçu pour utiliser Orbiter Sound comme moteur de son. Mais l'usag
 unzip ~/Downloads/SoundBridge2.0.zip -d ${__AS_PRJ}/orbiter-AMSO
 rm ~/Downloads/SoundBridge2.0.zip
 ```
+NOTE: A priori les commandes `git checkout` qu'on effectue au paragraphe [Synchronisation Git](#synchronisation-git) restituent une configuration stable conforme à ce qui suit. Les listes de configuration ci dessous permettent de comprendre comment la configuration a été initialement établie.  
+
 - Lancer *orbiter-AMSO*.  
 - Modules / Sound module for Orbiter / Orbiter Sound: checked
 

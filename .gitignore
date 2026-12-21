@@ -23,3 +23,5 @@
 !/orbiter-AMSO/XRSound/
 /orbiter-AMSO/XRSound/*
 !/orbiter-AMSO/XRSound/XRSound.cfg
+
+/orbiter-commons/*
