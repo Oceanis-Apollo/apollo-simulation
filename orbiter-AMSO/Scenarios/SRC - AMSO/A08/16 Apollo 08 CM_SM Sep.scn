@@ -1,0 +1,190 @@
+BEGIN_DESC
+Beginning GET=146h 23m 0s.  About T-5 min to jettison of the Service Module.
+
+
+Actual jettison occurred @ 146h 28m 48s.
+
+
+Once clear of the SM, engage retrograde autopilot.
+
+
+
+END_DESC
+
+BEGIN_ENVIRONMENT
+  System AMSO\Sol
+  Date MJD 40217.6347269455
+END_ENVIRONMENT
+
+BEGIN_FOCUS
+  Ship AS-503
+END_FOCUS
+
+BEGIN_CAMERA
+  TARGET AS-503
+  MODE Cockpit
+  FOV 30.00
+END_CAMERA
+
+BEGIN_HUD
+  TYPE Orbit
+  REF AUTO
+END_HUD
+
+BEGIN_MFD Left
+  TYPE User
+  MODE Interplanetary
+  Scenario Old2
+  MapMFD V5
+  Reference Auto
+  Target none
+  Center earth
+  Data 0 1 7.135108845255083e-006 0 1 1 1 0 1 2 0 0
+  MassLimit 1e+020
+  CMode 2
+  Config 1 1 1 1 0 0
+  ExtMode 0
+  Periapis Earth
+  END 
+  CorMFD V4
+  Reference Moon
+  Target Ecliptic
+  Source AS-503
+  ActiveProg 0 1
+  DataA 0 3 0 0 0 0
+  DataB 1 1 40215.251201376 0 0 0 0 0 0
+  DVProg 0 0 0 1
+  AdvConf 0 0 0 0 0
+  Guidance 0
+  END 
+  EjectMFD V5
+  Reference Auto
+  Data 1 1 3 0 3 40215.28072525563 1479.21
+  Guidance 0
+  END 
+  BaseAprMFD V2
+  Reference Earth
+  Target none
+  Source AS-503
+  DataA -2.87979 0.141372 121921 0.10821 0.366519 0.666667 1 40217.65085404959 40217.63472694549 0
+  DataB 1 3 0 2 0 1
+  END 
+  SlingMFD V4
+  Reference Auto
+  Source AS-503
+  Data 0 1 1 3 0 0 40215.25013803109 0
+  END 
+  LaunchMFD V4
+  Target None
+  Data 0 1 1 3 0 1 0
+  END 
+  CF1_DataA 1 0
+  CF1_DataB 40211.53541974295 10 120000 1 5 150000
+  CF1_SecTgt 
+  mfdShare -1
+  mfdProgram 5
+END_MFD
+
+BEGIN_MFD Right
+  TYPE User
+  MODE Interplanetary
+  Scenario Old2
+  MapMFD V5
+  Reference Auto
+  Target none
+  Center earth
+  Data 0 1 7.135108845255083e-006 0 1 1 1 0 1 2 0 0
+  MassLimit 1e+020
+  CMode 2
+  Config 1 1 1 1 0 0
+  ExtMode 0
+  Periapis Earth
+  END 
+  CorMFD V4
+  Reference Moon
+  Target Ecliptic
+  Source AS-503
+  ActiveProg 0 1
+  DataA 0 3 0 0 0 0
+  DataB 1 1 40215.251201376 0 0 0 0 0 0
+  DVProg 0 0 0 1
+  AdvConf 0 0 0 0 0
+  Guidance 0
+  END 
+  EjectMFD V5
+  Reference Auto
+  Data 1 1 3 0 3 40215.28072525563 1479.21
+  Guidance 0
+  END 
+  BaseAprMFD V2
+  Reference Earth
+  Target none
+  Source AS-503
+  DataA -2.87979 0.141372 121921 0.10821 0.366519 0.666667 1 40217.65085404959 40217.63472694549 0
+  DataB 1 3 0 2 0 1
+  END 
+  SlingMFD V4
+  Reference Auto
+  Source AS-503
+  Data 0 1 1 3 0 0 40215.25013803109 0
+  END 
+  LaunchMFD V4
+  Target None
+  Data 0 1 1 3 0 1 0
+  END 
+  CF1_DataA 1 0
+  CF1_DataB 40211.53541974295 10 120000 1 5 150000
+  CF1_SecTgt 
+  mfdShare 0
+  mfdProgram 4
+END_MFD
+
+
+BEGIN_SHIPS
+AS-503:AMSO\Apollo
+  STATUS Orbiting Earth
+  RPOS 5298990.76 504490.93 11685658.59
+  RVEL -7340.211 -15.291 -2745.511
+  AROT -179.69 69.54 177.23
+  PRPLEVEL 0:0.167
+  NAVFREQ 0 1 2 3
+  XPDR 0
+  STATE 11
+  LANDINGSITE 1
+  ABORTSTATUS 0
+  MJDSPL 40217.660903
+  SPLLON -165.000
+  SPLLAT 8.100
+  MISSIONTIME 526980.142300
+  PWR 0.000
+  DLMS 0
+  SPCEVA 0
+  GOTK1 0
+  GOTK2 0
+  SPCDTH 0
+  LMPDTH 0
+  OPENSM 0
+  SUBSAT 0
+  MAGANT 0
+  LMCRBK 2
+  BEACON 0
+END
+AS-503_Stage3:AMSO\Saturn_STG3
+  STATUS Orbiting Sun
+  RPOS -14836447886.02 291724190.71 145308374346.96
+  RVEL -27255.361 473.766 -5063.285
+  AROT -24.90 54.48 34.39
+  NAVFREQ 0 0
+  STATE 10
+  EVTT -42915.14
+END
+AS-503_Landing-site:AMSO\LandingSite
+  STATUS Landed Moon
+  POS -20.0454000 9.8465200
+  HEADING 0.00
+  NAVFREQ 0 0
+END
+END_SHIPS
+
+BEGIN_ExtMFD
+END

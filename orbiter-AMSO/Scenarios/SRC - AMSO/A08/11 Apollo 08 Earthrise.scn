@@ -1,0 +1,147 @@
+BEGIN_DESC
+Beginning GET=75h 45m 0s.
+
+
+Relax, it is time for a little sightseeing!
+
+
+Per the Apollo Flight Journal, the following took place @ GET 75h 47m 30s:
+
+
+Anders or Borman: "Oh my God!  Look at that picture over there!  Here's the Earth coming up.  Wow, is that pretty!"
+
+
+Photo AS08-13-2329 was taken about the same time, and black and white film was used.
+
+
+Shortly after, color film was used, and AS08-14-2383 was taken, and is the famous "Earthrise" photo.
+
+
+Per this scenario, Earthrise starts at 75h 46m 52s, about 38 seconds early.  The optimum time for a "Earthrise" screen shot is 75h 48m 15s.
+
+
+Once the show is over, engage retrograde auto pilot and coast to ApA.  At ApA, burn the SPS and linear RCS to reduce T (orbit period), so T=7.114k.  End fuel=56.1%.
+END_DESC
+
+BEGIN_ENVIRONMENT
+  System AMSO\Sol
+  Date MJD 40214.6916718286
+END_ENVIRONMENT
+
+BEGIN_FOCUS
+  Ship AS-503
+END_FOCUS
+
+BEGIN_CAMERA
+  TARGET AS-503
+  MODE Extern
+  POS 18.37 70.21 2.19
+  TRACKMODE GlobalFrame
+  FOV 15.00
+END_CAMERA
+
+BEGIN_HUD
+  TYPE Orbit
+  REF AUTO
+END_HUD
+
+BEGIN_MFD Left
+  TYPE Orbit
+  PROJ Ship
+  FRAME Equator
+  ALT
+  REF Moon
+END_MFD
+
+BEGIN_MFD Right
+  TYPE Map
+  REF Moon
+  BTARGET Tranquillity
+  TRACK 0.00 0.00
+END_MFD
+
+
+BEGIN_SHIPS
+AS-503:AMSO\Apollo
+  STATUS Orbiting Moon
+  RPOS 217678.86 -437629.87 -1783126.48
+  RVEL -1614.087 -145.211 -161.863
+  AROT -138.35 82.22 26.74
+  PRPLEVEL 0:0.562
+  NAVFREQ 0 1 2 3
+  XPDR 0
+  STATE 11
+  LANDINGSITE 1
+  ABORTSTATUS 0
+  MJDSPL 40217.660903
+  SPLLON -165.000
+  SPLLAT 8.100
+  MISSIONTIME 272700.180200
+  PWR 0.000
+  DLMS 0
+  SPCEVA 0
+  GOTK1 0
+  GOTK2 0
+  SPCDTH 0
+  LMPDTH 0
+  OPENSM 0
+  SUBSAT 0
+  MAGANT 0
+  LMCRBK 2
+  BEACON 0
+END
+AS-503_Stage3:AMSO\Saturn_STG3
+  STATUS Orbiting Sun
+  RPOS -7893904591.68 169947276.23 146399003420.41
+  RVEL -27326.756 486.011 -3522.147
+  AROT -24.90 54.48 34.39
+  NAVFREQ 0 0
+  STATE 10
+  EVTT 117394.71
+END
+AS-503_Stage3_conepart1:AMSO\Saturn_STG3C1
+  STATUS Orbiting Sun
+  RPOS -8379354919.06 -8607995.64 146722601847.06
+  RVEL -30840.403 -78.830 -1693.534
+  AROT -27.08 -41.41 -96.06
+  VROT 8.29 -0.18 -1.00
+  PRPLEVEL 0:1.000
+  NAVFREQ 0 0
+END
+AS-503_Stage3_conepart2:AMSO\Saturn_STG3C2
+  STATUS Orbiting Sun
+  RPOS -8379636450.58 -9538559.39 146722977410.18
+  RVEL -30846.068 -115.539 -1676.963
+  AROT -109.92 -14.04 90.79
+  VROT 5.52 -6.16 -0.01
+  PRPLEVEL 0:1.000
+  NAVFREQ 0 0
+END
+AS-503_Stage3_conepart3:AMSO\Saturn_STG3C3
+  STATUS Orbiting Sun
+  RPOS -8380157923.92 -9191140.31 146723187118.25
+  RVEL -30856.357 -100.961 -1665.627
+  AROT 134.38 -32.93 66.01
+  VROT -5.92 5.89 -0.43
+  PRPLEVEL 0:1.000
+  NAVFREQ 0 0
+END
+AS-503_Stage3_conepart4:AMSO\Saturn_STG3C4
+  STATUS Orbiting Sun
+  RPOS -8379854420.30 -8240781.73 146722791860.73
+  RVEL -30850.050 -63.736 -1682.798
+  AROT -49.03 24.84 163.05
+  VROT -8.15 -1.52 0.93
+  PRPLEVEL 0:1.000
+  NAVFREQ 0 0
+END
+AS-503_Landing-site:AMSO\LandingSite
+  STATUS Landed Moon
+  POS -20.0454000 9.8465200
+  HEADING 0.00
+  NAVFREQ 0 0
+END
+END_SHIPS
+
+BEGIN_ExtMFD
+END

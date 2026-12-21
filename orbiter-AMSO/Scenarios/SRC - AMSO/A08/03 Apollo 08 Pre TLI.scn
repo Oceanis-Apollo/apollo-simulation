@@ -1,0 +1,85 @@
+BEGIN_DESC
+Beginning GET=2h 45m 0s.
+
+
+70.7% fuel remaining in S-IVB. Time to burn approximately 420s.  Highly recommended to perform the burn in real time (no time acceleration) and limit exterior viewing during the burn.
+
+
+Set up IMFD as follows:                                                                                   
+
+
+Left MFD: Target Intercept, Tgt=Moon, Operational Mode to Vel. Frame, Long=2.0, Lat=10, Rad=9M, TEj GET=2h 52m 7s, TIn GET=69h 8m 20s, guidance=Off Axis.
+
+
+Right MFD: Set to Map and op mode shared with left (0), Proj=Ecliptic, SOI and Plan on, Set Tgt=Moon, Pe select to Ref Moon, Cnt to Moon-PeR. 
+                                                                                                                               
+Don't forget to engage Auto Burn.
+
+
+END_DESC
+
+BEGIN_ENVIRONMENT
+  System AMSO\Sol
+  Date MJD 40211.6500050208
+END_ENVIRONMENT
+
+BEGIN_FOCUS
+  Ship AS-503
+END_FOCUS
+
+BEGIN_CAMERA
+  TARGET AS-503
+  MODE Extern
+  POS 2.62 -174.95 90.68
+  TRACKMODE GlobalFrame
+  FOV 40.00
+END_CAMERA
+
+BEGIN_HUD
+  TYPE Orbit
+  REF AUTO
+END_HUD
+
+BEGIN_MFD Left
+  TYPE Map
+  REF Earth
+  BTARGET Cape Canaveral
+  OTARGET Moon
+  ZOOM
+  TRACK ON
+END_MFD
+
+BEGIN_MFD Right
+  TYPE Orbit
+  PROJ Ship
+  FRAME Equator
+  ALT
+  REF Earth
+END_MFD
+
+
+BEGIN_SHIPS
+AS-503:AMSO\Apollo
+  STATUS Orbiting Earth
+  RPOS -4832225.55 -1953675.71 3981741.38
+  RVEL -4583.247 5656.414 -2787.062
+  AROT 116.09 36.26 155.53
+  VROT 0.00 0.07 0.00
+  PRPLEVEL 0:0.707
+  NAVFREQ 0 1 2 3
+  XPDR 0
+  STATE 7
+  LANDINGSITE 0
+  ABORTSTATUS 0
+  MJDLOI 40214.416204
+  MJDSPL 40217.660903
+  SPLLON -165.000
+  SPLLAT 8.100
+  MISSIONTIME 9900.168000
+  PWR 0.000
+  APPW 0
+END
+END_SHIPS
+
+BEGIN_ExtMFD
+END

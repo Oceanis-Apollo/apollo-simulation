@@ -1,0 +1,160 @@
+BEGIN_DESC
+Beginning GET=3h 16m 0s.  About T-5 min to separation from the S-IVB .
+
+
+Historic separation was @ 3h 20m 59s.
+END_DESC
+
+BEGIN_ENVIRONMENT
+  System AMSO\Sol
+  Date MJD 40211.6715330532
+END_ENVIRONMENT
+
+BEGIN_FOCUS
+  Ship AS-503
+END_FOCUS
+
+BEGIN_CAMERA
+  TARGET AS-503
+  MODE Cockpit
+  FOV 40.00
+END_CAMERA
+
+BEGIN_HUD
+  TYPE Orbit
+  REF AUTO
+END_HUD
+
+BEGIN_MFD Left
+  TYPE User
+  MODE Interplanetary
+  Scenario Old2
+  MapMFD V5
+  Reference Auto
+  Target moon
+  Center moon
+  Data 0 1 2.106734813842755e-005 0 1 1 0 2 1 0 0 0
+  MassLimit 1e+020
+  CMode 2
+  Config 1 1 1 1 0 0
+  ExtMode 2
+  Periapis Moon
+  END 
+  CorMFD V4
+  Reference Earth
+  Target Moon
+  Source AS-503
+  ActiveProg 1 1
+  DataA 1 2 0 0 0 0
+  DataB 1 1 40211.67153305325 0 0 5.874390291509819 0 40214.41621557408 0
+  DVProg 0 0 0 1
+  AdvConf 0.03490658503988656 0.1745329251994328 9000000 2 0
+  Guidance 1
+  END 
+  EjectMFD V5
+  Reference Auto
+  Data 0 1 3 0 1 40211.65009514811 10
+  Guidance 0
+  END 
+  BaseAprMFD V2
+  Reference Auto
+  Target none
+  Source none
+  DataA 0 0 120000 0.10821 0.366519 1 1 40211.65009514811 40211.65009514811 0
+  DataB 0 3 0 1 0 1
+  END 
+  SlingMFD V4
+  Reference Auto
+  Source none
+  Data 0 1 1 3 0 1 40211.65009514811 0
+  END 
+  LaunchMFD V4
+  Target None
+  Data 0 1 1 3 0 1 0
+  END 
+  CF1_DataA 1 0
+  CF1_DataB 40211.53541974306 10 120000 1 5 150000
+  CF1_SecTgt 
+  mfdShare -1
+  mfdProgram 2
+END_MFD
+
+BEGIN_MFD Right
+  TYPE User
+  MODE Interplanetary
+  Scenario Old2
+  MapMFD V5
+  Reference Auto
+  Target moon
+  Center moon
+  Data 0 1 2.106734813842755e-005 0 1 1 0 2 1 0 0 0
+  MassLimit 1e+020
+  CMode 2
+  Config 1 1 1 1 0 0
+  ExtMode 2
+  Periapis Moon
+  END 
+  CorMFD V4
+  Reference Earth
+  Target Moon
+  Source AS-503
+  ActiveProg 1 1
+  DataA 1 2 0 0 0 0
+  DataB 1 1 40211.67153305325 0 0 5.874390291509819 0 40214.41621557408 0
+  DVProg 0 0 0 1
+  AdvConf 0.03490658503988656 0.1745329251994328 9000000 2 0
+  Guidance 1
+  END 
+  EjectMFD V5
+  Reference Auto
+  Data 0 1 3 0 1 40211.65009514811 10
+  Guidance 0
+  END 
+  BaseAprMFD V2
+  Reference Auto
+  Target none
+  Source none
+  DataA 0 0 120000 0.10821 0.366519 1 1 40211.65009514811 40211.65009514811 0
+  DataB 0 3 0 1 0 1
+  END 
+  SlingMFD V4
+  Reference Auto
+  Source none
+  Data 0 1 1 3 0 1 40211.65009514811 0
+  END 
+  LaunchMFD V4
+  Target None
+  Data 0 1 1 3 0 1 0
+  END 
+  CF1_DataA 1 0
+  CF1_DataB 40211.53541974306 10 120000 1 5 150000
+  CF1_SecTgt 
+  mfdShare 0
+  mfdProgram 4
+END_MFD
+
+
+BEGIN_SHIPS
+AS-503:AMSO\Apollo
+  STATUS Orbiting Earth
+  RPOS -1774061.88 9598228.61 -6251052.87
+  RVEL 4957.721 4072.491 -5119.427
+  AROT 141.47 -37.10 155.61
+  PRPLEVEL 0:0.074
+  NAVFREQ 0 1 2 3
+  XPDR 0
+  STATE 7
+  LANDINGSITE 0
+  ABORTSTATUS 0
+  MJDLOI 40214.416204
+  MJDSPL 40217.660903
+  SPLLON -165.000
+  SPLLAT 8.100
+  MISSIONTIME 11760.190000
+  PWR 0.000
+  APPW 0
+END
+END_SHIPS
+
+BEGIN_ExtMFD
+END

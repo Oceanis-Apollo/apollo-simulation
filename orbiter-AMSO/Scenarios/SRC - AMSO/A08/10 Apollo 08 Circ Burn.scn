@@ -1,0 +1,134 @@
+BEGIN_DESC
+Beginning GET=73h 24m 0s.
+
+
+Activate retrograde autopilot.  Bring up BurnTimeCalc MFD and set up a auto circularization burn at PeA.  On an Orbit MFD, display only the data table.
+
+
+Let BTC burn to lower ApA - when it nears 120 km, change time to 0.1x.  Stop BTC (using the "*" key) so ApA is as close as possible to 112.4 km.  Adjust with linear RCS as necessary, so ApA=112.4 km.
+
+
+Ignition was @ 73h 29m 4s (6m 3s early), cutoff @ 73h 29m 14s (6m 2s early).  Orbit is 110.7 km x 112.4 km.  End fuel=56.2%.
+
+END_DESC
+
+BEGIN_ENVIRONMENT
+  System AMSO\Sol
+  Date MJD 40214.5937640659
+END_ENVIRONMENT
+
+BEGIN_FOCUS
+  Ship AS-503
+END_FOCUS
+
+BEGIN_CAMERA
+  TARGET AS-503
+  MODE Cockpit
+  FOV 30.00
+END_CAMERA
+
+BEGIN_HUD
+  TYPE Orbit
+  REF AUTO
+END_HUD
+
+BEGIN_MFD Left
+  TYPE Orbit
+  PROJ Ship
+  FRAME Equator
+  ALT
+  REF Moon
+END_MFD
+
+BEGIN_MFD Right
+  TYPE Map
+  REF Moon
+  BTARGET Tranquillity
+  TRACK 0.00 0.00
+END_MFD
+
+
+BEGIN_SHIPS
+AS-503:AMSO\Apollo
+  STATUS Orbiting Moon
+  RPOS 1775820.85 -18624.62 -526139.59
+  RVEL -483.834 -421.010 -1538.723
+  AROT 16.55 -32.74 175.74
+  PRPLEVEL 0:0.578
+  NAVFREQ 0 1 2 3
+  XPDR 0
+  STATE 11
+  LANDINGSITE 1
+  ABORTSTATUS 0
+  MJDSPL 40217.660903
+  SPLLON -165.000
+  SPLLAT 8.100
+  MISSIONTIME 264240.949500
+  PWR 0.000
+  DLMS 0
+  SPCEVA 0
+  GOTK1 0
+  GOTK2 0
+  SPCDTH 0
+  LMPDTH 0
+  OPENSM 0
+  SUBSAT 0
+  MAGANT 0
+  LMCRBK 2
+  BEACON 0
+END
+AS-503_Stage3:AMSO\Saturn_STG3
+  STATUS Orbiting Sun
+  RPOS -7662743391.06 165832958.54 146428585634.00
+  RVEL -27326.204 486.737 -3471.941
+  AROT -24.90 54.48 34.39
+  NAVFREQ 0 0
+  STATE 10
+  EVTT -108935.48
+END
+AS-503_Stage3_conepart1:AMSO\Saturn_STG3C1
+  STATUS Orbiting Moon
+  RPOS -15614867.12 -3736356.38 -17303516.60
+  RVEL -1064.096 -165.298 -793.356
+  AROT 149.72 -66.96 141.24
+  VROT 6.68 4.93 -0.57
+  PRPLEVEL 0:1.000
+  NAVFREQ 0 0
+END
+AS-503_Stage3_conepart2:AMSO\Saturn_STG3C2
+  STATUS Orbiting Moon
+  RPOS -15848239.84 -4351427.61 -17071279.38
+  RVEL -1069.832 -203.321 -775.915
+  AROT 62.92 30.93 -108.13
+  VROT 6.98 4.42 0.72
+  PRPLEVEL 0:1.000
+  NAVFREQ 0 0
+END
+AS-503_Stage3_conepart3:AMSO\Saturn_STG3C3
+  STATUS Orbiting Moon
+  RPOS -16282251.73 -4129761.34 -16960574.95
+  RVEL -1080.242 -188.082 -763.694
+  AROT -46.38 35.14 -159.27
+  VROT -5.87 5.94 0.41
+  PRPLEVEL 0:1.000
+  NAVFREQ 0 0
+END
+AS-503_Stage3_conepart4:AMSO\Saturn_STG3C4
+  STATUS Orbiting Moon
+  RPOS -16032400.47 -3499311.54 -17207370.28
+  RVEL -1073.848 -149.530 -781.750
+  AROT -16.80 50.48 -145.41
+  VROT -6.46 -5.21 -0.40
+  PRPLEVEL 0:1.000
+  NAVFREQ 0 0
+END
+AS-503_Landing-site:AMSO\LandingSite
+  STATUS Landed Moon
+  POS -20.0454000 9.8465200
+  HEADING 0.00
+  NAVFREQ 0 0
+END
+END_SHIPS
+
+BEGIN_ExtMFD
+END

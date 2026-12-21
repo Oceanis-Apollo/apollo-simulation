@@ -1,0 +1,232 @@
+BEGIN_DESC
+Beginning GET=103h 50m 0s.  T-10 min to the first mid course correction burn.  Only historic burn on the return trip.
+
+
+Set up IMFD as follows:
+
+
+Left MFD: Source already set to self, Set Tej=104h 0m 0s, Engage Auto Burn.
+
+
+Right MFD: Display the Map, turn Plan on.
+
+
+Ignition @ 104h 0m 0s (on time), cutoff @ 104h 0m 13s (2 sec early). End fuel=18.4%
+
+
+
+END_DESC
+
+BEGIN_ENVIRONMENT
+  System AMSO\Sol
+  Date MJD 40215.8618087973
+END_ENVIRONMENT
+
+BEGIN_FOCUS
+  Ship AS-503
+END_FOCUS
+
+BEGIN_CAMERA
+  TARGET AS-503
+  MODE Cockpit
+  FOV 30.00
+END_CAMERA
+
+BEGIN_HUD
+  TYPE Orbit
+  REF AUTO
+END_HUD
+
+BEGIN_MFD Left
+  TYPE User
+  MODE Interplanetary
+  Scenario Old2
+  MapMFD V5
+  Reference Auto
+  Target none
+  Center AS-503
+  Data 0 1 8.918886056568854e-007 0 1 1 1 0 1 0 0 0
+  MassLimit 1e+020
+  CMode 0
+  Config 1 1 1 1 0 0
+  ExtMode 0
+  Periapis Moon
+  END 
+  CorMFD V4
+  Reference Moon
+  Target Ecliptic
+  Source AS-503
+  ActiveProg 0 1
+  DataA 0 3 0 0 0 0
+  DataB 1 1 40215.251201376 0 0 0 0 0 0
+  DVProg 0 0 0 1
+  AdvConf 0 0 0 0 0
+  Guidance 0
+  END 
+  EjectMFD V5
+  Reference Auto
+  Data 1 1 3 0 3 40215.28072525563 1479.21
+  Guidance 0
+  END 
+  BaseAprMFD V2
+  Reference Earth
+  Target none
+  Source AS-503
+  DataA -2.87979 0.141372 121921 0.10821 0.366519 0.666667 1 40217.65085404959 40215.86180802184 0
+  DataB 1 3 0 2 0 1
+  END 
+  SlingMFD V4
+  Reference Auto
+  Source AS-503
+  Data 0 1 1 3 0 0 40215.25013803109 0
+  END 
+  LaunchMFD V4
+  Target None
+  Data 0 1 1 3 0 1 0
+  END 
+  CF1_DataA 1 0
+  CF1_DataB 40211.5354197429 10 120000 1 5 150000
+  CF1_SecTgt 
+  mfdShare -1
+  mfdProgram 5
+END_MFD
+
+BEGIN_MFD Right
+  TYPE User
+  MODE Interplanetary
+  Scenario Old2
+  MapMFD V5
+  Reference Auto
+  Target none
+  Center AS-503
+  Data 0 1 8.918886056568854e-007 0 1 1 1 0 1 0 0 0
+  MassLimit 1e+020
+  CMode 0
+  Config 1 1 1 1 0 0
+  ExtMode 0
+  Periapis Moon
+  END 
+  CorMFD V4
+  Reference Moon
+  Target Ecliptic
+  Source AS-503
+  ActiveProg 0 1
+  DataA 0 3 0 0 0 0
+  DataB 1 1 40215.251201376 0 0 0 0 0 0
+  DVProg 0 0 0 1
+  AdvConf 0 0 0 0 0
+  Guidance 0
+  END 
+  EjectMFD V5
+  Reference Auto
+  Data 1 1 3 0 3 40215.28072525563 1479.21
+  Guidance 0
+  END 
+  BaseAprMFD V2
+  Reference Earth
+  Target none
+  Source AS-503
+  DataA -2.87979 0.141372 121921 0.10821 0.366519 0.666667 1 40217.65085404959 40215.86180802184 0
+  DataB 1 3 0 2 0 1
+  END 
+  SlingMFD V4
+  Reference Auto
+  Source AS-503
+  Data 0 1 1 3 0 0 40215.25013803109 0
+  END 
+  LaunchMFD V4
+  Target None
+  Data 0 1 1 3 0 1 0
+  END 
+  CF1_DataA 1 0
+  CF1_DataB 40211.5354197429 10 120000 1 5 150000
+  CF1_SecTgt 
+  mfdShare 0
+  mfdProgram 4
+END_MFD
+
+
+BEGIN_SHIPS
+AS-503:AMSO\Apollo
+  STATUS Orbiting Sun
+  RPOS -11452965135.02 2178930.36 146593175855.27
+  RVEL -31391.979 47.979 -1985.180
+  AROT 176.03 25.80 -7.59
+  PRPLEVEL 0:0.202
+  NAVFREQ 0 1 2 3
+  XPDR 0
+  STATE 11
+  LANDINGSITE 1
+  ABORTSTATUS 0
+  MJDSPL 40217.660903
+  SPLLON -165.000
+  SPLLAT 8.100
+  MISSIONTIME 373800.014300
+  PWR 0.000
+  DLMS 0
+  SPCEVA 0
+  GOTK1 0
+  GOTK2 0
+  SPCDTH 0
+  LMPDTH 0
+  OPENSM 0
+  SUBSAT 0
+  MAGANT 0
+  LMCRBK 2
+  BEACON 0
+END
+AS-503_Stage3:AMSO\Saturn_STG3
+  STATUS Orbiting Sun
+  RPOS -10656313787.70 218732888.72 146012309943.06
+  RVEL -27315.530 479.659 -4129.456
+  AROT -24.90 54.48 34.39
+  NAVFREQ 0 0
+  STATE 10
+  EVTT -38294.97
+END
+AS-503_Stage3_conepart1:AMSO\Saturn_STG3C1
+  STATUS Orbiting Sun
+  RPOS -11506377833.41 -14516751.03 146531757548.17
+  RVEL -31075.567 -39.763 -2097.011
+  AROT -117.35 67.00 151.19
+  VROT 7.74 -3.01 -0.87
+  PRPLEVEL 0:1.000
+  NAVFREQ 0 0
+END
+AS-503_Stage3_conepart2:AMSO\Saturn_STG3C2
+  STATUS Orbiting Sun
+  RPOS -11507286883.92 -18855474.81 146533701604.44
+  RVEL -31082.998 -70.413 -2082.019
+  AROT 27.73 27.51 167.35
+  VROT 6.98 -4.42 -0.72
+  PRPLEVEL 0:1.000
+  NAVFREQ 0 0
+END
+AS-503_Stage3_conepart3:AMSO\Saturn_STG3C3
+  STATUS Orbiting Sun
+  RPOS -11508933510.50 -17147470.17 146535009266.60
+  RVEL -31096.223 -57.830 -2070.696
+  AROT 116.07 -55.90 174.12
+  VROT -5.89 -5.91 -0.43
+  PRPLEVEL 0:1.000
+  NAVFREQ 0 0
+END
+AS-503_Stage3_conepart4:AMSO\Saturn_STG3C4
+  STATUS Orbiting Sun
+  RPOS -11507932913.28 -12742556.88 146532985704.26
+  RVEL -31087.958 -26.814 -2086.303
+  AROT -94.80 -1.88 175.91
+  VROT -6.32 -5.39 0.35
+  PRPLEVEL 0:1.000
+  NAVFREQ 0 0
+END
+AS-503_Landing-site:AMSO\LandingSite
+  STATUS Landed Moon
+  POS -20.0454000 9.8465200
+  HEADING 0.00
+  NAVFREQ 0 0
+END
+END_SHIPS
+
+BEGIN_ExtMFD
+END
