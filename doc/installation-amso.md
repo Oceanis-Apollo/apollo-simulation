@@ -48,6 +48,12 @@ AudioGreeting = none
 Folder = none
 ```
 
+## MFD
+- Interplanetary MFD (IMFD) <--
+- Lunar Transfer MFD (LTMFD) <--
+- BurnTimeCalc MFD (BTC)
+- AeroBrake MFD
+
 ## Synchronisation Git
 ```bash
 cd ${__AS_PRJ}

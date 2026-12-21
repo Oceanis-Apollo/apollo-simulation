@@ -1,6 +1,6 @@
 # Mission Apollo 8
 
-- AMSO
+- [AMSO](./AMSO/README.md)
 - [NASSP](./NASSP/README.md)
 
 ## Checklist

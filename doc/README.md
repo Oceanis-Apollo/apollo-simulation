@@ -14,8 +14,3 @@
   - [Mission Apollo 8](./A08/README.md)  
 - [Lexique](./lexique.md): Lexique des termes Apollo. Certains sont indispensables à connaitre tants dans NASSP que AMSO.  
 - [Systèmes Apollo](./systemes-Apollo/README.md): Descriptions des différents systèmes qui architecturent Apollo. Indispensable en particulier pour NASSP, mais aussi utile pour AMSO et la culture générale.  
-
-## Bibliographie
-- [Tuto / NASSP Installation Information](https://drive.proton.me/urls/W0X3CKA2X4#Wep0CpB2QQDy)  
-- [NASA / Apollo Operations Handbook - Command and Service Module](https://drive.proton.me/urls/64Z7YPN85G#tvbMPc27TYmD)  
-- [NASA / Displays and Controls](https://drive.proton.me/urls/Y5XK26X2G0#9g82QdmQL4mm)  

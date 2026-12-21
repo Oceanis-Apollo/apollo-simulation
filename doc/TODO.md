@@ -1,8 +1,9 @@
 # TODO  
-- [ ] Lire http://absimp.org/orbitersim/apollolandingsites.html
-- [ ] Mutualisation des textures highres  
+- [ ] Lire http://absimp.org/orbitersim/apollolandingsites.html  
+- [ ] Etudier la solution 'JoneSoft Generic Mod Enabler' (JSGME)  
 
 # DUN  
+- [x] Mutualisation des textures highres  
 - [n] Gestion Orbiter-2016 + orbiter-2016-beta  
 - [x] Organisation des scénarios 
 - [x] AMSO fonctionne en Orbiter 2016 Beta
