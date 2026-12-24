@@ -72,3 +72,6 @@ Ici sont notées les customisations et corrections opérées à postériori sur 
 
 - Suppression de la musique:  
   `orbiter-AMSO/XRSound/XRSound.cfg`: `MusicFolder = none`  
+
+- Suppression du message touchdown:  
+  `orbiter-AMSO/XRSound/XRSound.cfg`: `Touchdown = none`  
