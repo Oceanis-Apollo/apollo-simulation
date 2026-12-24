@@ -20,5 +20,11 @@ rm ~/Downloads/Apollo\ 8\ Soundpack.zip
 rm ~/Downloads/AMSO\ Apollo\ 8\ Pre-Countdown\ update\ \(Sound\ Pack\).zip
 ```
 
+## Déroulement de la mission  
+- Décollage: 1968-12-21 12:51:00 UTC  
+  12:46:00 UTC: touche "J", préparation de la tour  
+  12:50:50 UTC: touche "K", lancement du compte à rebous 10s  
+  12:51:00 UTC: GET 000:00:00  
+
 ## Bibliographie
 - [Documentation AMSO](../../../orbiter-AMSO/Doc/AMSO/AMSO-User-manual.doc)  

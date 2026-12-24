@@ -36,7 +36,7 @@ rm ~/Downloads/NASSP-XRSound-Config-V8.0-Beta-Orbiter2016-2670.zip
 ```
 
 ## Configuration NASSP
-NOTE: A priori les commandes `git checkout` qu'on effectue au paragraphe [Synchronisation Git](#synchronisation-git) restituent une configuration stable conforme à ce qui suit. La liste de configuration ci dessous permet de comprendre comment la configuration a été initialement établie.  
+NOTE: A priori les commandes `git checkout` qu'on effectue au paragraphe [Synchronisation Git](#synchronisation-git) restituent une configuration stable conforme à ce qui suit. La liste de configuration ci dessous permet de comprendre comment la configuration a été initialement établie. On peut, et c'est même recommandé, ne pas procéder à ces configurations manuelles, et se fier aux versions dans Git.    
 
 - Lancer *orbiter-NASSP*.  
 - Parameters / Realism / Complex flight model: checked  

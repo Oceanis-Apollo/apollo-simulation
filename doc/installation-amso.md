@@ -25,7 +25,7 @@ AMSO a été conçu pour utiliser Orbiter Sound comme moteur de son. Mais l'usag
 unzip ~/Downloads/SoundBridge2.0.zip -d ${__AS_PRJ}/orbiter-AMSO
 rm ~/Downloads/SoundBridge2.0.zip
 ```
-NOTE: A priori les commandes `git checkout` qu'on effectue au paragraphe [Synchronisation Git](#synchronisation-git) restituent une configuration stable conforme à ce qui suit. Les listes de configuration ci dessous permettent de comprendre comment la configuration a été initialement établie.  
+NOTE: A priori les commandes `git checkout` qu'on effectue au paragraphe [Synchronisation Git](#synchronisation-git) restituent une configuration stable conforme à ce qui suit. Les listes de configuration ci dessous permettent de comprendre comment la configuration a été initialement établie. On peut, et c'est même recommandé, ne pas procéder à ces configurations manuelles, et se fier aux versions dans Git.  
 
 - Lancer *orbiter-AMSO*.  
 - Modules / Sound module for Orbiter / Orbiter Sound: checked
@@ -70,8 +70,15 @@ git checkout -- ${__AS_PRJ}/orbiter-AMSO/XRSound/XRSound.cfg
 ## Custo
 Ici sont notées les customisations et corrections opérées à postériori sur la configuration de base exposée plus haut. En général les modifications sont versionnées dans Git.  
 
-- Suppression de la musique:  
-  `orbiter-AMSO/XRSound/XRSound.cfg`: `MusicFolder = none`  
-
-- Suppression du message touchdown:  
-  `orbiter-AMSO/XRSound/XRSound.cfg`: `Touchdown = none`  
+- Suppression de sons dans `orbiter-AMSO/XRSound/XRSound.cfg`: 
+  ```
+  MusicFolder = none
+  Touchdown = none
+  YouAreClearedToLand = none
+  DockingCallout = none
+  UndockingCallout = none
+  MusicPlayExternal = off
+  AltitudeCalloutsGroup = none
+  DockingDistanceCalloutsGroup = none
+  MachCalloutsGroup = none
+  ```

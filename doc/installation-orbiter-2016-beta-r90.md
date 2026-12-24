@@ -38,7 +38,9 @@ rm ~/Downloads/D3D9ClientBeta30.7-forBETA\ r90\(r1436\).zip
 git checkout -- ${__AS_ORBITER_HOME}/Orbiter_NG.cfg
 git checkout -- ${__AS_ORBITER_HOME}/D3D9Client.cfg
 ```
-NOTE: A priori les commandes `git checkout` antérieures restituent une configuration stable conforme à ce qui suit. La liste ci dessous permet de comprendre comment la configuration a été initialement établie.  
+
+NOTE: A priori les commandes `git checkout` antérieures restituent une configuration stable conforme à ce qui suit. La liste ci dessous permet de comprendre comment la configuration a été initialement établie. C'est vrai aussi pour la suite du processus. On peut, et c'est même recommandé, ne pas procéder à ces configurations manuelles, et se fier aux versions dans Git.  
+
 - Lancer *orbiter-XXXX*.  
 - Modules / Graphic engines / D3D9Client: checked  
 - Visual effects / Planetary Effects / Cloud Shadows: libre  
@@ -66,7 +68,7 @@ Micro textures sont installées avec la version ci dessus de D3D9Client.
 #### unzip ~/Downloads/MicroTextures.zip -d ${__AS_ORBITER_HOME} # Ay On accepte toutes les surcharges
 #### rm ~/Downloads/MicroTextures.zip
 ```
-NOTE: A priori les commandes `git checkout` antérieures restituent une configuration stable conforme à ce qui suit. La liste ci dessous permet de comprendre comment la configuration a été initialement établie.  
+NOTE: On l'a déjà vu, les commandes `git checkout` antérieures restituent à priori une configuration stable.    
 - Lancer *orbiter-XXXX*.  
 - Video / Advanced / Surface micro textures / Render Mode: Enabled  
 - Video / Advanced / Surface micro textures / Texture filter: Anisotropic 16x  
@@ -83,7 +85,7 @@ rm ~/Downloads/XRSound-2.0.zip
 git checkout -- ${__AS_ORBITER_HOME}/Orbiter_NG.cfg
 git checkout -- ${__AS_ORBITER_HOME}/D3D9Client.cfg
 ```
-NOTE: A priori les commandes `git checkout` antérieures restituent une configuration stable conforme à ce qui suit. La liste ci dessous permet de comprendre comment la configuration a été initialement établie.  
+NOTE: On l'a déjà vu, les commandes `git checkout` antérieures restituent à priori une configuration stable.    
 - Lancer *orbiter-XXXX*.  
 - Modules / Sound module for Orbiter / XRSound: checked
 
