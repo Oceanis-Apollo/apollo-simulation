@@ -66,3 +66,9 @@ git checkout -- ${__AS_PRJ}/orbiter-AMSO/Orbiter_NG.cfg
 git checkout -- ${__AS_PRJ}/orbiter-AMSO/D3D9Client.cfg
 git checkout -- ${__AS_PRJ}/orbiter-AMSO/XRSound/XRSound.cfg
 ```
+
+## Custo
+Ici sont notées les customisations et corrections opérées à postériori sur la configuration de base exposée plus haut. En général les modifications sont versionnées dans Git.  
+
+- Suppression de la musique:  
+  `orbiter-AMSO/XRSound/XRSound.cfg`: `MusicFolder = none`  
