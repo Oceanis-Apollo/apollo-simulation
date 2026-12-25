@@ -82,3 +82,4 @@ Ici sont notées les customisations et corrections opérées à postériori sur 
   DockingDistanceCalloutsGroup = none
   MachCalloutsGroup = none
   ```
+- Ajout du module natif Tools and Dialogs / ScnEditor.  

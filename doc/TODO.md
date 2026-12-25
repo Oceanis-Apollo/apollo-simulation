@@ -1,8 +1,10 @@
 # TODO  
+- [ ] Scénarios d'assemblage Apollo 8
+- [ ] Faire un fichier XRSound;cfg par classe AMSO
 - [ ] Lire http://absimp.org/orbitersim/apollolandingsites.html  
-- [ ] Etudier la solution 'JoneSoft Generic Mod Enabler' (JSGME)  
 
 # DUN  
+- [x] Etudier la solution 'JoneSoft Generic Mod Enabler' (JSGME)  
 - [x] Mutualisation des textures highres  
 - [n] Gestion Orbiter-2016 + orbiter-2016-beta  
 - [x] Organisation des scénarios 
