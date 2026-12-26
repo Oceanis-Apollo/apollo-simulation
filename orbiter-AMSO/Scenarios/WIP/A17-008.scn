@@ -5,17 +5,17 @@ BEGIN_HYPERDESC
 </head>
 <body>
   <h1></h1>
-  Après un test de la mission précédente, le trajet du launchpad jusqu'au MSS a duré une heure.
-  On est donc dans la suite de A17-007. Le MSS est attaché au crawler. Reste à l'amener au Launchpad.
+  AprÃ¨s un test de la mission prÃ©cÃ©dente, le trajet du launchpad jusqu'au MSS a durÃ© une heure.
+  On est donc dans la suite de A17-007. Le MSS est attachÃ© au crawler. Reste Ã  l'amener au Launchpad.
 </body>
 </html>
 END_HYPERDESC
 
 BEGIN_ENVIRONMENT
-  // ProjectApollo\Sol nous donne un VAB complet contairement à ProjectApollo\Sol_VirtualAGC usuellement employé.
+  // ProjectApollo\Sol nous donne un VAB complet contairement Ã  ProjectApollo\Sol_VirtualAGC usuellement employÃ©.
   System ProjectApollo\Sol
   // 29 aout 1972 8h00 du matin au KSC, fuseau EDT=UTC-4. Donc 29/08/1972 13:00:00 UTC. MJD=41558.5
-  // Donc on est (41658.120139-41558.541667)*24*60*60=8603579s avant le décollage prévu.
+  // Donc on est (41658.120139-41558.541667)*24*60*60=8603579s avant le dÃ©collage prÃ©vu.
   Date MJD 41558.541667
 END_ENVIRONMENT
 
@@ -113,7 +113,7 @@ ML:ProjectApollo\ML
   AROT 61.284 3.960 8.236
   AFCMODE 7
   //// STATE 2
-  // STATE 0: pas de fumées de refroidissement
+  // STATE 0: pas de fumÃ©es de refroidissement
   STATE 0
   HOLD 0
   COMMIT 0

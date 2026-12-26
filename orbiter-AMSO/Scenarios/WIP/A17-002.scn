@@ -4,21 +4,21 @@ BEGIN_HYPERDESC
    <meta charset="UTF-8"> 
 </head>
 <body>
-  <h1>Apollo 17 - 2eme étage S-II - 18 mai 1972</h1>
+  <h1>Apollo 17 - 2eme Ã©tage S-II - 18 mai 1972</h1>
   <p>
-    Le 18 mai 1972, le 2eme étage de Saturn V (S-II) est posé au dessus du 1er étage. On découvre ici ce deuxième étage <a href="https://en.wikipedia.org/wiki/S-II">S-II</a>. Il s'agit du S-II-12, fabriqué par North American. En résumé ses caractéristiques sont:
+    Le 18 mai 1972, le 2eme Ã©tage de Saturn V (S-II) est posÃ© au dessus du 1er Ã©tage. On dÃ©couvre ici ce deuxiÃ¨me Ã©tage <a href="https://en.wikipedia.org/wiki/S-II">S-II</a>. Il s'agit du S-II-12, fabriquÃ© par North American. En rÃ©sumÃ© ses caractÃ©ristiques sont:
     <ul>
       <li>5 moteurs <a href="https://en.wikipedia.org/wiki/Rocketdyne_J-2">J-2</a></li>
       <li>Masse: 480 Tonnes</li>
       <li>Hauteur: 24.9m</li>
-      <li>Diamètre: 10m</li>
-      <li>Durée d'utilisation: 367s</li>
+      <li>DiamÃ¨tre: 10m</li>
+      <li>DurÃ©e d'utilisation: 367s</li>
     </ul>
   </p>
   <p>
     <ul>
-      <li>18 mai 1972: Assemblage des deux étages du LM en prévision du passage en chambre d'altitude.</li>
-      <li>18 mai 1972: Installation du 2eme étage de la Saturn V.</li>
+      <li>18 mai 1972: Assemblage des deux Ã©tages du LM en prÃ©vision du passage en chambre d'altitude.</li>
+      <li>18 mai 1972: Installation du 2eme Ã©tage de la Saturn V.</li>
     </ul>
   </p>
 </body>
@@ -26,11 +26,11 @@ BEGIN_HYPERDESC
 END_HYPERDESC
 
 BEGIN_ENVIRONMENT
-  // ProjectApollo\Sol nous donne un VAB complet contairement à ProjectApollo\Sol_VirtualAGC usuellement employé.
+  // ProjectApollo\Sol nous donne un VAB complet contairement Ã  ProjectApollo\Sol_VirtualAGC usuellement employÃ©.
   System ProjectApollo\Sol
   // 18 mai 1972 8h00 du matin au KSC, fuseau EDT=UTC-4. Donc 18/05/1972 12:00:00 UTC. MJD=41455.5
-  // On en profite pour évaluer le MISSNTIME. Décollage prévu le 07/12/1972 02:53:00 UTC. MJD=41658.120139
-  // Donc on est (41658.120139-41455.5)*24*60*60=17506380s avant le décollage prévu.
+  // On en profite pour Ã©valuer le MISSNTIME. DÃ©collage prÃ©vu le 07/12/1972 02:53:00 UTC. MJD=41658.120139
+  // Donc on est (41658.120139-41455.5)*24*60*60=17506380s avant le dÃ©collage prÃ©vu.
   Date MJD 41455.5
   Script Hack/A17-002
 END_ENVIRONMENT
@@ -60,7 +60,7 @@ America:ProjectApollo\Saturn5
   BASE Cape Canaveral:2
   HEADING 270.00
   ATTACHED 0:0,ML-3
-  // Le plein n'a pas été fait.    
+  // Le plein n'a pas Ã©tÃ© fait.    
   FUEL 0.0
   // Apollo 17
   APOLLONO 17
@@ -68,19 +68,19 @@ America:ProjectApollo\Saturn5
   NASSPVER 80002
   // Saturn V SA-512
   VECHNO 512
-  // On se met en ROLLOUT_STAGE (il n'a a pas plus précoce).
+  // On se met en ROLLOUT_STAGE (il n'a a pas plus prÃ©coce).
   STAGE 1
-  // Le build status va de 0 à 5. On part du plus précoce: 0=aucun stage sur le LMP
-  // 2:  1er étage S-IC + 2eme étage S-II
+  // Le build status va de 0 Ã  5. On part du plus prÃ©coce: 0=aucun stage sur le LMP
+  // 2:  1er Ã©tage S-IC + 2eme Ã©tage S-II
   BUILDSTATUS 2
-  // Supprimé pour test, conservé pour archive.
+  // SupprimÃ© pour test, conservÃ© pour archive.
   // STAGESTATUS 0
-  // Supprimé pour test, conservé pour archive.
+  // SupprimÃ© pour test, conservÃ© pour archive.
   // DOCKSTATE 0
 
   MISSNTIME -17506380
 
-  // S-I, S-II, S-IV réservoirs vides.
+  // S-I, S-II, S-IV rÃ©servoirs vides.
   SIFUELMASS 0.0
   // SIFUELMASS 2153110.00000
   SIIFUELMASS 0.0
@@ -93,7 +93,7 @@ America:ProjectApollo\Saturn5
   INTERSTAGE 3908.00000
   SMMASS 5536.09487585
   CMMASS 5734.76833391
-  // SM et CM réservoirs vides.
+  // SM et CM rÃ©servoirs vides.
   SMFUELLOAD 0.0
   // SMFUELLOAD 18480.26033854
   CMFUELLOAD 0.0
@@ -110,19 +110,19 @@ ML-3:ProjectApollo\ML
   STATUS Landed Earth
   POS -80.6505790 28.5864240
   HEADING 75.04
-  // On a ajusté la hauteur pour que ca corresponde aux plots sur lesquels la plateforme est posée.
+  // On a ajustÃ© la hauteur pour que ca corresponde aux plots sur lesquels la plateforme est posÃ©e.
   TOUCHDOWNPOINTHEIGHT -71.4
   // State -2 = STATE_VABBUILD.
   STATE -2
   // Grue somitale en position "normale".
   CRANEPROC 0.0
-  // Amortisseur relevé.
+  // Amortisseur relevÃ©.
   DAMPERARMPROC 1 1.0
-  // Passerelle d'accès au CM retirée.
+  // Passerelle d'accÃ¨s au CM retirÃ©e.
   CMARMPROC 1.0
-  // Tous les swing arms retirés.
+  // Tous les swing arms retirÃ©s.
   SWINGARMPROC 1 1.0
-  // Les deux bras du 2eme étage retirés.
+  // Les deux bras du 2eme Ã©tage retirÃ©s.
   S2INTERPROC 1 1.0
   S2AFTARMPROC 1 1.0
   S1CINTERTANKARMPROC 1 1.0

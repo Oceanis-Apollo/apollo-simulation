@@ -20,6 +20,11 @@ rm ~/Downloads/Apollo\ 8\ Soundpack.zip
 rm ~/Downloads/AMSO\ Apollo\ 8\ Pre-Countdown\ update\ \(Sound\ Pack\).zip
 ```
 
+## Commandes:
+F1: dedans / dehors  
+F8: intérieur, MFD / CM  
+
+
 ## Déroulement de la mission  
 - Décollage: 1968-12-21 12:51:00 UTC  
   12:46:00 UTC: touche "J", préparation de la tour  

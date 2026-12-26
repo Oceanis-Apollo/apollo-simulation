@@ -5,20 +5,20 @@ BEGIN_HYPERDESC
 </head>
 <body>
   <h1></h1>
-  On est à T-10h15mn le MSS est posé sur le crawler, il faut le retirer.
+  On est Ã  T-10h15mn le MSS est posÃ© sur le crawler, il faut le retirer.
 
-  Horaire prévu initialement du lancement (December 6, 1972, at 9:53 p.m. EST = 2:53 a.m. on December 7 UTC) la tour doit être retirée à UTC 1972-12-06 16:38 en théorie. Il faut donc que le crawler soit en place 
-  Début du scénario: 1972-12-06 16:38:00 UTC = 41657.693057 MJD
+  Horaire prÃ©vu initialement du lancement (December 6, 1972, at 9:53 p.m. EST = 2:53 a.m. on December 7 UTC) la tour doit Ãªtre retirÃ©e Ã  UTC 1972-12-06 16:38 en thÃ©orie. Il faut donc que le crawler soit en place 
+  DÃ©but du scÃ©nario: 1972-12-06 16:38:00 UTC = 41657.693057 MJD
 </body>
 </html>
 END_HYPERDESC
 
 BEGIN_ENVIRONMENT
-  // ProjectApollo\Sol nous donne un VAB complet contairement à ProjectApollo\Sol_VirtualAGC usuellement employé.
+  // ProjectApollo\Sol nous donne un VAB complet contairement Ã  ProjectApollo\Sol_VirtualAGC usuellement employÃ©.
   System ProjectApollo\Sol
   1972-12-06 16:38:00 UTC = 41657.693057 MJD
   1972-12-07 02:53:00 UTC = 41658.120139 MJD
-  // On est (41658.120139-41657.693057)*24*60*60=36900s avant le décollage prévu.
+  // On est (41658.120139-41657.693057)*24*60*60=36900s avant le dÃ©collage prÃ©vu.
   Date MJD 41657.693057
 END_ENVIRONMENT
 
@@ -829,7 +829,7 @@ ML:ProjectApollo\ML
   AROT 61.284 3.960 8.236
   AFCMODE 7
   //// STATE 2
-  // STATE 0: pas de fumées de refroidissement
+  // STATE 0: pas de fumÃ©es de refroidissement
   STATE 0
   HOLD 0
   COMMIT 0

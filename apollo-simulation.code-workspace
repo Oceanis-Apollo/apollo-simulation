@@ -8,6 +8,10 @@
 		"terminal.integrated.defaultProfile.windows": "Git Bash",
 		"terminal.integrated.env.windows": {
 			"__AS_PRJ": "${workspaceFolder}"
-		}
+		},
+		"files.autoGuessEncoding": true,
+		"files.candidateGuessEncodings": [
+			"windows1252"
+		]
 	}
 }
