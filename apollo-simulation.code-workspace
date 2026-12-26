@@ -10,8 +10,8 @@
 			"__AS_PRJ": "${workspaceFolder}"
 		},
 		"files.autoGuessEncoding": true,
-		"files.candidateGuessEncodings": [
-			"windows1252"
-		]
+		// "files.candidateGuessEncodings": [
+		//	"windows1252"
+		// ]
 	}
 }
