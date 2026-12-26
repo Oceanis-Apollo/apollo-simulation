@@ -82,4 +82,15 @@ Ici sont notées les customisations et corrections opérées à postériori sur 
   DockingDistanceCalloutsGroup = none
   MachCalloutsGroup = none
   ```
-- Ajout du module natif Tools and Dialogs / ScnEditor.  
+- Ajout du MFD natif Tools and Dialogs / ScnEditor.  
+
+- Ajout de Interplanetary MFD (IMFD)  
+  On télécharge la [Interplanetary MFD 5.7](https://www.orbiter-forum.com/resources/interplanetary-mfd.5500/) — *[archive (add-ons/IMFD57.zip)](https://drive.google.com/file/d/1OxIqsvSwAQC4EjufVhtxbgy-82kX2bkr/view?usp=sharing)*.  
+  Idéalement on télécharge dans `~/Downloads/`.  
+    ```bash
+  unzip ~/Downloads/IMFD57.zip -d ${__AS_PRJ}/orbiter-AMSO
+  rm ~/Downloads/IMFD57.zip
+  ```
+  - Modules / Miscellaneous / InterMFD57: checked
+
+  
