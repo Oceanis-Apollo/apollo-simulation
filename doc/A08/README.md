@@ -43,6 +43,12 @@ Le lanceur AS-503 était prévu pour un test inhabité.
 - 1968-10-12: La Mobile service structure est transférée vers le launch pad 39A.
 - 1968-12-21 07:51:00 EST = 1968-12-21 12:51:00 UTC: Lancement  
 
+## Déroulement de la mission
+- GET 002:50:37: TLI  
+- GET 003:40:00: Séparation CSM / SIVb  
+- GET 011:00:00: Midcourse correction 1 (MCC-1)  
+- GET 061:08:51: Midcourse correction 2 (MCC-2)  
+
 ## Checklist
 Les checklists sont disponible depuis [Checklist Apollo 8 Sommaire](./checklist-A08_000_sommaire.md). Elles sont plus utiles à NASSP qu'à AMSO mais il y en a besoin pour les deux addons de simulateur.
 

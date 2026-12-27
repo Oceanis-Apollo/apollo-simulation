@@ -1,7 +1,9 @@
 BEGIN_DESC
 Apollo 8
 
-Juste après l'insertion en orbite terrestre (EOI, Earth Orbit Insertion).
+GET 000:11:45
+Juste après l'insertion en orbite terrestre (EOI).  
+Se mettre en mode prograde pour simuler le ORDEAL.  
 END_DESC
 
 BEGIN_ENVIRONMENT
