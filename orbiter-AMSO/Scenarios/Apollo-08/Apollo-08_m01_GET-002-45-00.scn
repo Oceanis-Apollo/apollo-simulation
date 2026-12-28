@@ -3,13 +3,12 @@ Apollo 8
 
 GET 002:45:00
 Préparation de l'injection trans lunaire (TLI).  
-Solution IMFD programmée PeA: 115.7k, EqI: 166.04° ref Moon, BT: 297.8s. Alignement approximatif effectué. AB engagé.
+Solution IMFD programmée PeA: 115.7k, EqI: 166.04° ref Moon, BT: 297.8s. Alignement approximatif effectué.
 END_DESC
 
 BEGIN_ENVIRONMENT
   System AMSO\Sol
   Date MJD 40211.6500031423
-  Help CurrentState_img
 END_ENVIRONMENT
 
 BEGIN_FOCUS

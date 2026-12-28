@@ -3,13 +3,12 @@ Apollo 8
 
 GET 010:45:00
 Préparation de la mid course correction 1 (MCC-1).  
-Solution IMFD programmée PeA: 111.2k, EqI: 168.90°, GET 069:03:52, ref Moon, BT: 5.157s. Alignement approximatif effectué. AB non engagé.
+Solution IMFD programmée PeA: 111.2k, EqI: 168.90°, GET 069:03:52, ref Moon, BT: 5.157s. Alignement approximatif effectué.
 END_DESC
 
 BEGIN_ENVIRONMENT
   System AMSO\Sol
   Date MJD 40211.9833365931
-  Help CurrentState_img
 END_ENVIRONMENT
 
 BEGIN_FOCUS

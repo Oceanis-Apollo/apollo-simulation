@@ -2,14 +2,13 @@ BEGIN_DESC
 Apollo 8
 
 GET 010:30:00
-PrÃ©paration de la mid course correction 1 (MCC-1).  
-IMFD Course / Delta velocity + Map, on vise PeA 111k, EqI=167.71Â°, GET 069:08:43 ref Moon.   
+Préparation de la mid course correction 1 (MCC-1).  
+IMFD Course / Delta velocity + Map, on vise PeA 111k, EqI=167.71°, GET 069:08:43 ref Moon.   
 END_DESC
 
 BEGIN_ENVIRONMENT
   System AMSO\Sol
   Date MJD 40211.9729197679
-  Help CurrentState_img
 END_ENVIRONMENT
 
 BEGIN_FOCUS

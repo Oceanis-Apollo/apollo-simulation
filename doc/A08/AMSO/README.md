@@ -40,7 +40,9 @@ Valeurs planifiées:
 - GET 002:50:37: TLI  
   Paramétrage planifié pour le vol:  
   - Horaire planifié TLI: GET 002:50:37  
-  - Horaire planifié LOI: GET 069:08:43 (milieu de GET 069:05:51, GET 069:11:36), Periapsis 60NM=111km, EqI: 12.29°
+  - Horaire Periapsis: GET 069:10:14 (milieu de GET 069:08:51, GET 069:11:36), 
+  - Periapsis 60NM=111km, 
+  - EqI: 167.71° (180-12.29)
   Configuration IMFD:
   ```  
   LMFD  
@@ -92,12 +94,10 @@ Valeurs planifiées:
     Cnt: "p-moon'  
     SEL: -> Pe Ref Moon
       On règle l'offset (lon, lat, rad) pour PeA 111k et EqI=167.71 (180-12.29) on n'est ni au km ni au ° près.
+      C'est l'inclinaison qui est très importante.  
     BV on s'aligne grossièrement
       On a un peu plus de 300s de carburant
     AB
-
-    Hed 264.97
-    Eqi 163.48
   ```
 - `orbiter-AMSO\Scenarios\Apollo-08\Apollo-08_m01_GET-003-00-00.scn`    
 - GET 003:40:00: Séparation  
@@ -108,27 +108,46 @@ Valeurs planifiées:
 - `orbiter-AMSO\Scenarios\Apollo-08\Apollo-08_m01_GET-010-30-00.scn`  
 - GET 011:00:00: Midcourse correction 1 (MCC-1)  
   Configuration IMFD:  
-  On conserve la configuration (MNU / Configuration) faute plus haut. On conserve IMFD dans RMFD.  
+  On conserve la configuration (MNU / Configuration) faite plus haut. On conserve IMFD dans RMFD.  
+  Rappel:  
+  - Horaire Periapsis: GET 069:10:14, 
+  - Periapsis 60NM=111km, 
+  - EqI: 167.71°°
   ```  
   LMFD  
     MNU / Course / Delta Velocity
     REF: 'Earth'  
     TEj: 'GET 011:00:00'  
-      On règle les vecteurs (dVf, dVp, dVi) pour PeA 111k, EqI=167.71, GET 069:08:43 (milieu de GET 069:05:51, GET 069:11:36) on n'est toujours pas au km ni au ° près.
+      On règle les vecteurs (dVf, dVp, dVi) pour PeA 111k, EqI=167.71, GET 069:10:14 on n'est toujours pas au km ni au ° près.
+      Mieux vaut viser un peu en dessous de PeA (entre 105 et 110km)
     BV on s'aligne grossièrement
     AB
-
-    Hed 264.97
-    Eqi 163.48
   ```
 - `orbiter-AMSO\Scenarios\Apollo-08\Apollo-08_m01_GET-060-30-00.scn`  
 - GET 061:08:51: Midcourse correction 2 (MCC-2)  
-  Même procédure de MCC-1  
+  Même procédure que MCC-1
+
+  ou...
+  
+  On conserve la configuration (MNU / Configuration) faite plus haut. On conserve IMFD dans RMFD.  
+  ```  
+  LMFD  
+    MNU / Course / Planet Approach  
+    REF: 'Moon'  
+    TGT: 'l' equateur
+    Src: 'x' (AS-503)
+    TEj: 'GET 061:08:51'  
+    PeT: 'GET 069:10:14' on corrige pour avoir la meilleure valeur sur Map
+    EqI: On fait au mieux (on regarde aussi map RMFD)
+    PeA: On regarde sur Map RMFD
+      NOTA: Sur Map PeA et PeT bougent alors on attend 10-15mn avant (≈GET 060:54:00) pour lancer le BV définitif
+      Mieux vaut viser un peu en dessous de PeA vers 107km 5mn avant la date fatidique.
+    BV on s'aligne grossièrement
+    AB
+  ```
 - `orbiter-AMSO\Scenarios\Apollo-08\Apollo-08_m01_GET-069-00-00.scn`  
 - GET 069:08:51: Entrée en orbite lunaire (LOI 1, Lunar Orbit Insertion 1)  
   60x128.7NM = 111x237 km GET 069:08:51  
-  
-
 
 ## Bibliographie
 - [Documentation AMSO](../../../orbiter-AMSO/Doc/AMSO/AMSO-User-manual.doc)  
