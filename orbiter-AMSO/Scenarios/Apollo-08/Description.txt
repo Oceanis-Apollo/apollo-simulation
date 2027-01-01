@@ -1,0 +1,9 @@
+BEGIN_HYPERDESC
+<h1>Apollo 8</h1>
+<p>
+    <ul>
+        <li>Mission m00: Mission accomplie avec LunarTransferMFD (LTMFD, non compatible Orbiter 2016 beta)</li>
+        <li>Mission m01: Mission accomplie avec InterplanetaryMFD (IMFD)</li>
+    </ul>
+</p>
+END_HYPERDESC

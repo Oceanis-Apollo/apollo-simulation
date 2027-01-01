@@ -50,6 +50,11 @@ Le lanceur AS-503 était prévu pour un test inhabité.
 - GET 061:08:51: Midcourse correction 2 (MCC-2)  
 - GET 061:08:51: Lunar Orbit Insertion 1 (LOI-1) paramètres planifiés: 60x170NM = 111x315km, EqI=167.71° (180-12.29), burn: GET 069:08:51, BT 240s.  
 - GET 073:32:17: Lunar Orbit Insertion 2 (LOI-2) paramètres planifiés: 60x60NM = 111x111km, EqI=167.71°, burn: GET 069:08:51, BT 9.5s.  
+- GET 089:16:10: Trans Earth Injection (TEI)  
+- GET 104:16:10: Midcourse correction 3 (MCC-3)  
+- GET 146:31:13: Séparation CM /SM
+- GET 146:46:13: Rentrée atmosphérique  
+- GET 146:59:49: Atterrissage  
 
 ## Checklist
 Les checklists sont disponible depuis [Checklist Apollo 8 Sommaire](./checklist-A08_000_sommaire.md). Elles sont plus utiles à NASSP qu'à AMSO mais il y en a besoin pour les deux addons de simulateur.
@@ -58,3 +63,4 @@ Les checklists sont disponible depuis [Checklist Apollo 8 Sommaire](./checklist-
 - [Apollo 8 press kit](https://apollojournals.org/afj/ap08fj/pdf/a08-presskit.pdf)  
 - [Apollo 8 - Wikipedia](https://fr.wikipedia.org/wiki/Apollo_8)  
 - [Apollo 8 Spacecraft History](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_08c_Spacecraft_History.htm)  
+- [Post Launch Mission Operation Report - Apollo Flight Journal](https://apollojournals.org/afj/ap08fj/pdf/a08-postlaunch-rep.pdf)
