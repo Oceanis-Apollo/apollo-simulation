@@ -1,0 +1,30 @@
+BEGIN_HYPERDESC
+<h1>Apollo 8 - mission 01</h1>
+<p>
+    Mission guidée exclusivement avec IMFD.
+</p>
+<p>
+    <ul>
+        <li>Apollo-08_m01_GET-000-11-45: GET 000:11:45: Juste après l'insertion en orbite terrestre (EOI).</li>
+        <li>Apollo-08_m01_GET-002-20-00: Préparation de l'injection trans lunaire (TLI).</li>
+        <li>Apollo-08_m01_GET-002-45-00: Préparation de l'injection trans lunaire (TLI). Solution prête.</li>
+        <li>Apollo-08_m01_GET-003-00-00: Peu après l'injection trans lunaire (TLI).</li>
+        <li>Apollo-08_m01_GET-010-30-00: Préparation de la mid course correction 1 (MCC-1).</li>
+        <li>Apollo-08_m01_GET-010-45-00: Préparation de la mid course correction 1 (MCC-1). Solution prête.</li>
+        <li>Apollo-08_m01_GET-060-30-00: Préparation de la mid course correction 2 (MCC-2).</li>
+        <li>Apollo-08_m01_GET-061-02-00: Préparation de la mid course correction 2 (MCC-2). Solution prête.</li>
+        <li>Apollo-08_m01_GET-061-05-00: Préparation de la mid course correction 2 (MCC-2). Solution prête.</li>
+        <li>Apollo-08_m01_GET-061-15-00: Après la mid course correction 2 (MCC-2).</li>
+        <li>Apollo-08_m01_GET-068-30-00: En approche de la Lune qui commence à être visible et proche. On se prépare à la première LOS, et à la LOI.</li>
+        <li>Apollo-08_m01_GET-069-15-00: En orbite lunaire juste après la LOI-1. </li>
+        <li>Apollo-08_m01_GET-073-26-00: En orbite lunaire en préparation de la LOI-2 pour circulariser l'orbite.</li>
+        <li>Apollo-08_m01_GET-073-40-00: La LOI-2  a eu lieu elle a débuté la troisième révolution (r3).</li>
+        <li>Apollo-08_m01_GET-087-30-00: Début de la 10ème révolution. Celle avant la fin de laquelle a lieu la TEI.</li>
+        <li>Apollo-08_m01_GET-089-10-00: Juste avant la TEI. Solution prête.</li>
+        <li>Apollo-08_m01_GET-104-06-00: Avant la MCC-3.</li>
+        <li>Apollo-08_m01_GET-105-00-00: Après la MCC-3. </li>
+        <li>Apollo-08_m01_GET-145-00-00: Avant la rentrée atmosphérique.</li>
+        <li>Apollo-08_m01_GET-146-11-36: Juste avant la rentrée atmosphérique. Altitude 400km.</li>
+    </ul>
+</p>
+END_HYPERDESC
